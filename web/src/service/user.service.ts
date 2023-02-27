@@ -44,7 +44,7 @@ export class UserService {
    */
   initCurrentLoginUser(callback?: () => void): Observable<User> {
     return new Observable<User>(subscriber => {
-      this.httpClient.get<User>(`${this.baseUrl}/me`)
+      this.httpClient.get<User>(`${this.baseUrl}/currentLoginUser`)
         .subscribe({
           next: (user: User) => {
             this.currentLoginUser = user;
