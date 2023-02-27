@@ -7,6 +7,8 @@ import {AuthModule} from './auth/auth.module';
 import {HttpClientModule} from '@angular/common/http';
 import {ApiDemoModule} from '../api/api.demo.module';
 import {DashboardModule} from './dashboard/dashboard.module';
+import { MenuComponent } from './part/menu/menu.component';
+import { HeaderComponent } from './part/header/header.component';
 
 @NgModule({
   declarations: [

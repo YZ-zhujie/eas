@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import {Injectable} from '@angular/core';
 import {User} from '../entity/user';
 import {HttpClient, HttpHeaders} from '@angular/common/http';
 import {BehaviorSubject, Observable, ReplaySubject} from 'rxjs';
@@ -16,15 +16,23 @@ export class UserService {
   constructor(protected httpClient: HttpClient,
               private router: Router,
               // private commonService: CommonService,
-              ) {
+  ) {
   }
 
   /**
    * buffer 设置为 1
    * 只保留最新的登录用户
    */
-  protected currentLoginUserSubject = new BehaviorSubject<User | null | undefined>(undefined);
+  private currentLoginUser$ = new ReplaySubject<User>(1);
+  // protected currentLoginUserSubject = new BehaviorSubject<User | null | undefined>(undefined);
   // currentLoginUser$ = this.currentLoginUserSubject.asObservable();
+
+  /**
+   * 获取当前登录用户
+   */
+  getCurrentLoginUser$(): Observable<User> {
+    return this.currentLoginUser$;
+  }
 
   /**
    * 请求当前登录用户
@@ -60,7 +68,7 @@ export class UserService {
   /**
    * 登录用户
    */
-  login(user: { username: string, password: string}): Observable<User> {
+  login(user: {username: string, password: string}): Observable<User> {
     // 新建Headers，并添加认证信息
     let headers = new HttpHeaders();
     // 添加 content-type
@@ -79,12 +87,18 @@ export class UserService {
    * 设置当前登录用户
    * @param user 登录用户
    */
-  setCurrentLoginUser(user: User | undefined): void {
-    if (user !== this.currentLoginUserSubject.value) {
-      this.currentLoginUserSubject.next(user);
-    }
-    if (user === undefined) {
-      this.router.navigateByUrl('/login').then();
-    }
+  setCurrentLoginUser(user: User | null): void {
+    this.currentLoginUser = user;
+    // @ts-ignore
+    this.currentLoginUser$.next(user);
   }
+
+  // setCurrentLoginUser(user: User | undefined): void {
+  //   if (user !== this.currentLoginUserSubject.value) {
+  //     this.currentLoginUserSubject.next(user);
+  //   }
+  //   if (user === undefined) {
+  //     this.router.navigateByUrl('/login').then();
+  //   }
+  // }
 }
