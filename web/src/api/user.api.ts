@@ -53,7 +53,7 @@ export class UserApi implements MockApiInterface {
             username: '18526443168',
             name: randomString('name'),
             email: randomString('yunzhi@'),
-            identity: RoleType.student.value,
+            identity: RoleType.manager.value,
           } as User;
           this.setCurrentLoginUser(user);
           return user;

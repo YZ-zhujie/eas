@@ -9,6 +9,8 @@ import {ApiDemoModule} from '../api/api.demo.module';
 import {DashboardModule} from './dashboard/dashboard.module';
 import { MenuComponent } from './part/menu/menu.component';
 import { HeaderComponent } from './part/header/header.component';
+import { LayoutComponent } from './part/layout/layout.component';
+import {LayoutModule} from './part/layout/layout.module';
 
 @NgModule({
   declarations: [
@@ -22,6 +24,7 @@ import { HeaderComponent } from './part/header/header.component';
     HttpClientModule,
     // Demo环境使用ApiDemoModule
     ApiDemoModule,
+    LayoutModule
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -28,6 +28,11 @@ export class UserService {
   // currentLoginUser$ = this.currentLoginUserSubject.asObservable();
 
   /**
+   * 是否默认密码观察者
+   */
+  public defaultPassword$ = new ReplaySubject<boolean>(1);
+
+  /**
    * 获取当前登录用户
    */
   getCurrentLoginUser$(): Observable<User> {
