@@ -51,9 +51,9 @@
   color: #99A1A6;
 }
 
-/*.content {*/
-/*  background-image: url('../../assets/images/blue-login-background-rotate.png');*/
-/*}*/
+.content {
+  background-image: url('../../assets/images/blue-login-background-rotate.png');
+}
 
 .login-form {
   width: 20em;
