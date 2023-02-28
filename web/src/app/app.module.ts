@@ -1,18 +1,10 @@
-import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
-
-import { AppRoutingModule } from './app-routing.module';
-import { AppComponent } from './app.component';
-import {AuthModule} from './auth/auth.module';
+import {BrowserModule} from '@angular/platform-browser';
+import {NgModule} from '@angular/core';
+import {AppRoutingModule} from './app-routing.module';
+import {AppComponent} from './app.component';
 import {HttpClientModule} from '@angular/common/http';
 import {ApiDemoModule} from '../api/api.demo.module';
-import {DashboardModule} from './dashboard/dashboard.module';
-import { MenuComponent } from './part/menu/menu.component';
-import { HeaderComponent } from './part/header/header.component';
-import { LayoutComponent } from './part/layout/layout.component';
 import {LayoutModule} from './part/layout/layout.module';
-import { StudentComponent } from './student/student.component';
-import { IndexComponent } from './student/index/index.component';
 
 @NgModule({
   declarations: [
@@ -29,4 +21,5 @@ import { IndexComponent } from './student/index/index.component';
   providers: [],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {
+}

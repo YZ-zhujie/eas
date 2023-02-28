@@ -1,13 +1,14 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import {IndexComponent} from './index/index.component';
-
+import {NgModule} from '@angular/core';
+import {CommonModule} from '@angular/common';
+import {IndexModule} from './index/index.module';
 
 
 @NgModule({
-  declarations: [IndexComponent],
+  declarations: [],
   imports: [
-    CommonModule
+    CommonModule,
+    IndexModule,
   ]
 })
-export class StudentModule { }
+export class StudentModule {
+}
