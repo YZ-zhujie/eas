@@ -1,9 +1,8 @@
 import {Injectable} from '@angular/core';
 import {User} from '../entity/user';
 import {HttpClient, HttpHeaders} from '@angular/common/http';
-import {BehaviorSubject, Observable, ReplaySubject} from 'rxjs';
+import { Observable, ReplaySubject} from 'rxjs';
 import {tap} from 'rxjs/operators';
-import {Router} from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +13,7 @@ export class UserService {
 
 
   constructor(protected httpClient: HttpClient,
-              private router: Router,
+              // private router: Router,
               // private commonService: CommonService,
   ) {
   }
@@ -24,8 +23,6 @@ export class UserService {
    * 只保留最新的登录用户
    */
   private currentLoginUser$ = new ReplaySubject<User>(1);
-  // protected currentLoginUserSubject = new BehaviorSubject<User | null | undefined>(undefined);
-  // currentLoginUser$ = this.currentLoginUserSubject.asObservable();
 
   /**
    * 是否默认密码观察者
@@ -97,13 +94,4 @@ export class UserService {
     // @ts-ignore
     this.currentLoginUser$.next(user);
   }
-
-  // setCurrentLoginUser(user: User | undefined): void {
-  //   if (user !== this.currentLoginUserSubject.value) {
-  //     this.currentLoginUserSubject.next(user);
-  //   }
-  //   if (user === undefined) {
-  //     this.router.navigateByUrl('/login').then();
-  //   }
-  // }
 }

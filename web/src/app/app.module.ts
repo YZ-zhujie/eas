@@ -11,20 +11,20 @@ import { MenuComponent } from './part/menu/menu.component';
 import { HeaderComponent } from './part/header/header.component';
 import { LayoutComponent } from './part/layout/layout.component';
 import {LayoutModule} from './part/layout/layout.module';
+import { StudentComponent } from './student/student.component';
+import { IndexComponent } from './student/index/index.component';
 
 @NgModule({
   declarations: [
     AppComponent,
   ],
   imports: [
-    AppRoutingModule,
-    AuthModule,
-    DashboardModule,
-    BrowserModule,
-    HttpClientModule,
     // Demo环境使用ApiDemoModule
     ApiDemoModule,
-    LayoutModule
+    AppRoutingModule,
+    BrowserModule,
+    HttpClientModule,
+    LayoutModule,
   ],
   providers: [],
   bootstrap: [AppComponent]
