@@ -1,7 +1,6 @@
 import {NgModule} from '@angular/core';
 import {Routes, RouterModule} from '@angular/router';
 import {LayoutComponent} from './part/layout/layout.component';
-
 const routes: Routes = [
   {
     path: '',
@@ -23,10 +22,16 @@ const routes: Routes = [
           title: '首页'
         }
       },
+      {
+        path: 'term',
+        loadChildren: () => import('./term/term.module').then(m => m.TermModule),
+        data: {
+          title: '学期管理'
+        }
+      },
     ]
   },
 ];
-
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
