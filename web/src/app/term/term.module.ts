@@ -1,14 +1,19 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IndexComponent } from './index/index.component';
+import { AddComponent } from './add/add.component';
+import { EditComponent } from './edit/edit.component';
+import {TermRoutingModule} from './term-routing.module';
 
 
 /**
  * 学期模块
  */
 @NgModule({
-  declarations: [],
+  declarations: [IndexComponent, AddComponent, EditComponent],
   imports: [
-    CommonModule
+    CommonModule,
+    TermRoutingModule
   ]
 })
 export class TermModule { }
