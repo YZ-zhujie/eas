@@ -38,6 +38,13 @@ const routes: Routes = [
         },
       },
       {
+        path: 'schedule',
+        loadChildren: () => import('./schedule/schedule.module').then(m => m.ScheduleModule),
+        data: {
+          title: '排课管理'
+        },
+      },
+      {
         path: 'test-item',
         loadChildren: () => import('./test-item/test-item.module').then(m => m.TestItemModule),
         data: {

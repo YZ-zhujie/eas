@@ -11,4 +11,4 @@ import { CommonModule } from '@angular/common';
     CommonModule
   ]
 })
-export class LabPaperModule { }
+export class TestReportModule { }

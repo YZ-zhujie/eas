@@ -24,12 +24,7 @@ export const menus: Array<BaseMenu> = [
     icon: 'fas fa-university',
     roles: [RoleType.manager.value]
   },
-  {
-    name: '实验项目',
-    url: 'test-item',
-    icon: 'fas fa-university',
-    roles: [RoleType.manager.value]
-  },
+
   {
     name: '岗位管理',
     url: 'post',
@@ -85,21 +80,21 @@ export const menus: Array<BaseMenu> = [
     roles: [RoleType.manager.value]
   },
   {
-    name: '实验课程',
-    url: 'lab-course',
-    icon: 'fas fa-user-graduate',
-    roles: [RoleType.teacher.value]
+    name: '实验项目',
+    url: 'test-item',
+    icon: 'fas fa-university',
+    roles: [RoleType.manager.value]
   },
   {
-    name: '实验项目',
-    url: 'lab-project',
+    name: '实验课程',
+    url: 'test-course',
     icon: 'fas fa-user-graduate',
-    roles: [RoleType.teacher.value]
+    roles: [RoleType.manager.value]
   },
   {
     name: '实验报告',
-    url: 'lab-paper',
+    url: 'test-paper',
     icon: 'fas fa-user-graduate',
-    roles: [RoleType.student.value]
+    roles: [RoleType.manager.value]
   }
 ];

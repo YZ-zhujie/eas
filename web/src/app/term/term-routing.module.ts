@@ -18,7 +18,7 @@ const routes: Routes = [
         }
       },
       {
-        path: 'edit',
+        path: 'schedule-edit',
         component: DialogEntryComponent,
         data: {
           component: TermEditComponent

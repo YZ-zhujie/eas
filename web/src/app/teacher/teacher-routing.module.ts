@@ -21,7 +21,7 @@ const routes: Routes = [
         }
       },
       {
-        path: 'edit/:teacherId',
+        path: 'schedule-edit/:teacherId',
         component: DialogEntryComponent,
         data: {
           component: TeacherEditComponent

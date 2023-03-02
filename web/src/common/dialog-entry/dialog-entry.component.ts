@@ -26,7 +26,7 @@ export class DialogEntryComponent {
   private getRelativeBackUrl(): string {
     if (this.url === 'add') {
       return '../';
-    } else if (this.url === 'edit') {
+    } else if (this.url === 'schedule-edit') {
       return '../../';
     } else {
       return '';
