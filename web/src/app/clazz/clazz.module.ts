@@ -1,12 +1,13 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { IndexComponent } from './index/index.component';
 
 
 /**
  * 班级模块
  */
 @NgModule({
-  declarations: [],
+  declarations: [IndexComponent],
   imports: [
     CommonModule
   ]
