@@ -17,5 +17,5 @@ BootStrap: 4.6.0
 ng-test.yml    angular单元测试机器人<br/>
 
 
-├── document	实体图等其他文档 <br/>
-└── web			Angular 应用
+├── document	(实体图等其他文档) <br/>
+└── web			(Angular 应用)
