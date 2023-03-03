@@ -1,29 +1,17 @@
-<div class="form-group row">
-  <label for="name" class="col-sm-4 text-right col-form-label"><code>*</code>名称</label>
-  <div class="col-sm-8">
-    <input type="text" class="form-control col-sm-8" id="name">
-  </div>
-</div>
-<div class="form-group row">
-  <label class="col-sm-4 text-right col-form-label"><code>*</code>开始时间</label>
-  <div class="col-sm-8">
-    <app-date id="startTime"></app-date>
-  </div>
-</div>
-
-<div class="form-group row">
-  <label class="col-sm-4 text-right col-form-label"><code>*</code>结束时间</label>
-  <div class="col-sm-8">
-    <app-date id="endTime"></app-date>
-  </div>
-</div>
-
-<div class="form-group row">
-  <label class="col-sm-4 text-right col-form-label"><code>*</code>是否激活</label>
-  <div class="col-sm-8 mt-2">
-    <input type="radio" name="state" id="1">
-    <label for="1">是</label> &nbsp;
-    <input type="radio" name="state" id="0">
-    <label for="0">否</label>
+<div class="modal-dialog modal-dialog-centered">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h5 class="modal-title">{{ this.title }}学期</h5>
+      <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p>add works!</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" data-dismiss="modal">关闭</button>
+      <button type="button" class="btn btn-primary">保存</button>
+    </div>
   </div>
 </div>

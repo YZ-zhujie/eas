@@ -5,6 +5,7 @@ import { AddComponent } from './add/add.component';
 import { EditComponent } from './edit/edit.component';
 import {TermRoutingModule} from './term-routing.module';
 import {DateModule} from '../../common/data/date.module';
+import {PortalModule} from '@angular/cdk/portal';
 
 
 /**
@@ -15,7 +16,8 @@ import {DateModule} from '../../common/data/date.module';
   imports: [
     CommonModule,
     TermRoutingModule,
-    DateModule
+    DateModule,
+    PortalModule
   ]
 })
 export class TermModule { }
