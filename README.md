@@ -17,5 +17,8 @@ BootStrap: 4.6.0
 ng-test.yml    angular单元测试机器人<br/>
 
 
-├── document	(实体图等其他文档) <br/>
-└── web			(Angular 应用)
+├── document	(实体图等其他文档)<br/>
+├── web			(Angular 应用)<br/>
+├── .browserslistrc		(配置浏览器兼容性)<br/>
+├──	.editorconfig		(代码编辑器的配置)<br/>
+└── .gitlab-ci.yml 		(gitlab CI)<br/>
