@@ -15,3 +15,7 @@ Angular CLI: 11.0.7 <br/>
 BootStrap: 4.6.0
 ## 二、.github文件夹:
 ng-test.yml    angular单元测试机器人
+
+
+├── document	实体图等其他文档
+└── web			Angular 应用
