@@ -14,6 +14,7 @@ export class IndexComponent implements OnInit {
   ngOnInit(): void {}
   OpenModel(modelTitle: string): void {
     this.virtualPortalOutlet?.detach();
+    console.log('openmodel', this.virtualPortalOutlet);
     if (modelTitle === '新增') {
       this.taskDetailComponentPortal = new ComponentPortal(AddComponent);
     } else {
