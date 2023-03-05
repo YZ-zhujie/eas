@@ -1,6 +1,7 @@
 import {NgModule} from '@angular/core';
 import {Routes, RouterModule} from '@angular/router';
 import {LayoutComponent} from './part/layout/layout.component';
+import {TestItemModule} from './test-item/test-item.module';
 const routes: Routes = [
   {
     path: '',
@@ -35,6 +36,13 @@ const routes: Routes = [
         data: {
           title: '教师管理'
         },
+      },
+      {
+        path: 'test-item',
+        loadChildren: () => import('./test-item/test-item.module').then(m => m.TestItemModule),
+        data: {
+          title: '实验项目'
+        }
       },
       {
         path: 'post',
