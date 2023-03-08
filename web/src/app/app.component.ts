@@ -1,5 +1,4 @@
-import {Component} from '@angular/core';
-import {CommonService} from '../service/common.service';
+import {Component, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
 import {UserService} from '../service/user.service';
 
@@ -8,6 +7,16 @@ import {UserService} from '../service/user.service';
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent {
+export class AppComponent implements OnInit {
   title = 'eas';
+
+
+  constructor(private userService: UserService, private router: Router) {
+  }
+
+  public ngOnInit(): void {
+    if (!this.router.url.startsWith(`/login`)) {
+      this.userService.initCurrentLoginUser().subscribe();
+    }
+  }
 }

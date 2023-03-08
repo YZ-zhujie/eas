@@ -29,13 +29,17 @@ export class UserApi implements MockApiInterface {
 
   getInjectors(): ApiInjector[] {
     return [
-      // 登录
       {
         url: this.baseUrl + '/login',
         method: 'GET',
+        description: '登录',
         result: (urlMatches: any, options: {headers: HttpHeaders; }) => {
           const auth = options.headers.get('Authorization');
-          const auths = atob(auth!.substr(6)).split(':');
+          if (auth === null) {
+            throw Error('auth is null, please check header Authorization');
+            return;
+          }
+          const auths = atob(auth.substr(6)).split(':');
 
           const username = auths[0];
           const password = auths[1];
@@ -43,8 +47,7 @@ export class UserApi implements MockApiInterface {
           if (password === 'yunzhi') {
             const user = {
               id: randomNumber(),
-              name: randomString('name'),
-              email: randomString('yunzhi@'),
+              username
             } as User;
 
             if (username === '13900000000') {
@@ -72,12 +75,28 @@ export class UserApi implements MockApiInterface {
           }
         }
       },
-      // 获取当前登录用户
       {
         method: 'GET',
         url: this.baseUrl + '/currentLoginUser',
+        description: '获取当前登录用户',
         result: () => {
           return this.getCurrentLoginUser();
+        }
+      },
+      {
+        method: 'GET',
+        url: `${this.baseUrl}/logout`,
+        description: '注销',
+        result: () => {
+          if (this.getCurrentLoginUser() !== undefined) {
+            this.clearCurrentLoginUser();
+            return null;
+          } else {
+            return new Observable<HttpErrorResponse>(subscriber => {
+              subscriber.next(new HttpErrorResponse({status: 401}));
+              subscriber.complete();
+            });
+          }
         }
       },
     ];

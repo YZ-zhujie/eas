@@ -1,13 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Subscription} from 'rxjs';
 import {BaseMenu} from '../../../common/base-menu';
 import {UserService} from '../../../service/user.service';
 import {Router} from '@angular/router';
 import {RoleType} from '../../../entity/enum/role-type';
-import {isNotNullOrUndefined} from '../../../common/utils';
-import { environment } from 'src/environments/environment';
+import {environment} from 'src/environments/environment';
+import {menus} from 'src/conf/menu.config';
 import {User} from '../../../entity/user';
-import { menus } from 'src/conf/menu.config';
 
 @Component({
   selector: 'app-menu',
@@ -23,11 +22,12 @@ export class MenuComponent implements OnInit {
   constructor(
     private userService: UserService,
     private router: Router
-  ) { }
+  ) {
+  }
 
   ngOnInit(): void {
     this.menus = [];
-    this.subscription = this.userService.getCurrentLoginUser$().subscribe((user: { identity: RoleType }) => {
+    this.subscription = this.userService.getCurrentLoginUser$().subscribe((user: User) => {
       this.menus = [];
       if (user) {
         menus.forEach(menu => {
@@ -75,12 +75,5 @@ export class MenuComponent implements OnInit {
       return 'white';
     }
     return;
-  }
-
-  OnDestroy(): void {
-    if (isNotNullOrUndefined(this.subscription)) {
-      /** 取消订阅 */
-      this.subscription.unsubscribe();
-    }
   }
 }
