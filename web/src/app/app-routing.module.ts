@@ -1,6 +1,7 @@
 import {NgModule} from '@angular/core';
 import {Routes, RouterModule} from '@angular/router';
 import {LayoutComponent} from './part/layout/layout.component';
+import {PostComponent} from "./post/post.component";
 const routes: Routes = [
   {
     path: '',
@@ -34,6 +35,13 @@ const routes: Routes = [
         loadChildren: () => import('./teacher/teacher.module').then(m => m.TeacherModule),
         data: {
           title: '教师管理'
+        },
+      },
+      {
+        path: 'post',
+        loadChildren: () => import('./post/post.module').then(m => m.PostModule),
+        data: {
+          title: '岗位管理'
         }
       },
     ]
