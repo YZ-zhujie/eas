@@ -1,4 +1,7 @@
 import {Component, OnInit} from '@angular/core';
+import {Observable} from 'rxjs';
+import {QuestionBase} from '../../../entity/dynamic-form/question-base';
+import {QuestionService} from '../../../service/question.service';
 
 @Component({
   selector: 'app-add',
@@ -7,10 +10,15 @@ import {Component, OnInit} from '@angular/core';
 })
 export class AddComponent implements OnInit {
 
-  constructor() { }
+  questions$: Observable<QuestionBase<any>[]>;
+
+  closeTask = () => {};
+
+  constructor(private questionService: QuestionService) {
+    this.questions$ = this.questionService.getQuestions();
+  }
 
   ngOnInit(): void {
   }
 
-  closeTask = () => {};
 }

@@ -7,6 +7,7 @@ import { EditComponent } from './edit/edit.component';
 import {PortalModule} from '@angular/cdk/portal';
 import {YzMaskModule} from '../../common/yz-mask/yz-mask.module';
 import {YzModalModule} from '../../common/yz-modal/yz-modal.module';
+import {DynamicFormModule} from '../../common/dynamic-form/dynamic-form.module';
 
 
 /**
@@ -19,7 +20,8 @@ import {YzModalModule} from '../../common/yz-modal/yz-modal.module';
     TeacherRoutingModule,
     PortalModule,
     YzMaskModule,
-    YzModalModule
+    YzModalModule,
+    DynamicFormModule
   ]
 })
 export class TeacherModule { }

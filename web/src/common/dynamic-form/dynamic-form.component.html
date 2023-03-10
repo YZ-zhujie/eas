@@ -1,0 +1,29 @@
+<div>
+  <form (ngSubmit)="onSubmit()" [formGroup]="form">
+
+    <div *ngFor="let question of questions" class="form-row">
+      <app-dynamic-form-question [question]="question" [form]="form"></app-dynamic-form-question>
+    </div>
+
+    <div formArrayName="aliases">
+      <h4>Aliases:</h4>
+      <div *ngFor="let alias of aliases.controls; let i = index">
+        <label for="alias-{{i}}">Alias:</label>
+        <input id="alias-{{i}}" type="text" [formControlName]="i">
+      </div>
+
+      <button type="button" (click)="addAlias()">+ Add another alias</button>
+    </div>
+
+    <div class="form-row">
+      <button type="submit" [disabled]="!form.valid">Save</button>
+    </div>
+  </form>
+
+  <div *ngIf="payLoad" class="form-row">
+    <strong>Saved the following values</strong><br>{{payLoad}}
+  </div>
+</div>
+
+
+
