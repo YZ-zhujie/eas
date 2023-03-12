@@ -16,6 +16,7 @@ export class UserService {
               // private router: Router,
               // private commonService: CommonService,
   ) {
+    this.initCurrentLoginUser().subscribe();
   }
 
   /**
@@ -82,6 +83,7 @@ export class UserService {
     return this.httpClient.get<User>(`${this.baseUrl}/login`, {headers})
       .pipe(tap(data => {
         console.log('登录返回结果', data);
+        this.setCurrentLoginUser(data);
       }));
   }
 

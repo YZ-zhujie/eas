@@ -14,4 +14,11 @@ npm: 6.14.10 <br/>
 Angular CLI: 11.0.7 <br/>
 BootStrap: 4.6.0
 ## 二、.github文件夹:
-ng-test.yml    angular单元测试机器人
+ng-test.yml    angular单元测试机器人<br/>
+
+
+├── document	(实体图等其他文档)<br/>
+├── web			(Angular 应用)<br/>
+├── .browserslistrc		(配置浏览器兼容性)<br/>
+├──	.editorconfig		(代码编辑器的配置)<br/>
+└── .gitlab-ci.yml 		(gitlab CI)<br/>

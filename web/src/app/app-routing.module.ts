@@ -29,6 +29,13 @@ const routes: Routes = [
           title: '学期管理'
         }
       },
+      {
+        path: 'teacher',
+        loadChildren: () => import('./teacher/teacher.module').then(m => m.TeacherModule),
+        data: {
+          title: '教师管理'
+        }
+      },
     ]
   },
 ];
