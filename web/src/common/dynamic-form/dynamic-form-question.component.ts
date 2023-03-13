@@ -1,6 +1,6 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {QuestionBase} from '../../entity/dynamic-form/question-base';
-import {FormGroup} from '@angular/forms';
+import {FormGroup, FormGroupDirective} from '@angular/forms';
 
 @Component({
   selector: 'app-dynamic-form-question',
@@ -9,16 +9,19 @@ import {FormGroup} from '@angular/forms';
 })
 export class DynamicFormQuestionComponent implements OnInit {
 
-  constructor() { }
+  constructor(private formgroupDirective: FormGroupDirective) { }
 
-
+  form!: FormGroup;
   @Input() question!: QuestionBase<string>;
-  @Input() form!: FormGroup;
+  // @Input() form!: FormGroup;
+
+
   get isValid(): boolean {
     return this.form.controls[this.question.key].valid;
   }
 
   ngOnInit(): void {
+    this.form = this.formgroupDirective.control;
   }
 
 
