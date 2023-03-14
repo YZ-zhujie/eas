@@ -6,8 +6,8 @@ import {Router} from '@angular/router';
 import {RoleType} from '../../../entity/enum/role-type';
 import {isNotNullOrUndefined} from '../../../common/utils';
 import { environment } from 'src/environments/environment';
-import {User} from '../../../entity/user';
 import { menus } from 'src/conf/menu.config';
+import {User} from '../../../entity/user';
 
 @Component({
   selector: 'app-menu',
@@ -27,7 +27,7 @@ export class MenuComponent implements OnInit {
 
   ngOnInit(): void {
     this.menus = [];
-    this.subscription = this.userService.getCurrentLoginUser$().subscribe((user: { identity: RoleType }) => {
+    this.subscription = this.userService.getCurrentLoginUser$().subscribe((user: User) => {
       this.menus = [];
       if (user) {
         menus.forEach(menu => {

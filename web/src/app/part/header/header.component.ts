@@ -3,7 +3,7 @@ import {UserService} from '../../../service/user.service';
 import {Router} from '@angular/router';
 import {Subscription} from 'rxjs';
 import {User} from '../../../entity/user';
-import { environment } from 'src/environments/environment';
+import {environment} from 'src/environments/environment';
 
 @Component({
   selector: 'app-header',
@@ -26,20 +26,25 @@ export class HeaderComponent implements OnInit {
 
   ngOnInit(): void {
     this.subscription = this.userService.getCurrentLoginUser$()
-      .subscribe(user => this.currentUser = user);
+      .subscribe(user => {
+        this.currentUser = user;
+        console.log(user);
+      });
   }
 
-  // todo 注销
-  // logout(): void {
-  //   /**
-  //    * complete 时跳转
-  //    */
-  //   this.userService.logout()
-  //     .subscribe(() => {
-  //       // this.router.navigateByUrl('login').then();
-  //     }, () => {
-  //       // this.router.navigateByUrl('login').then();
-  //     });
-  // }
+  onLogout(): void {
+    /**
+     * complete 时跳转
+     */
+    this.userService.logout()
+      .subscribe(() => {
+        }, (error) => {
+          console.error('error', error);
+        },
+        () => {
+          this.router.navigateByUrl('login').then();
+        }
+      );
+  }
 
 }

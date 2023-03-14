@@ -29,13 +29,17 @@ export class UserApi implements MockApiInterface {
 
   getInjectors(): ApiInjector[] {
     return [
-      // 登录
       {
         url: this.baseUrl + '/login',
         method: 'GET',
+        description: '登录',
         result: (urlMatches: any, options: {headers: HttpHeaders; }) => {
           const auth = options.headers.get('Authorization');
-          const auths = atob(auth!.substr(6)).split(':');
+          if (auth === null) {
+            throw Error('auth is null, please check header Authorization');
+            return;
+          }
+          const auths = atob(auth.substr(6)).split(':');
 
           const username = auths[0];
           const password = auths[1];
@@ -72,10 +76,10 @@ export class UserApi implements MockApiInterface {
           }
         }
       },
-      // 获取当前登录用户
       {
         method: 'GET',
         url: this.baseUrl + '/currentLoginUser',
+        description: '获取当前登录用户',
         result: () => {
           return this.getCurrentLoginUser();
         }

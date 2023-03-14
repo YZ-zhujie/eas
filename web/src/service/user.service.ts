@@ -1,8 +1,9 @@
 import {Injectable} from '@angular/core';
 import {User} from '../entity/user';
 import {HttpClient, HttpHeaders} from '@angular/common/http';
-import { Observable, ReplaySubject} from 'rxjs';
-import {tap} from 'rxjs/operators';
+import {Observable, ReplaySubject} from 'rxjs';
+import {map, tap} from 'rxjs/operators';
+import {Router} from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
@@ -13,8 +14,7 @@ export class UserService {
 
 
   constructor(protected httpClient: HttpClient,
-              // private router: Router,
-              // private commonService: CommonService,
+              private router: Router,
   ) {
     this.initCurrentLoginUser().subscribe();
   }
@@ -31,6 +31,17 @@ export class UserService {
   public defaultPassword$ = new ReplaySubject<boolean>(1);
 
   /**
+   * 登录成功后触发的回调函数
+   */
+  private loginTriggerCallbacks = new Array<() => void>();
+
+  /**
+   * 用户注销时触发的回调函数
+   * 一般用于清除缓存
+   */
+  public logoutTriggerCallbacks = new Array<() => void>();
+
+  /**
    * 获取当前登录用户
    */
   getCurrentLoginUser$(): Observable<User> {
@@ -43,28 +54,26 @@ export class UserService {
   initCurrentLoginUser(callback?: () => void): Observable<User> {
     return new Observable<User>(subscriber => {
       this.httpClient.get<User>(`${this.baseUrl}/currentLoginUser`)
-        .subscribe({
-          next: (user: User) => {
-            this.currentLoginUser = user;
-            console.log('initCurrentLoginUser', user);
+        .subscribe(
+          (user: User) => {
+            this.triggerLoginCallbacks();
             this.setCurrentLoginUser(user);
-            subscriber.next();
-          },
-          error: () => {
-            console.log('initCurrentLoginUser2', );
+          }, () => {
             if (callback) {
               callback();
             }
-            subscriber.error();
+            try {
+              return;
+              this.router.navigateByUrl('/login').then();
+            } catch (e) {
+              console.error('在跳转路由时发生错误', '/login');
+            }
           },
-          complete: () => {
-            console.log('initCurrentLoginUser3', );
+          () => {
             if (callback) {
               callback();
             }
-            subscriber.complete();
-          }
-        });
+          });
     });
   }
 
@@ -88,6 +97,16 @@ export class UserService {
   }
 
   /**
+   * 注销用户
+   */
+  logout(): Observable<void> {
+    return this.httpClient.get<void>(`${this.baseUrl}/logout`).pipe(map(() => {
+      this.triggerLogoutCallbacks();
+      this.setCurrentLoginUser(null);
+    }));
+  }
+
+  /**
    * 设置当前登录用户
    * @param user 登录用户
    */
@@ -95,5 +114,27 @@ export class UserService {
     this.currentLoginUser = user;
     // @ts-ignore
     this.currentLoginUser$.next(user);
+  }
+
+  /**
+   * 调用登录成功后的回调函数
+   */
+  public triggerLoginCallbacks(): void {
+    this.loginTriggerCallbacks.forEach(callback => {
+      if (callback) {
+        callback();
+      }
+    });
+  }
+
+  /**
+   * 调用注销后的回调函数
+   */
+  public triggerLogoutCallbacks(): void {
+    this.logoutTriggerCallbacks.forEach(callback => {
+      if (callback) {
+        callback();
+      }
+    });
   }
 }

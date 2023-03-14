@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PostIndexComponent } from './post-index.component';
 
-describe('IndexComponent', () => {
+describe('PostIndexComponent', () => {
   let component: PostIndexComponent;
   let fixture: ComponentFixture<PostIndexComponent>;
 

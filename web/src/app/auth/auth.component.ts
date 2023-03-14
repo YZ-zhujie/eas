@@ -15,14 +15,7 @@ export class AuthComponent implements OnInit {
 
   version: string | undefined;
 
-  apiVersion: string | undefined;
-
-  constructor(
-    // private versionService: VersionService,
-    // private commonService: CommonService
-  ) {
-    // this.apiVersion = versionService.version.apiVersion;
-    // this.version = versionService.version.version;
+  constructor() {
   }
 
   ngOnInit(): void {

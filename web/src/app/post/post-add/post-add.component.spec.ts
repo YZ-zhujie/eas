@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PostAddComponent } from './post-add.component';
 
-describe('AddComponent', () => {
+describe('PostAddComponent', () => {
   let component: PostAddComponent;
   let fixture: ComponentFixture<PostAddComponent>;
 
