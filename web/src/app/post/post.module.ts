@@ -1,9 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PostComponent } from './post.component';
-import { AddComponent } from './add/add.component';
-import { EditComponent } from './edit/edit.component';
-import { IndexComponent } from './index/index.component';
+import { PostAddComponent } from './post-add/post-add.component';
+import { PostEditComponent } from './post-edit/post-edit.component';
+import { PostIndexComponent } from './post-index/post-index.component';
 import { PostRoutingModule } from './post-routing.module';
 import { DateModule} from '../../common/data/date.module';
 import { PortalModule } from '@angular/cdk/portal';
@@ -13,7 +12,7 @@ import { PortalModule } from '@angular/cdk/portal';
  * 岗位模块
  */
 @NgModule({
-  declarations: [PostComponent, AddComponent, EditComponent, IndexComponent],
+  declarations: [PostAddComponent, PostEditComponent, PostIndexComponent],
   imports: [
     CommonModule,
     PostRoutingModule,
