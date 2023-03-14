@@ -9,6 +9,7 @@ import { TermEditComponent } from './term-edit/term-edit.component';
 import {ReactiveFormsModule} from '@angular/forms';
 import {MatDialogModule, MatDialogRef} from '@angular/material/dialog';
 import {MatButtonModule} from '@angular/material/button';
+import {DialogEntryModule} from '../../common/dialog-entry/dialog-entry.module';
 
 
 /**
@@ -17,13 +18,13 @@ import {MatButtonModule} from '@angular/material/button';
 @NgModule({
   declarations: [TermIndexComponent, TermAddComponent, TermEditComponent],
   imports: [
-    MatDialogModule,
     CommonModule,
     TermRoutingModule,
     DateModule,
     PortalModule,
     ReactiveFormsModule,
-    MatButtonModule
+    MatButtonModule,
+    DialogEntryModule
   ],
   providers: [
     { provide: MatDialogRef, useValue: {} },

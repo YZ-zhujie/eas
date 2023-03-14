@@ -3,7 +3,7 @@ import {RouterModule, Routes} from '@angular/router';
 import {TermIndexComponent} from './term-index/term-index.component';
 import {TermAddComponent} from './term-add/term-add.component';
 import {TermEditComponent} from './term-edit/term-edit.component';
-import {DialogEntryComponent} from '../../common/dialog-entry.component';
+import {DialogEntryComponent} from '../../common/dialog-entry/dialog-entry.component';
 
 const routes: Routes = [
   {

@@ -3,6 +3,7 @@ import {RouterModule, Routes} from '@angular/router';
 import {IndexComponent} from './index/index.component';
 import {AddComponent} from './add/add.component';
 import {EditComponent} from './edit/edit.component';
+import {DialogEntryComponent} from '../../common/dialog-entry/dialog-entry.component';
 
 const routes: Routes = [
   {
@@ -14,16 +15,16 @@ const routes: Routes = [
     children: [
       {
         path: 'add',
-        component: AddComponent,
+        component: DialogEntryComponent,
         data: {
-          title: '新增'
+          component: AddComponent
         }
       },
       {
-        path: 'edit/:SHid',
-        component: EditComponent,
+        path: 'edit/:shId',
+        component: DialogEntryComponent,
         data: {
-          title: '编辑'
+          component: EditComponent
         }
       }
     ]

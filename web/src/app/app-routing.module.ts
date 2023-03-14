@@ -43,6 +43,13 @@ const routes: Routes = [
           title: '岗位管理'
         }
       },
+      {
+        path: 'software-hardware',
+        loadChildren: () => import('./software-hardware/software-hardware.module').then(m => m.SoftwareHardwareModule),
+        data: {
+          title: '软硬件管理'
+        }
+      },
     ]
   },
 ];
