@@ -1,32 +1,31 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import {RouterModule, Routes} from '@angular/router';
-import {IndexComponent} from './index/index.component';
-import {AddComponent} from './add/add.component';
-import {EditComponent} from './edit/edit.component';
+import {TermIndexComponent} from './term-index/term-index.component';
+import {TermAddComponent} from './term-add/term-add.component';
+import {TermEditComponent} from './term-edit/term-edit.component';
+import {DialogEntryComponent} from '../../common/dialog-entry.component';
 
 const routes: Routes = [
   {
     path: '',
-    component: IndexComponent,
-    data: {
-      title: '首页'
-    }
-  },
-  {
-    path: 'add',
-    component: AddComponent,
-    data: {
-      title: '新增'
-    }
-  },
-  {
-    path: 'edit',
-    component: EditComponent,
-    data: {
-      title: '编辑'
-    }
-  },
+    component: TermIndexComponent,
+    children: [
+      {
+        path: 'add',
+        component: DialogEntryComponent,
+        data: {
+          component: TermAddComponent
+        }
+      },
+      {
+        path: 'edit',
+        component: DialogEntryComponent,
+        data: {
+          component: TermEditComponent
+        }
+      }
+    ]
+  }
 ];
 
 @NgModule({
