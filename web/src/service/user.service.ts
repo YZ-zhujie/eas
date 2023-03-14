@@ -63,6 +63,7 @@ export class UserService {
               callback();
             }
             try {
+              return;
               this.router.navigateByUrl('/login').then();
             } catch (e) {
               console.error('在跳转路由时发生错误', '/login');
