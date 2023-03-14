@@ -2,10 +2,10 @@ import { Component, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-add',
-  templateUrl: './add.component.html',
-  styleUrls: ['./add.component.css']
+  templateUrl: './post-add.component.html',
+  styleUrls: ['./post-add.component.css']
 })
-export class AddComponent implements OnInit {
+export class PostAddComponent implements OnInit {
 
   constructor() { }
 
