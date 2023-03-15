@@ -3,7 +3,7 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 import {IndexComponent} from './index.component';
 import {IndexModule} from './index.module';
 
-describe('student->IndexComponent', () => {
+describe('student->SoftwareHardwareIndexComponent', () => {
   let component: IndexComponent;
   let fixture: ComponentFixture<IndexComponent>;
 

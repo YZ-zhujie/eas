@@ -1,7 +1,7 @@
 import {Component, Inject, Injectable, OnInit} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
 @Component({
-  selector: 'app-term-add',
+  selector: 'app-term-software-hardware-teacher-add',
   templateUrl: './term-add.component.html',
   styleUrls: ['./term-add.component.css']
 })

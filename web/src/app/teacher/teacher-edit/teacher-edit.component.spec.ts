@@ -1,20 +1,20 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import {AddComponent} from './add.component';
+import {TeacherEditComponent} from './teacher-edit.component';
 
-describe('teacher -> AddComponent', () => {
-  let component: AddComponent;
-  let fixture: ComponentFixture<AddComponent>;
+describe('teacher -> EditComponent', () => {
+  let component: TeacherEditComponent;
+  let fixture: ComponentFixture<TeacherEditComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [AddComponent]
+      declarations: [TeacherEditComponent]
     })
       .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(AddComponent);
+    fixture = TestBed.createComponent(TeacherEditComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

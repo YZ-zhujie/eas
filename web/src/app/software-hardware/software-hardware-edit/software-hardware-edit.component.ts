@@ -2,11 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import {Router} from '@angular/router';
 
 @Component({
-  selector: 'app-edit',
-  templateUrl: './edit.component.html',
-  styleUrls: ['./edit.component.css']
+  selector: 'app-software-hardware-teacher-edit',
+  templateUrl: './software-hardware-edit.component.html',
+  styleUrls: ['./software-hardware-edit.component.css']
 })
-export class EditComponent implements OnInit {
+export class SoftwareHardwareEditComponent implements OnInit {
 
   constructor(private router: Router) { }
 
