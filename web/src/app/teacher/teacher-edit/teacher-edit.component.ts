@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-software-hardware-teacher-edit',
+  selector: 'app-edit',
   templateUrl: './teacher-edit.component.html',
   styleUrls: ['./teacher-edit.component.css']
 })

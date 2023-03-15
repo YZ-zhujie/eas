@@ -12,7 +12,7 @@ export interface DialogData {
 }
 
 @Component({
-  selector: 'app-term-software-hardware-teacher-index',
+  selector: 'app-term-index',
   templateUrl: './term-index.component.html',
   styleUrls: ['./term-index.component.css']
 })

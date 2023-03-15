@@ -18,7 +18,7 @@ const routes: Routes = [
         }
       },
       {
-        path: 'software-hardware-teacher-edit',
+        path: 'edit',
         component: DialogEntryComponent,
         data: {
           component: TermEditComponent
