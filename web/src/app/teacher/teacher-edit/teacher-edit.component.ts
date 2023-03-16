@@ -13,6 +13,4 @@ export class TeacherEditComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  closeTask = () => {};
-
 }

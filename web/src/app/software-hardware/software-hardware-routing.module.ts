@@ -21,7 +21,7 @@ const routes: Routes = [
         }
       },
       {
-        path: 'software-hardware-teacher-edit/:shId',
+        path: 'edit/:shId',
         component: DialogEntryComponent,
         data: {
           component: SoftwareHardwareEditComponent

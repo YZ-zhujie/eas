@@ -21,7 +21,7 @@ const routes: Routes = [
         }
       },
       {
-        path: 'software-hardware-teacher-edit/:teacherId',
+        path: 'edit/:teacherId',
         component: DialogEntryComponent,
         data: {
           component: TeacherEditComponent
