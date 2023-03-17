@@ -14,6 +14,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/common/http */ "tk/3");
 /* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! rxjs */ "qCKp");
 /* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! rxjs/operators */ "kU1M");
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/router */ "tyNb");
+
 
 
 
@@ -21,8 +23,9 @@ __webpack_require__.r(__webpack_exports__);
 
 
 class UserService {
-    constructor(httpClient) {
+    constructor(httpClient, router) {
         this.httpClient = httpClient;
+        this.router = router;
         this.baseUrl = 'user';
         /**
          * buffer 设置为 1
@@ -33,6 +36,16 @@ class UserService {
          * 是否默认密码观察者
          */
         this.defaultPassword$ = new rxjs__WEBPACK_IMPORTED_MODULE_2__["ReplaySubject"](1);
+        /**
+         * 登录成功后触发的回调函数
+         */
+        this.loginTriggerCallbacks = new Array();
+        /**
+         * 用户注销时触发的回调函数
+         * 一般用于清除缓存
+         */
+        this.logoutTriggerCallbacks = new Array();
+        this.initCurrentLoginUser().subscribe();
     }
     /**
      * 获取当前登录用户
@@ -46,26 +59,23 @@ class UserService {
     initCurrentLoginUser(callback) {
         return new rxjs__WEBPACK_IMPORTED_MODULE_2__["Observable"](subscriber => {
             this.httpClient.get(`${this.baseUrl}/currentLoginUser`)
-                .subscribe({
-                next: (user) => {
-                    this.currentLoginUser = user;
-                    console.log('initCurrentLoginUser', user);
-                    this.setCurrentLoginUser(user);
-                    subscriber.next();
-                },
-                error: () => {
-                    console.log('initCurrentLoginUser2');
-                    if (callback) {
-                        callback();
-                    }
-                    subscriber.error();
-                },
-                complete: () => {
-                    console.log('initCurrentLoginUser3');
-                    if (callback) {
-                        callback();
-                    }
-                    subscriber.complete();
+                .subscribe((user) => {
+                this.triggerLoginCallbacks();
+                this.setCurrentLoginUser(user);
+            }, () => {
+                if (callback) {
+                    callback();
+                }
+                try {
+                    return;
+                    this.router.navigateByUrl('/login').then();
+                }
+                catch (e) {
+                    console.error('在跳转路由时发生错误', '/login');
+                }
+            }, () => {
+                if (callback) {
+                    callback();
                 }
             });
         });
@@ -84,6 +94,16 @@ class UserService {
         return this.httpClient.get(`${this.baseUrl}/login`, { headers })
             .pipe(Object(rxjs_operators__WEBPACK_IMPORTED_MODULE_3__["tap"])(data => {
             console.log('登录返回结果', data);
+            this.setCurrentLoginUser(data);
+        }));
+    }
+    /**
+     * 注销用户
+     */
+    logout() {
+        return this.httpClient.get(`${this.baseUrl}/logout`).pipe(Object(rxjs_operators__WEBPACK_IMPORTED_MODULE_3__["map"])(() => {
+            this.triggerLogoutCallbacks();
+            this.setCurrentLoginUser(null);
         }));
     }
     /**
@@ -95,15 +115,35 @@ class UserService {
         // @ts-ignore
         this.currentLoginUser$.next(user);
     }
+    /**
+     * 调用登录成功后的回调函数
+     */
+    triggerLoginCallbacks() {
+        this.loginTriggerCallbacks.forEach(callback => {
+            if (callback) {
+                callback();
+            }
+        });
+    }
+    /**
+     * 调用注销后的回调函数
+     */
+    triggerLogoutCallbacks() {
+        this.logoutTriggerCallbacks.forEach(callback => {
+            if (callback) {
+                callback();
+            }
+        });
+    }
 }
-UserService.ɵfac = function UserService_Factory(t) { return new (t || UserService)(_angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵinject"](_angular_common_http__WEBPACK_IMPORTED_MODULE_1__["HttpClient"])); };
+UserService.ɵfac = function UserService_Factory(t) { return new (t || UserService)(_angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵinject"](_angular_common_http__WEBPACK_IMPORTED_MODULE_1__["HttpClient"]), _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵinject"](_angular_router__WEBPACK_IMPORTED_MODULE_4__["Router"])); };
 UserService.ɵprov = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdefineInjectable"]({ token: UserService, factory: UserService.ɵfac, providedIn: 'root' });
 /*@__PURE__*/ (function () { _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵsetClassMetadata"](UserService, [{
         type: _angular_core__WEBPACK_IMPORTED_MODULE_0__["Injectable"],
         args: [{
                 providedIn: 'root'
             }]
-    }], function () { return [{ type: _angular_common_http__WEBPACK_IMPORTED_MODULE_1__["HttpClient"] }]; }, null); })();
+    }], function () { return [{ type: _angular_common_http__WEBPACK_IMPORTED_MODULE_1__["HttpClient"] }, { type: _angular_router__WEBPACK_IMPORTED_MODULE_4__["Router"] }]; }, null); })();
 
 
 /***/ }),
@@ -115,7 +155,7 @@ UserService.ɵprov = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdefineInjec
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! /Users/echo/Desktop/project/Development/eas/web/src/main.ts */"zUnb");
+module.exports = __webpack_require__(/*! /Users/jincheng/aaa/eas/web/src/main.ts */"zUnb");
 
 
 /***/ }),
@@ -224,30 +264,55 @@ class HeaderComponent {
     }
     ngOnInit() {
         this.subscription = this.userService.getCurrentLoginUser$()
-            .subscribe(user => this.currentUser = user);
+            .subscribe(user => {
+            this.currentUser = user;
+            console.log(user);
+        });
+    }
+    onLogout() {
+        /**
+         * complete 时跳转
+         */
+        this.userService.logout()
+            .subscribe(() => {
+        }, (error) => {
+            console.error('error', error);
+        }, () => {
+            this.router.navigateByUrl('login').then();
+        });
     }
 }
 HeaderComponent.ɵfac = function HeaderComponent_Factory(t) { return new (t || HeaderComponent)(_angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdirectiveInject"](_angular_router__WEBPACK_IMPORTED_MODULE_2__["Router"]), _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdirectiveInject"](_service_user_service__WEBPACK_IMPORTED_MODULE_3__["UserService"])); };
-HeaderComponent.ɵcmp = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdefineComponent"]({ type: HeaderComponent, selectors: [["app-header"]], decls: 11, vars: 2, consts: [["href", "javascript:void(0);", 1, "navbar-brand", "pl-5"], [1, "collapse", "navbar-collapse"], [1, "navbar-nav", "ml-auto", "mt-2", "mt-lg-0"], [1, "nav-item", "active"], ["routerLink", "/personal", 1, "nav-link", "small"], [1, "font-weight-light"], [1, "fas", "fa-user-circle"], [1, "color-line"]], template: function HeaderComponent_Template(rf, ctx) { if (rf & 1) {
-        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "a", 0);
-        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](1);
+HeaderComponent.ɵcmp = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdefineComponent"]({ type: HeaderComponent, selectors: [["app-header"]], decls: 16, vars: 4, consts: [[1, "navbar", "navbar-expand-lg", "navbar-dark", "shadow", "header"], ["href", "javascript:void(0);", 1, "navbar-brand", "pl-5"], [1, "collapse", "navbar-collapse"], [1, "navbar-nav", "ml-auto", "mt-2", "mt-lg-0"], [1, "nav-item", "active"], ["routerLink", "/personal", 1, "nav-link", "small"], [1, "font-weight-light"], [1, "fas", "fa-user-circle"], ["href", "javascript:void(0);", 1, "nav-link", 3, "click"], [1, "fas", "fa-sign-out-alt"], [1, "color-line"]], template: function HeaderComponent_Template(rf, ctx) { if (rf & 1) {
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "nav", 0);
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](1, "a", 1);
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](2);
         _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
-        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](2, "div", 1);
-        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](3, "ul", 2);
-        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](4, "li", 3);
-        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](5, "a", 4);
-        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](6, "span", 5);
-        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](7, "\u6B22\u8FCE\u60A8 ");
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](3, "div", 2);
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](4, "ul", 3);
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](5, "li", 4);
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](6, "a", 5);
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](7, "span", 6);
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](8, "\u6B22\u8FCE\u60A8 ");
         _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
-        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](8, "i", 6);
-        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](9);
-        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
-        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](9, "i", 7);
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](10);
         _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
         _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
-        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](10, "div", 7);
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](11, "li", 4);
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](12, "a", 8);
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵlistener"]("click", function HeaderComponent_Template_a_click_12_listener() { return ctx.onLogout(); });
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](13, "i", 9);
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](14, " \u9000\u51FA\u767B\u5F55 ");
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](15, "div", 10);
     } if (rf & 2) {
-        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](1);
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵstyleProp"]("background-color", ctx.environment.color);
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](2);
         _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtextInterpolate1"](" ", ctx.environment.title, " ");
         _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](8);
         _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtextInterpolate1"](" ", ctx.currentUser == null ? null : ctx.currentUser.username, " ");
@@ -345,12 +410,16 @@ class UserApi {
     }
     getInjectors() {
         return [
-            // 登录
             {
                 url: this.baseUrl + '/login',
                 method: 'GET',
+                description: '登录',
                 result: (urlMatches, options) => {
                     const auth = options.headers.get('Authorization');
+                    if (auth === null) {
+                        throw Error('auth is null, please check header Authorization');
+                        return;
+                    }
                     const auths = atob(auth.substr(6)).split(':');
                     const username = auths[0];
                     const password = auths[1];
@@ -383,10 +452,10 @@ class UserApi {
                     }
                 }
             },
-            // 获取当前登录用户
             {
                 method: 'GET',
                 url: this.baseUrl + '/currentLoginUser',
+                description: '获取当前登录用户',
                 result: () => {
                     return this.getCurrentLoginUser();
                 }
@@ -416,19 +485,29 @@ class UserApi {
 __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "AppComponent", function() { return AppComponent; });
 /* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/core */ "fXoL");
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/router */ "tyNb");
+/* harmony import */ var _service_user_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../service/user.service */ "/7iW");
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/router */ "tyNb");
+
 
 
 
 class AppComponent {
-    constructor() {
+    constructor(userService, router) {
+        this.userService = userService;
+        this.router = router;
         this.title = 'eas';
     }
+    ngOnInit() {
+        if (!this.router.url.startsWith(`/login`)) {
+            this.userService.initCurrentLoginUser().subscribe();
+        }
+    }
 }
-AppComponent.ɵfac = function AppComponent_Factory(t) { return new (t || AppComponent)(); };
-AppComponent.ɵcmp = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdefineComponent"]({ type: AppComponent, selectors: [["app-root"]], decls: 1, vars: 0, template: function AppComponent_Template(rf, ctx) { if (rf & 1) {
+AppComponent.ɵfac = function AppComponent_Factory(t) { return new (t || AppComponent)(_angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdirectiveInject"](_service_user_service__WEBPACK_IMPORTED_MODULE_1__["UserService"]), _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdirectiveInject"](_angular_router__WEBPACK_IMPORTED_MODULE_2__["Router"])); };
+AppComponent.ɵcmp = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdefineComponent"]({ type: AppComponent, selectors: [["app-root"]], decls: 2, vars: 0, consts: [["name", "auth"]], template: function AppComponent_Template(rf, ctx) { if (rf & 1) {
         _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](0, "router-outlet");
-    } }, directives: [_angular_router__WEBPACK_IMPORTED_MODULE_1__["RouterOutlet"]], styles: ["#loading-yz-bar[_ngcontent-%COMP%] {\n  position: absolute;\n  width: 100%;\n  z-index: 10000;\n}\n\n#loading-yz-bar[_ngcontent-%COMP%]   .loading-main[_ngcontent-%COMP%] {\n  width: 256px;\n  height: 100px;\n  background-color: #0a0a0a;\n  margin: 0 auto;\n  opacity: 0.5;\n}\n\n#loading-yz-bar[_ngcontent-%COMP%]   .loading-main[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  color: white;\n  font-weight: bold;\n}\n\n.loading[_ngcontent-%COMP%] {\n  display: table;\n  width: 100%;\n  height: 100vh;\n  text-align: center;\n  position: fixed;\n  z-index: 10000;\n  top: 0px;\n}\n\n.img[_ngcontent-%COMP%] {\n  background-size: cover;\n\n  \n}\n\n.loading[_ngcontent-%COMP%]   .table-cell[_ngcontent-%COMP%] {\n  display: table-cell;\n  vertical-align: middle;\n}\n\n.loading[_ngcontent-%COMP%]   .table-cell[_ngcontent-%COMP%]   h1[_ngcontent-%COMP%] {\n  color: #ffffff;\n  margin-top: 2em;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImFwcC5jb21wb25lbnQuY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0Usa0JBQWtCO0VBQ2xCLFdBQVc7RUFDWCxjQUFjO0FBQ2hCOztBQUVBO0VBQ0UsWUFBWTtFQUNaLGFBQWE7RUFDYix5QkFBeUI7RUFDekIsY0FBYztFQUNkLFlBQVk7QUFDZDs7QUFFQTtFQUNFLFlBQVk7RUFDWixpQkFBaUI7QUFDbkI7O0FBRUE7RUFDRSxjQUFjO0VBQ2QsV0FBVztFQUNYLGFBQWE7RUFDYixrQkFBa0I7RUFDbEIsZUFBZTtFQUNmLGNBQWM7RUFDZCxRQUFRO0FBQ1Y7O0FBRUE7RUFDRSxzQkFBc0I7O0VBRXRCLGdFQUFnRTtBQUNsRTs7QUFFQTtFQUNFLG1CQUFtQjtFQUNuQixzQkFBc0I7QUFDeEI7O0FBRUE7RUFDRSxjQUFjO0VBQ2QsZUFBZTtBQUNqQiIsImZpbGUiOiJhcHAuY29tcG9uZW50LmNzcyIsInNvdXJjZXNDb250ZW50IjpbIiNsb2FkaW5nLXl6LWJhciB7XG4gIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgd2lkdGg6IDEwMCU7XG4gIHotaW5kZXg6IDEwMDAwO1xufVxuXG4jbG9hZGluZy15ei1iYXIgLmxvYWRpbmctbWFpbiB7XG4gIHdpZHRoOiAyNTZweDtcbiAgaGVpZ2h0OiAxMDBweDtcbiAgYmFja2dyb3VuZC1jb2xvcjogIzBhMGEwYTtcbiAgbWFyZ2luOiAwIGF1dG87XG4gIG9wYWNpdHk6IDAuNTtcbn1cblxuI2xvYWRpbmcteXotYmFyIC5sb2FkaW5nLW1haW4gcCB7XG4gIGNvbG9yOiB3aGl0ZTtcbiAgZm9udC13ZWlnaHQ6IGJvbGQ7XG59XG5cbi5sb2FkaW5nIHtcbiAgZGlzcGxheTogdGFibGU7XG4gIHdpZHRoOiAxMDAlO1xuICBoZWlnaHQ6IDEwMHZoO1xuICB0ZXh0LWFsaWduOiBjZW50ZXI7XG4gIHBvc2l0aW9uOiBmaXhlZDtcbiAgei1pbmRleDogMTAwMDA7XG4gIHRvcDogMHB4O1xufVxuXG4uaW1nIHtcbiAgYmFja2dyb3VuZC1zaXplOiBjb3ZlcjtcblxuICAvKmJhY2tncm91bmQtaW1hZ2U6IHVybChcIn5zcmMvYXNzZXRzL2ltYWdlcy9sb2FkaW5nLWJhcnMuc3ZnXCIpOyovXG59XG5cbi5sb2FkaW5nIC50YWJsZS1jZWxsIHtcbiAgZGlzcGxheTogdGFibGUtY2VsbDtcbiAgdmVydGljYWwtYWxpZ246IG1pZGRsZTtcbn1cblxuLmxvYWRpbmcgLnRhYmxlLWNlbGwgaDEge1xuICBjb2xvcjogI2ZmZmZmZjtcbiAgbWFyZ2luLXRvcDogMmVtO1xufVxuIl19 */"] });
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](1, "router-outlet", 0);
+    } }, directives: [_angular_router__WEBPACK_IMPORTED_MODULE_2__["RouterOutlet"]], styles: ["#loading-yz-bar[_ngcontent-%COMP%] {\n  position: absolute;\n  width: 100%;\n  z-index: 10000;\n}\n\n#loading-yz-bar[_ngcontent-%COMP%]   .loading-main[_ngcontent-%COMP%] {\n  width: 256px;\n  height: 100px;\n  background-color: #0a0a0a;\n  margin: 0 auto;\n  opacity: 0.5;\n}\n\n#loading-yz-bar[_ngcontent-%COMP%]   .loading-main[_ngcontent-%COMP%]   p[_ngcontent-%COMP%] {\n  color: white;\n  font-weight: bold;\n}\n\n.loading[_ngcontent-%COMP%] {\n  display: table;\n  width: 100%;\n  height: 100vh;\n  text-align: center;\n  position: fixed;\n  z-index: 10000;\n  top: 0px;\n}\n\n.img[_ngcontent-%COMP%] {\n  background-size: cover;\n\n  \n}\n\n.loading[_ngcontent-%COMP%]   .table-cell[_ngcontent-%COMP%] {\n  display: table-cell;\n  vertical-align: middle;\n}\n\n.loading[_ngcontent-%COMP%]   .table-cell[_ngcontent-%COMP%]   h1[_ngcontent-%COMP%] {\n  color: #ffffff;\n  margin-top: 2em;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImFwcC5jb21wb25lbnQuY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0Usa0JBQWtCO0VBQ2xCLFdBQVc7RUFDWCxjQUFjO0FBQ2hCOztBQUVBO0VBQ0UsWUFBWTtFQUNaLGFBQWE7RUFDYix5QkFBeUI7RUFDekIsY0FBYztFQUNkLFlBQVk7QUFDZDs7QUFFQTtFQUNFLFlBQVk7RUFDWixpQkFBaUI7QUFDbkI7O0FBRUE7RUFDRSxjQUFjO0VBQ2QsV0FBVztFQUNYLGFBQWE7RUFDYixrQkFBa0I7RUFDbEIsZUFBZTtFQUNmLGNBQWM7RUFDZCxRQUFRO0FBQ1Y7O0FBRUE7RUFDRSxzQkFBc0I7O0VBRXRCLGdFQUFnRTtBQUNsRTs7QUFFQTtFQUNFLG1CQUFtQjtFQUNuQixzQkFBc0I7QUFDeEI7O0FBRUE7RUFDRSxjQUFjO0VBQ2QsZUFBZTtBQUNqQiIsImZpbGUiOiJhcHAuY29tcG9uZW50LmNzcyIsInNvdXJjZXNDb250ZW50IjpbIiNsb2FkaW5nLXl6LWJhciB7XG4gIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgd2lkdGg6IDEwMCU7XG4gIHotaW5kZXg6IDEwMDAwO1xufVxuXG4jbG9hZGluZy15ei1iYXIgLmxvYWRpbmctbWFpbiB7XG4gIHdpZHRoOiAyNTZweDtcbiAgaGVpZ2h0OiAxMDBweDtcbiAgYmFja2dyb3VuZC1jb2xvcjogIzBhMGEwYTtcbiAgbWFyZ2luOiAwIGF1dG87XG4gIG9wYWNpdHk6IDAuNTtcbn1cblxuI2xvYWRpbmcteXotYmFyIC5sb2FkaW5nLW1haW4gcCB7XG4gIGNvbG9yOiB3aGl0ZTtcbiAgZm9udC13ZWlnaHQ6IGJvbGQ7XG59XG5cbi5sb2FkaW5nIHtcbiAgZGlzcGxheTogdGFibGU7XG4gIHdpZHRoOiAxMDAlO1xuICBoZWlnaHQ6IDEwMHZoO1xuICB0ZXh0LWFsaWduOiBjZW50ZXI7XG4gIHBvc2l0aW9uOiBmaXhlZDtcbiAgei1pbmRleDogMTAwMDA7XG4gIHRvcDogMHB4O1xufVxuXG4uaW1nIHtcbiAgYmFja2dyb3VuZC1zaXplOiBjb3ZlcjtcblxuICAvKmJhY2tncm91bmQtaW1hZ2U6IHVybChcIn5zcmMvYXNzZXRzL2ltYWdlcy9sb2FkaW5nLWJhcnMuc3ZnXCIpOyovXG59XG5cbi5sb2FkaW5nIC50YWJsZS1jZWxsIHtcbiAgZGlzcGxheTogdGFibGUtY2VsbDtcbiAgdmVydGljYWwtYWxpZ246IG1pZGRsZTtcbn1cblxuLmxvYWRpbmcgLnRhYmxlLWNlbGwgaDEge1xuICBjb2xvcjogI2ZmZmZmZjtcbiAgbWFyZ2luLXRvcDogMmVtO1xufVxuIl19 */"] });
 /*@__PURE__*/ (function () { _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵsetClassMetadata"](AppComponent, [{
         type: _angular_core__WEBPACK_IMPORTED_MODULE_0__["Component"],
         args: [{
@@ -436,7 +515,7 @@ AppComponent.ɵcmp = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdefineCompo
                 templateUrl: './app.component.html',
                 styleUrls: ['./app.component.css']
             }]
-    }], null, null); })();
+    }], function () { return [{ type: _service_user_service__WEBPACK_IMPORTED_MODULE_1__["UserService"] }, { type: _angular_router__WEBPACK_IMPORTED_MODULE_2__["Router"] }]; }, null); })();
 
 
 /***/ }),
@@ -686,6 +765,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/common/http */ "tk/3");
 /* harmony import */ var _api_api_demo_module__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../api/api.demo.module */ "WEjH");
 /* harmony import */ var _part_layout_layout_module__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./part/layout/layout.module */ "YRNj");
+/* harmony import */ var _angular_platform_browser_animations__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/platform-browser/animations */ "R1ws");
+
 
 
 
@@ -704,6 +785,7 @@ AppModule.ɵinj = _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdefineInjector
             _angular_platform_browser__WEBPACK_IMPORTED_MODULE_0__["BrowserModule"],
             _angular_common_http__WEBPACK_IMPORTED_MODULE_4__["HttpClientModule"],
             _part_layout_layout_module__WEBPACK_IMPORTED_MODULE_6__["LayoutModule"],
+            _angular_platform_browser_animations__WEBPACK_IMPORTED_MODULE_7__["BrowserAnimationsModule"],
         ]] });
 (function () { (typeof ngJitMode === "undefined" || ngJitMode) && _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵsetNgModuleScope"](AppModule, { declarations: [_app_component__WEBPACK_IMPORTED_MODULE_3__["AppComponent"]], imports: [
         // Demo环境使用ApiDemoModule
@@ -711,7 +793,8 @@ AppModule.ɵinj = _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdefineInjector
         _app_routing_module__WEBPACK_IMPORTED_MODULE_2__["AppRoutingModule"],
         _angular_platform_browser__WEBPACK_IMPORTED_MODULE_0__["BrowserModule"],
         _angular_common_http__WEBPACK_IMPORTED_MODULE_4__["HttpClientModule"],
-        _part_layout_layout_module__WEBPACK_IMPORTED_MODULE_6__["LayoutModule"]] }); })();
+        _part_layout_layout_module__WEBPACK_IMPORTED_MODULE_6__["LayoutModule"],
+        _angular_platform_browser_animations__WEBPACK_IMPORTED_MODULE_7__["BrowserAnimationsModule"]] }); })();
 /*@__PURE__*/ (function () { _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵsetClassMetadata"](AppModule, [{
         type: _angular_core__WEBPACK_IMPORTED_MODULE_1__["NgModule"],
         args: [{
@@ -725,6 +808,7 @@ AppModule.ɵinj = _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdefineInjector
                     _angular_platform_browser__WEBPACK_IMPORTED_MODULE_0__["BrowserModule"],
                     _angular_common_http__WEBPACK_IMPORTED_MODULE_4__["HttpClientModule"],
                     _part_layout_layout_module__WEBPACK_IMPORTED_MODULE_6__["LayoutModule"],
+                    _angular_platform_browser_animations__WEBPACK_IMPORTED_MODULE_7__["BrowserAnimationsModule"],
                 ],
                 providers: [],
                 bootstrap: [_app_component__WEBPACK_IMPORTED_MODULE_3__["AppComponent"]]
@@ -748,6 +832,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _service_user_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../service/user.service */ "/7iW");
 /* harmony import */ var _header_header_component__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../header/header.component */ "E66a");
 /* harmony import */ var _menu_menu_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../menu/menu.component */ "Tev4");
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/router */ "tyNb");
+
 
 
 
@@ -771,7 +857,7 @@ class LayoutComponent {
     }
 }
 LayoutComponent.ɵfac = function LayoutComponent_Factory(t) { return new (t || LayoutComponent)(_angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdirectiveInject"](_service_user_service__WEBPACK_IMPORTED_MODULE_1__["UserService"])); };
-LayoutComponent.ɵcmp = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdefineComponent"]({ type: LayoutComponent, selectors: [["app-layout"]], decls: 7, vars: 0, consts: [[1, "container-fluid"], [1, "row", "header"], [1, "col-md-12", "p-0"], [1, "row"], [1, "menu", "border-right"]], template: function LayoutComponent_Template(rf, ctx) { if (rf & 1) {
+LayoutComponent.ɵcmp = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdefineComponent"]({ type: LayoutComponent, selectors: [["app-layout"]], decls: 10, vars: 0, consts: [[1, "container-fluid"], [1, "row", "header"], [1, "col-md-12", "p-0"], [1, "row"], [1, "menu", "border-right"], [1, "content", "col"], [1, "ml-4", "mr-4"]], template: function LayoutComponent_Template(rf, ctx) { if (rf & 1) {
         _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "div", 0);
         _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](1, "div", 1);
         _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](2, "div", 2);
@@ -782,9 +868,14 @@ LayoutComponent.ɵcmp = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdefineCo
         _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](5, "div", 4);
         _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](6, "app-menu");
         _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](7, "div", 5);
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](8, "div", 6);
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](9, "router-outlet");
         _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
         _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
-    } }, directives: [_header_header_component__WEBPACK_IMPORTED_MODULE_2__["HeaderComponent"], _menu_menu_component__WEBPACK_IMPORTED_MODULE_3__["MenuComponent"]], styles: ["\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IiIsImZpbGUiOiJsYXlvdXQuY29tcG9uZW50LmNzcyJ9 */"] });
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+    } }, directives: [_header_header_component__WEBPACK_IMPORTED_MODULE_2__["HeaderComponent"], _menu_menu_component__WEBPACK_IMPORTED_MODULE_3__["MenuComponent"], _angular_router__WEBPACK_IMPORTED_MODULE_4__["RouterOutlet"]], styles: ["\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IiIsImZpbGUiOiJsYXlvdXQuY29tcG9uZW50LmNzcyJ9 */"] });
 /*@__PURE__*/ (function () { _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵsetClassMetadata"](LayoutComponent, [{
         type: _angular_core__WEBPACK_IMPORTED_MODULE_0__["Component"],
         args: [{
@@ -1220,7 +1311,7 @@ const routes = [
     },
     {
         path: 'login',
-        loadChildren: () => __webpack_require__.e(/*! import() | auth-auth-module */ "auth-auth-module").then(__webpack_require__.bind(null, /*! ./auth/auth.module */ "Yj9t")).then(m => m.AuthModule),
+        loadChildren: () => Promise.all(/*! import() | auth-auth-module */[__webpack_require__.e("default~auth-auth-module~post-post-module~teacher-teacher-module~term-term-module"), __webpack_require__.e("auth-auth-module")]).then(__webpack_require__.bind(null, /*! ./auth/auth.module */ "Yj9t")).then(m => m.AuthModule),
     },
     {
         path: '',
@@ -1231,6 +1322,34 @@ const routes = [
                 loadChildren: () => __webpack_require__.e(/*! import() | dashboard-dashboard-module */ "dashboard-dashboard-module").then(__webpack_require__.bind(null, /*! ./dashboard/dashboard.module */ "TDBs")).then(m => m.DashboardModule),
                 data: {
                     title: '首页'
+                }
+            },
+            {
+                path: 'term',
+                loadChildren: () => Promise.all(/*! import() | term-term-module */[__webpack_require__.e("default~auth-auth-module~post-post-module~teacher-teacher-module~term-term-module"), __webpack_require__.e("default~post-post-module~software-hardware-software-hardware-module~teacher-teacher-module~term-term-module"), __webpack_require__.e("default~software-hardware-software-hardware-module~teacher-teacher-module~term-term-module"), __webpack_require__.e("common"), __webpack_require__.e("term-term-module")]).then(__webpack_require__.bind(null, /*! ./term/term.module */ "Czqv")).then(m => m.TermModule),
+                data: {
+                    title: '学期管理'
+                }
+            },
+            {
+                path: 'teacher',
+                loadChildren: () => Promise.all(/*! import() | teacher-teacher-module */[__webpack_require__.e("default~auth-auth-module~post-post-module~teacher-teacher-module~term-term-module"), __webpack_require__.e("default~post-post-module~software-hardware-software-hardware-module~teacher-teacher-module~term-term-module"), __webpack_require__.e("default~software-hardware-software-hardware-module~teacher-teacher-module~term-term-module"), __webpack_require__.e("teacher-teacher-module")]).then(__webpack_require__.bind(null, /*! ./teacher/teacher.module */ "4+hN")).then(m => m.TeacherModule),
+                data: {
+                    title: '教师管理'
+                },
+            },
+            {
+                path: 'post',
+                loadChildren: () => Promise.all(/*! import() | post-post-module */[__webpack_require__.e("default~auth-auth-module~post-post-module~teacher-teacher-module~term-term-module"), __webpack_require__.e("default~post-post-module~software-hardware-software-hardware-module~teacher-teacher-module~term-term-module"), __webpack_require__.e("common"), __webpack_require__.e("post-post-module")]).then(__webpack_require__.bind(null, /*! ./post/post.module */ "WuFp")).then(m => m.PostModule),
+                data: {
+                    title: '岗位管理'
+                }
+            },
+            {
+                path: 'software-hardware',
+                loadChildren: () => Promise.all(/*! import() | software-hardware-software-hardware-module */[__webpack_require__.e("default~post-post-module~software-hardware-software-hardware-module~teacher-teacher-module~term-term-module"), __webpack_require__.e("default~software-hardware-software-hardware-module~teacher-teacher-module~term-term-module"), __webpack_require__.e("software-hardware-software-hardware-module")]).then(__webpack_require__.bind(null, /*! ./software-hardware/software-hardware.module */ "hfyN")).then(m => m.SoftwareHardwareModule),
+                data: {
+                    title: '软硬件管理'
                 }
             },
         ]
@@ -1282,6 +1401,36 @@ const menus = [
         roles: [_entity_enum_role_type__WEBPACK_IMPORTED_MODULE_0__["RoleType"].manager.value, _entity_enum_role_type__WEBPACK_IMPORTED_MODULE_0__["RoleType"].teacher.value, _entity_enum_role_type__WEBPACK_IMPORTED_MODULE_0__["RoleType"].student.value]
     },
     {
+        name: '组织管理',
+        url: 'organization',
+        icon: 'fas fa-university',
+        roles: [_entity_enum_role_type__WEBPACK_IMPORTED_MODULE_0__["RoleType"].manager.value]
+    },
+    {
+        name: '岗位管理',
+        url: 'post',
+        icon: 'fas fa-university',
+        roles: [_entity_enum_role_type__WEBPACK_IMPORTED_MODULE_0__["RoleType"].manager.value]
+    },
+    {
+        name: '学期管理',
+        url: 'term',
+        icon: 'fas fa-university',
+        roles: [_entity_enum_role_type__WEBPACK_IMPORTED_MODULE_0__["RoleType"].manager.value]
+    },
+    {
+        name: '排课管理',
+        url: 'schedule',
+        icon: 'fas fa-university',
+        roles: [_entity_enum_role_type__WEBPACK_IMPORTED_MODULE_0__["RoleType"].manager.value]
+    },
+    {
+        name: '年级管理',
+        url: 'grade',
+        icon: 'fas fa-university',
+        roles: [_entity_enum_role_type__WEBPACK_IMPORTED_MODULE_0__["RoleType"].manager.value]
+    },
+    {
         name: '班级管理',
         url: 'clazz',
         icon: 'fas fa-university',
@@ -1300,8 +1449,32 @@ const menus = [
         roles: [_entity_enum_role_type__WEBPACK_IMPORTED_MODULE_0__["RoleType"].manager.value]
     },
     {
+        name: '教室管理',
+        url: 'room',
+        icon: 'fas fa-user-graduate',
+        roles: [_entity_enum_role_type__WEBPACK_IMPORTED_MODULE_0__["RoleType"].manager.value]
+    },
+    {
+        name: '软硬件管理',
+        url: 'software-hardware',
+        icon: 'fas fa-user-graduate',
+        roles: [_entity_enum_role_type__WEBPACK_IMPORTED_MODULE_0__["RoleType"].manager.value]
+    },
+    {
+        name: '实验课程',
+        url: 'lab-course',
+        icon: 'fas fa-user-graduate',
+        roles: [_entity_enum_role_type__WEBPACK_IMPORTED_MODULE_0__["RoleType"].teacher.value]
+    },
+    {
+        name: '实验项目',
+        url: 'lab-project',
+        icon: 'fas fa-user-graduate',
+        roles: [_entity_enum_role_type__WEBPACK_IMPORTED_MODULE_0__["RoleType"].teacher.value]
+    },
+    {
         name: '实验报告',
-        url: 'lab-report',
+        url: 'lab-paper',
         icon: 'fas fa-user-graduate',
         roles: [_entity_enum_role_type__WEBPACK_IMPORTED_MODULE_0__["RoleType"].student.value]
     }

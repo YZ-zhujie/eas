@@ -7,7 +7,7 @@
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! /Users/echo/Desktop/project/Development/eas/web/src/polyfills.ts */"hN/g");
+module.exports = __webpack_require__(/*! /Users/jincheng/aaa/eas/web/src/polyfills.ts */"hN/g");
 
 
 /***/ }),
@@ -55,7 +55,7 @@ __webpack_require__.r(__webpack_exports__);
  * because those flags need to be set before `zone.js` being loaded, and webpack
  * will put import in the top of bundle, so user need to create a separate file
  * in this directory (for example: zone-flags.ts), and put the following flags
- * into that file, and then add the following code before importing zone.js.
+ * into that file, and then software-hardware-teacher-add the following code before importing zone.js.
  * import './zone-flags';
  *
  * The flags allowed in zone-flags.ts are listed here.

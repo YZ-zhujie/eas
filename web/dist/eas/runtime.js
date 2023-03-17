@@ -64,7 +64,7 @@
 /******/
 /******/ 	// script path function
 /******/ 	function jsonpScriptSrc(chunkId) {
-/******/ 		return __webpack_require__.p + "" + ({"auth-auth-module":"auth-auth-module","dashboard-dashboard-module":"dashboard-dashboard-module"}[chunkId]||chunkId) + ".js"
+/******/ 		return __webpack_require__.p + "" + ({"dashboard-dashboard-module":"dashboard-dashboard-module","default~auth-auth-module~post-post-module~teacher-teacher-module~term-term-module":"default~auth-auth-module~post-post-module~teacher-teacher-module~term-term-module","auth-auth-module":"auth-auth-module","default~post-post-module~software-hardware-software-hardware-module~teacher-teacher-module~term-term-module":"default~post-post-module~software-hardware-software-hardware-module~teacher-teacher-module~term-term-module","common":"common","post-post-module":"post-post-module","default~software-hardware-software-hardware-module~teacher-teacher-module~term-term-module":"default~software-hardware-software-hardware-module~teacher-teacher-module~term-term-module","term-term-module":"term-term-module","teacher-teacher-module":"teacher-teacher-module","software-hardware-software-hardware-module":"software-hardware-software-hardware-module"}[chunkId]||chunkId) + ".js"
 /******/ 	}
 /******/
 /******/ 	// The require function

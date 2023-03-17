@@ -11,7 +11,7 @@ export class FormComponent implements OnInit {
 
   formGroup!: FormGroup;
 
-  @Input() forms: FormInfo[]|null = [];
+  @Input() forms: FormInfo[] = [];
 
   constructor() { }
 
