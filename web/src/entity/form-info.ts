@@ -1,0 +1,34 @@
+export class FormInfo {
+  key: string;  // 字段名
+  value: string | undefined;  // 字段属性值
+  label: string;  // 标签
+  order: number;  // 顺序
+  controlType: string;  // 表单类型，参考components
+  type: string;   // 具体类型 email text number ...
+  options: {value: string, label: string}[];  // option项(key => value)，radio项(key => value)
+  rule = {} as {
+    required: boolean;
+  };
+
+  constructor(options: {
+    value?: string;
+    key?: string;
+    label?: string;
+    order?: number;
+    controlType?: string;
+    type?: string;
+    options?: {value: string, label: string}[];
+    rule?: {
+      required: boolean
+    }
+  } = {}) {
+    this.key = options.key || '';
+    this.value = options.value;
+    this.label = options.label || '';
+    this.order = options.order === undefined ? 1 : options.order;
+    this.controlType = options.controlType || '';
+    this.type = options.type || '';
+    this.options = options.options || [];
+    this.rule = options.rule ? options.rule : {required: true} as {required: boolean};
+  }
+}
