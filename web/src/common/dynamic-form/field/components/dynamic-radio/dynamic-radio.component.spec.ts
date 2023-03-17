@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DynamicRadioComponent } from './dynamic-radio.component';
+import {TestModule} from '../../../../../test/test.module';
+import {FormInfo} from '../../../../../entity/form-info';
 
 describe('common => dynamic-form => field => DynamicRadioComponent', () => {
   let component: DynamicRadioComponent;
@@ -8,7 +10,10 @@ describe('common => dynamic-form => field => DynamicRadioComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DynamicRadioComponent ]
+      declarations: [ DynamicRadioComponent ],
+      imports: [
+        TestModule
+      ]
     })
     .compileComponents();
   });
@@ -16,6 +21,17 @@ describe('common => dynamic-form => field => DynamicRadioComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(DynamicRadioComponent);
     component = fixture.componentInstance;
+    component.form = {
+      key: 'test',
+      label: '姓名',
+      order: 1,
+      controlType: 'textbox',
+      type: 'text',
+      options: [
+        {value: '1', label: '男'},
+        {value: '0', label: '女'}
+      ]
+    } as FormInfo;
     fixture.detectChanges();
   });
 

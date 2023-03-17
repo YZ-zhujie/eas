@@ -1,5 +1,5 @@
 import {Component, Input, OnInit} from '@angular/core';
-import {FormGroup} from '@angular/forms';
+import {FormGroup, FormGroupDirective} from '@angular/forms';
 import {FormInfo} from '../../../../../entity/form-info';
 
 @Component({
@@ -10,11 +10,12 @@ import {FormInfo} from '../../../../../entity/form-info';
 export class DynamicCheckboxComponent implements OnInit {
 
   @Input() form!: FormInfo;
-  @Input() formGroup!: FormGroup;
+  formGroup!: FormGroup;
 
-  constructor() { }
+  constructor(private fgDirective: FormGroupDirective) { }
 
   ngOnInit(): void {
+    this.formGroup = this.fgDirective.control;
   }
 
 }

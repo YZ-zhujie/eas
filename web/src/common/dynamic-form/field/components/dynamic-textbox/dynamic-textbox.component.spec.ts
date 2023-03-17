@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DynamicTextboxComponent } from './dynamic-textbox.component';
+import {TestModule} from '../../../../../test/test.module';
+import {FormInfo} from '../../../../../entity/form-info';
 
 describe('common => dynamic-form => field => DynamicTextboxComponent', () => {
   let component: DynamicTextboxComponent;
@@ -8,7 +10,10 @@ describe('common => dynamic-form => field => DynamicTextboxComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DynamicTextboxComponent ]
+      declarations: [ DynamicTextboxComponent ],
+      imports: [
+        TestModule
+      ]
     })
     .compileComponents();
   });
@@ -16,6 +21,13 @@ describe('common => dynamic-form => field => DynamicTextboxComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(DynamicTextboxComponent);
     component = fixture.componentInstance;
+    component.form = {
+      key: 'test',
+      label: '姓名',
+      order: 1,
+      controlType: 'textbox',
+      type: 'text'
+    } as FormInfo;
     fixture.detectChanges();
   });
 

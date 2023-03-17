@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DynamicCheckboxComponent } from './dynamic-checkbox.component';
+import {TestModule} from '../../../../../test/test.module';
+import {FormInfo} from '../../../../../entity/form-info';
 
 describe('common => dynamic-form => field => DynamicCheckboxComponent', () => {
   let component: DynamicCheckboxComponent;
@@ -8,7 +10,10 @@ describe('common => dynamic-form => field => DynamicCheckboxComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DynamicCheckboxComponent ]
+      declarations: [ DynamicCheckboxComponent ],
+      imports: [
+        TestModule
+      ]
     })
     .compileComponents();
   });
@@ -16,6 +21,13 @@ describe('common => dynamic-form => field => DynamicCheckboxComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(DynamicCheckboxComponent);
     component = fixture.componentInstance;
+    component.form = {
+      key: 'test',
+      label: '姓名',
+      order: 1,
+      controlType: 'checkbox',
+      value: '1',
+    } as FormInfo;
     fixture.detectChanges();
   });
 

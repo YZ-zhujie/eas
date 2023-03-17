@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DynamicErrorComponent } from './dynamic-error.component';
+import {TestModule} from '../../../../../test/test.module';
+import {CUSTOM_ELEMENTS_SCHEMA} from '@angular/compiler';
+import {FormInfo} from '../../../../../entity/form-info';
 
 describe('common => dynamic-form => field => DynamicErrorComponent', () => {
   let component: DynamicErrorComponent;
@@ -8,7 +11,10 @@ describe('common => dynamic-form => field => DynamicErrorComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DynamicErrorComponent ]
+      declarations: [ DynamicErrorComponent ],
+      imports: [
+        TestModule
+      ]
     })
     .compileComponents();
   });
@@ -16,6 +22,13 @@ describe('common => dynamic-form => field => DynamicErrorComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(DynamicErrorComponent);
     component = fixture.componentInstance;
+    component.form = {
+      key: 'test',
+      label: '姓名',
+      order: 1,
+      controlType: 'textbox',
+      type: 'text'
+    } as FormInfo;
     fixture.detectChanges();
   });
 
