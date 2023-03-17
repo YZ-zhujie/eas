@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FormComponent } from './form.component';
 
-describe('ApplyComponent', () => {
+describe('common => dynamic-form => form => ApplyComponent', () => {
   let component: FormComponent;
   let fixture: ComponentFixture<FormComponent>;
 

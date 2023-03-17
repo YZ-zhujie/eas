@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DynamicCheckboxComponent } from './dynamic-checkbox.component';
 
-describe('DynamicCheckboxComponent', () => {
+describe('common => dynamic-form => field => DynamicCheckboxComponent', () => {
   let component: DynamicCheckboxComponent;
   let fixture: ComponentFixture<DynamicCheckboxComponent>;
 

@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DynamicDropdownComponent } from './dynamic-dropdown.component';
 
-describe('DynamicDropdownComponent', () => {
+describe('common => dynamic-form => field => DynamicDropdownComponent', () => {
   let component: DynamicDropdownComponent;
   let fixture: ComponentFixture<DynamicDropdownComponent>;
 

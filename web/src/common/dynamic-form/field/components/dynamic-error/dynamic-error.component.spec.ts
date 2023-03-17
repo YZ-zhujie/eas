@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DynamicErrorComponent } from './dynamic-error.component';
 
-describe('DynamicErrorComponent', () => {
+describe('common => dynamic-form => field => DynamicErrorComponent', () => {
   let component: DynamicErrorComponent;
   let fixture: ComponentFixture<DynamicErrorComponent>;
 

@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DynamicRadioComponent } from './dynamic-radio.component';
 
-describe('DynamicRadioComponent', () => {
+describe('common => dynamic-form => field => DynamicRadioComponent', () => {
   let component: DynamicRadioComponent;
   let fixture: ComponentFixture<DynamicRadioComponent>;
 

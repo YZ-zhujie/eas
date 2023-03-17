@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DynamicTextboxComponent } from './dynamic-textbox.component';
 
-describe('DynamicTextboxComponent', () => {
+describe('common => dynamic-form => field => DynamicTextboxComponent', () => {
   let component: DynamicTextboxComponent;
   let fixture: ComponentFixture<DynamicTextboxComponent>;
 
