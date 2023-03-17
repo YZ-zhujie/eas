@@ -27,7 +27,7 @@ describe('common => dynamic-form => field => DynamicCheckboxComponent', () => {
       order: 1,
       controlType: 'checkbox',
       value: '1',
-    } as FormInfo;
+    } as FormInfo<any>;
     fixture.detectChanges();
   });
 

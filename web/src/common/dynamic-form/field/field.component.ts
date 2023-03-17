@@ -9,7 +9,7 @@ import {FormGroup, FormGroupDirective} from '@angular/forms';
 })
 export class FieldComponent implements OnInit {
 
-  @Input() form!: FormInfo;
+  @Input() form!: FormInfo<any>;
   formGroup!: FormGroup;
 
   constructor(private fgDirective: FormGroupDirective) { }

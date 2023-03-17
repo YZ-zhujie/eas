@@ -11,19 +11,19 @@ export class FormComponent implements OnInit {
 
   formGroup!: FormGroup;
 
-  @Input() forms: FormInfo[] = [];
+  @Input() forms: FormInfo<any>[] = [];
 
   constructor() { }
 
   ngOnInit(): void {
-    this.formGroup = this.toFormGroup(this.forms as FormInfo[]);
+    this.formGroup = this.toFormGroup(this.forms as FormInfo<any>[]);
   }
 
   onSubmit(): void {
     console.log('onSubmit', this.formGroup.value);
   }
 
-  toFormGroup(forms: FormInfo[]): FormGroup {
+  toFormGroup(forms: FormInfo<any>[]): FormGroup {
     const group: any = {};
 
     forms.forEach(form => {

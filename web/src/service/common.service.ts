@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
-import swal, {SweetAlertIcon, SweetAlertResult} from 'sweetalert2';
+import swal, {SweetAlertResult} from 'sweetalert2';
+import {User} from '../entity/user';
+import {FormInfo} from '../entity/form-info';
 
 @Injectable({
   providedIn: 'root'
@@ -7,6 +9,34 @@ import swal, {SweetAlertIcon, SweetAlertResult} from 'sweetalert2';
 export class CommonService {
 
   constructor() { }
+
+  static convertUserToFormInfos(user: User): FormInfo<any>[] {
+    const formInfos: FormInfo<any>[] = [
+      // 设置姓名
+      new FormInfo<any>({
+        value: user.name,
+        key: 'name',
+        controlType: 'textbox',
+        type: 'text',
+        label: '姓名',
+      }),
+      new FormInfo<any>({
+        value: user.username,
+        key: 'username',
+        controlType: 'textbox',
+        type: 'text',
+        label: '用户名',
+      }),
+      new FormInfo<any>({
+        value: user.email,
+        key: 'email',
+        controlType: 'textbox',
+        type: 'email',
+        label: '邮箱',
+      })
+    ];
+    return formInfos;
+  }
 
   /*
   * 操作失败提示框

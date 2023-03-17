@@ -27,7 +27,7 @@ describe('common => dynamic-form => field => DynamicTextboxComponent', () => {
       order: 1,
       controlType: 'textbox',
       type: 'text'
-    } as FormInfo;
+    } as FormInfo<any>;
     fixture.detectChanges();
   });
 

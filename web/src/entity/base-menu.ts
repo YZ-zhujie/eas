@@ -1,7 +1,7 @@
 /**
  * 前台菜单实体
  */
-import {RoleType} from '../entity/enum/role-type';
+import {RoleType} from './enum/role-type';
 
 export class BaseMenu {
   /** 名称 */

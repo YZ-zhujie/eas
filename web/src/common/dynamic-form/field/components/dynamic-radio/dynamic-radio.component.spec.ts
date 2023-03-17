@@ -31,7 +31,7 @@ describe('common => dynamic-form => field => DynamicRadioComponent', () => {
         {value: '1', label: '男'},
         {value: '0', label: '女'}
       ]
-    } as FormInfo;
+    } as FormInfo<any>;
     fixture.detectChanges();
   });
 

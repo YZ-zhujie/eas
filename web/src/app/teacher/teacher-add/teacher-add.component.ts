@@ -1,5 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {FormInfo} from '../../../entity/form-info';
+import {TeacherService} from '../../../service/teacher.service';
+import {Teacher} from '../../../entity/Teacher';
 
 @Component({
   selector: 'app-software-hardware-teacher-add',
@@ -8,16 +10,22 @@ import {FormInfo} from '../../../entity/form-info';
 })
 export class TeacherAddComponent implements OnInit {
 
-  forms: FormInfo[] = [];
+  forms: FormInfo<any>[] = [];
 
-  constructor() { }
+  constructor(private teacherService: TeacherService) { }
 
   ngOnInit(): void {
-    this.forms = this.getForms();
+    // this.forms = this.getForms();
+    this.forms = this.teacherService.convertToFormInfos({
+      name: '用户',
+      username: 'zhangsan',
+      email: 'zhangsan@yunzhi.club',
+      jobNumber: '0621211001'
+    } as Teacher);
   }
 
-  getForms(): FormInfo[] {
-    const forms: FormInfo[] = [
+  getForms(): FormInfo<any>[] {
+    const forms: FormInfo<any>[] = [
       new FormInfo({
         key: 'name',
         label: '姓名',

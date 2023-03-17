@@ -9,7 +9,7 @@ import {FormInfo} from '../../../../../entity/form-info';
 })
 export class DynamicTextboxComponent implements OnInit {
 
-  @Input() form!: FormInfo;
+  @Input() form!: FormInfo<any>;
   formGroup!: FormGroup;
 
   constructor(private fgDirective: FormGroupDirective) { }

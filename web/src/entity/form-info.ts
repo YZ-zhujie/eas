@@ -1,13 +1,13 @@
-export class FormInfo {
+export class FormInfo<T> {
   key: string;  // 字段名
   value: string | undefined;  // 字段属性值
   label: string;  // 标签
   order: number;  // 顺序
   controlType: string;  // 表单类型，参考components
   type: string;   // 具体类型 email text number ...
-  options: {value: string, label: string}[];  // option项(key => value)，radio项(key => value)
+  options: {value: T, label: string}[];  // option项(key => value)，radio项(key => value)
   rule = {} as {
-    required: boolean;
+    required: boolean; // 默认为true
   };
 
   constructor(options: {
@@ -17,7 +17,7 @@ export class FormInfo {
     order?: number;
     controlType?: string;
     type?: string;
-    options?: {value: string, label: string}[];
+    options?: {value: T, label: string}[];
     rule?: {
       required: boolean
     }

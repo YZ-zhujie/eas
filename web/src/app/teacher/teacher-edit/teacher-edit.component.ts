@@ -9,7 +9,7 @@ import {FormInfo} from '../../../entity/form-info';
 export class TeacherEditComponent implements OnInit {
   teacherId: number | undefined;
 
-  forms: FormInfo[] = [];
+  forms: FormInfo<any>[] = [];
 
   constructor() { }
 
@@ -17,8 +17,8 @@ export class TeacherEditComponent implements OnInit {
     this.forms = this.getForms();
   }
 
-  getForms(): FormInfo[] {
-    const forms: FormInfo[] = [
+  getForms(): FormInfo<any>[] {
+    const forms: FormInfo<any>[] = [
       new FormInfo({
         key: 'name',
         label: '姓名',
