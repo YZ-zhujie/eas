@@ -3,6 +3,7 @@ import {DynamicFormInterface} from '../interface/dynamic-form.interface';
 import {Teacher} from '../entity/Teacher';
 import {FormInfo} from '../entity/form-info';
 import {CommonService} from './common.service';
+import {MockApply} from '../assets/mock-form-data';
 
 @Injectable({
   providedIn: 'root'
@@ -13,6 +14,23 @@ export class TeacherService implements DynamicFormInterface<Teacher> {
   }
 
   convertToFormInfos(teacher: Teacher): FormInfo<any>[] {
+    const apply = MockApply;
+    const formInfos: FormInfo<any>[] = [];
+    apply.fieldRecords.forEach(fieldRecord => {
+      formInfos.push(new FormInfo({
+        value: fieldRecord.value,
+        key: fieldRecord.field.name,
+        label: fieldRecord.field.name,
+        order: fieldRecord.field.weight,
+        controlType: fieldRecord.field.fieldType.type,
+      }));
+    });
+    console.log('secondWay', apply, formInfos);
+    return formInfos.sort((a, b) => a.order - b.order);
+  }
+
+
+  firstWay(teacher: Teacher): FormInfo<any>[] {
     const formInfos = CommonService.convertUserToFormInfos(teacher);
     formInfos.push(
       new FormInfo<any>({
@@ -26,4 +44,5 @@ export class TeacherService implements DynamicFormInterface<Teacher> {
     console.log('convertToFormInfos', formInfos);
     return formInfos.sort((a, b) => a.order - b.order);
   }
+
 }
