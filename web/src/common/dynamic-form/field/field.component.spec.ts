@@ -24,7 +24,7 @@ describe('common => dynamic-form => field => FieldComponent', () => {
     component.form = {
       key: 'name',
       label: '姓名',
-      order: 1,
+      weight: 1,
       controlType: 'textbox',
       type: 'text',
       options: [
