@@ -1,13 +1,14 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {FormGroup, FormGroupDirective} from '@angular/forms';
 import {FormInfo} from '../../../../../entity/form-info';
+import {DynamicFormControlInterface} from '../../../../../interface/dynamic-form.interface';
 
 @Component({
   selector: 'app-dynamic-dropdown',
   templateUrl: './dynamic-dropdown.component.html',
   styleUrls: ['./dynamic-dropdown.component.scss']
 })
-export class DynamicDropdownComponent implements OnInit {
+export class DynamicDropdownComponent implements OnInit, DynamicFormControlInterface {
 
   @Input() form!: FormInfo<any>;
   formGroup!: FormGroup;

@@ -23,7 +23,7 @@ export class TeacherEditComponent implements OnInit {
         key: 'name',
         label: '姓名',
         value: '张三',
-        order: 1,
+        weight: 1,
         controlType: 'textbox',
         type: 'text',
       }),
@@ -31,7 +31,7 @@ export class TeacherEditComponent implements OnInit {
         key: 'jobNumber',
         label: '工号',
         value: '0621211001',
-        order: 2,
+        weight: 2,
         controlType: 'textbox',
         type: 'number',
       }),
@@ -39,22 +39,22 @@ export class TeacherEditComponent implements OnInit {
         key: 'phone',
         label: '手机号',
         value: '13900000000',
-        order: 3,
+        weight: 3,
         controlType: 'textbox',
         type: 'number',
       }),
       new FormInfo({
         key: 'sex',
         label: '性别',
-        order: 4,
+        weight: 4,
         controlType: 'radio',
         value: '1',
         options: [
-          {value: '1', label: '男'},
-          {value: '0', label: '女'}
+          {value: '1', label: '男', weight: 2},
+          {value: '0', label: '女', weight: 1}
         ]
       })
     ];
-    return forms.sort((a, b) => a.order - b.order);
+    return forms.sort((a, b) => a.weight - b.weight);
   }
 }

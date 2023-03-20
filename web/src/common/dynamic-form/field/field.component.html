@@ -4,3 +4,6 @@
   <app-dynamic-checkbox *ngSwitchCase="'checkbox'" [form]="form"></app-dynamic-checkbox>
   <app-dynamic-radio *ngSwitchCase="'radio'" [form]="form"></app-dynamic-radio>
 </div>
+
+
+<ng-container #virtualContainer [cdkPortalOutlet]="portal"></ng-container>

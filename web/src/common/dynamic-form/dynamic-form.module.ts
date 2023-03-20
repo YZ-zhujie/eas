@@ -8,6 +8,7 @@ import {DynamicDropdownComponent} from './field/components/dynamic-dropdown/dyna
 import {DynamicRadioComponent} from './field/components/dynamic-radio/dynamic-radio.component';
 import {DynamicTextboxComponent} from './field/components/dynamic-textbox/dynamic-textbox.component';
 import { DynamicErrorComponent } from './field/components/dynamic-error/dynamic-error.component';
+import {PortalModule} from '@angular/cdk/portal';
 
 @NgModule({
   declarations: [
@@ -21,7 +22,8 @@ import { DynamicErrorComponent } from './field/components/dynamic-error/dynamic-
   ],
   imports: [
     ReactiveFormsModule,
-    CommonModule
+    CommonModule,
+    PortalModule
   ],
   exports: [
     FormComponent
