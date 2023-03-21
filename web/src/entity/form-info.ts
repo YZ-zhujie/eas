@@ -1,3 +1,5 @@
+import {RuleType} from './rule-type';
+
 export class FormInfo<T> {
   key: string;  // 字段名
   value: string | undefined;  // 字段属性值
@@ -18,9 +20,7 @@ export class FormInfo<T> {
     controlType?: string;
     type?: string;
     options?: {value: T, label: string, weight: number}[];
-    rule?: {
-      required: boolean
-    }
+    rule?: RuleType
   } = {}) {
     this.key = options.key || '';
     this.value = options.value;
@@ -29,6 +29,6 @@ export class FormInfo<T> {
     this.controlType = options.controlType || '';
     this.type = options.type || '';
     this.options = options.options || [];
-    this.rule = options.rule ? options.rule : {required: true} as {required: boolean};
+    this.rule = options.rule ? options.rule : {required: false} as {required: boolean};
   }
 }

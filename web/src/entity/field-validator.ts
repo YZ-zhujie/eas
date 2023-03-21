@@ -8,4 +8,5 @@ export interface FieldValidator {
   name: string;
   // 关键字
   key: string;
+  value: boolean;
 }

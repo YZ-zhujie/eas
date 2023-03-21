@@ -10,7 +10,7 @@ import {DynamicFormControlInterface} from '../../../../../interface/dynamic-form
 })
 export class DynamicTextboxComponent implements OnInit, DynamicFormControlInterface {
 
-  @Input() form!: FormInfo<any>;
+  form!: FormInfo<any>;
   formGroup!: FormGroup;
 
   constructor(private fgDirective: FormGroupDirective) { }
@@ -18,5 +18,7 @@ export class DynamicTextboxComponent implements OnInit, DynamicFormControlInterf
   ngOnInit(): void {
     this.formGroup = this.fgDirective.control;
   }
+
+
 
 }

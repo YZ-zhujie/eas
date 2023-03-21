@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import {FormInfo} from '../../../entity/form-info';
+import {MockApply, MockApplyType} from '../../../assets/mock-form-data';
+import {DynamicOptionControls} from '../../../common/dynamic-form/field/components/control-type-list.config';
+import {DynamicFormService} from '../../../service/dynamic-form.service';
 
 @Component({
   selector: 'app-edit',
@@ -11,50 +14,31 @@ export class TeacherEditComponent implements OnInit {
 
   forms: FormInfo<any>[] = [];
 
-  constructor() { }
+  constructor(private dynamicFormService: DynamicFormService) { }
 
   ngOnInit(): void {
-    this.forms = this.getForms();
+    this.forms = this.dynamicFormService.getFormInfos(MockApply);
   }
 
-  getForms(): FormInfo<any>[] {
-    const forms: FormInfo<any>[] = [
-      new FormInfo({
-        key: 'name',
-        label: '姓名',
-        value: '张三',
-        weight: 1,
-        controlType: 'textbox',
-        type: 'text',
-      }),
-      new FormInfo({
-        key: 'jobNumber',
-        label: '工号',
-        value: '0621211001',
-        weight: 2,
-        controlType: 'textbox',
-        type: 'number',
-      }),
-      new FormInfo({
-        key: 'phone',
-        label: '手机号',
-        value: '13900000000',
-        weight: 3,
-        controlType: 'textbox',
-        type: 'number',
-      }),
-      new FormInfo({
-        key: 'sex',
-        label: '性别',
-        weight: 4,
-        controlType: 'radio',
-        value: '1',
-        options: [
-          {value: '1', label: '男', weight: 2},
-          {value: '0', label: '女', weight: 1}
-        ]
-      })
-    ];
-    return forms.sort((a, b) => a.weight - b.weight);
-  }
+  // convertToFormInfos(): FormInfo<any>[] {
+  //   const apply = MockApply;
+  //   const formInfos: FormInfo<any>[] = [];
+  //   apply.fieldRecords.forEach(fieldRecord => {
+  //     const formInfo = new FormInfo({
+  //       key: fieldRecord.field.key,
+  //       label: fieldRecord.field.label,
+  //       weight: fieldRecord.field.weight,
+  //       controlType: fieldRecord.field.fieldType.type,
+  //       type: fieldRecord.field.type,
+  //       value: fieldRecord.value
+  //     });
+  //     if (DynamicOptionControls.includes(fieldRecord.field.fieldType.type)) {
+  //       formInfo.options = fieldRecord.field.dataSet.dataItems.map((item) => {
+  //         return {value: item.id, label: item.name, weight: item.weight};
+  //       });
+  //     }
+  //     formInfos.push(formInfo);
+  //   });
+  //   return formInfos.sort((a, b) => b.weight - a.weight);
+  // }
 }
