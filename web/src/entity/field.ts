@@ -22,4 +22,6 @@ export interface Field {
   // 字段标签
   label: string;
   weight: number;
+  // 细分类型 text number email
+  type: string;
 }

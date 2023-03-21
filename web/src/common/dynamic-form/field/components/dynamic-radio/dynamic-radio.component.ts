@@ -10,7 +10,7 @@ import {DynamicFormControlInterface} from '../../../../../interface/dynamic-form
 })
 export class DynamicRadioComponent implements OnInit, DynamicFormControlInterface {
 
-  @Input() form!: FormInfo<any>;
+  form!: FormInfo<any>;
   formGroup!: FormGroup;
 
   constructor(private fgDirective: FormGroupDirective) { }
