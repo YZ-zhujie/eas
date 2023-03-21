@@ -12,7 +12,7 @@ formGroupDirective.form = fb.group({
   ],
   imports: [
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
   ],
   providers: [
     FormGroupDirective,

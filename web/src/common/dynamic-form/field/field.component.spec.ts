@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, inject, TestBed} from '@angular/core/testing';
 
 import { FieldComponent } from './field.component';
 import {TestModule} from '../../../test/test.module';
@@ -12,7 +12,7 @@ describe('common => dynamic-form => field => FieldComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [ FieldComponent ],
       imports: [
-        TestModule
+        TestModule,
       ]
     })
     .compileComponents();
@@ -32,6 +32,7 @@ describe('common => dynamic-form => field => FieldComponent', () => {
         {value: '0', label: '女'}
       ]
     } as FormInfo<any>;
+
     fixture.detectChanges();
   });
 

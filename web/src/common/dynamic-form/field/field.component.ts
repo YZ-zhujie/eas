@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, Input, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, ChangeDetectorRef, Component, Input, OnInit, ViewChild} from '@angular/core';
 import {FormInfo} from '../../../entity/form-info';
 import {FormGroup, FormGroupDirective} from '@angular/forms';
 import {CdkPortalOutlet, ComponentPortal} from '@angular/cdk/portal';
@@ -41,7 +41,10 @@ export class FieldComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {
     const component = this.record[this.form.controlType];
     if (component !== undefined) {
-      this.portalOpenTask(component);
+      // 这里不使用setTimeout测试会报错TypeError: Cannot read properties of undefined (reading 'detach')
+      setTimeout(() => {
+        this.portalOpenTask(component);
+      });
     } else {
       this.commonService.error(() => {}, `${this.form.controlType}类型不存在`, '逻辑错误');
     }
