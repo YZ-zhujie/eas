@@ -14,6 +14,7 @@ export class DynamicFormService {
   getFormInfos(object: Apply | ApplyType): FormInfo<any>[] {
     const formInfos: FormInfo<any>[] = [];
     // 判断类别是 apply还是 applyType
+    // 使用object instanceof Apply 会报错 TS2693: 'Apply' only refers to a type, but is being used as a value here.
     if ((object as Apply).fieldRecords !== undefined) {
       (object as Apply).fieldRecords.forEach(fieldRecord => {
         formInfos.push(this.getFormInfo(fieldRecord.field, fieldRecord.value));

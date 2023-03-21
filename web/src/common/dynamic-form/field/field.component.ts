@@ -28,10 +28,10 @@ export class FieldComponent implements OnInit, AfterViewInit {
     this.formGroup = this.fgDirective.control;
   }
 
-  portalOpenTask(component: DynamicFormControlInterface): void {
+  portalOpenTask(component: ComponentType<DynamicFormControlInterface>): void {
     this.virtualPortalOutlet.detach();
     const taskDetailComponentPortal = new ComponentPortal<DynamicFormControlInterface>(
-      component as unknown as ComponentType<any>
+      component
     );
     const ref = this.virtualPortalOutlet.attach(taskDetailComponentPortal);
     // 此处同样可以 通过ref.instance传递task参数
