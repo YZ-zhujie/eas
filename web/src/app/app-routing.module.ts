@@ -50,6 +50,13 @@ const routes: Routes = [
           title: '软硬件管理'
         }
       },
+      {
+        path: 'test',
+        loadChildren: () => import('./test/test.module').then(m => m.TestModule),
+        data: {
+          title: '测试'
+        }
+      },
     ]
   },
 ];

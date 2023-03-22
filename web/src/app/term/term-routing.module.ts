@@ -18,14 +18,14 @@ const routes: Routes = [
         }
       },
       {
-        path: 'edit',
+        path: 'edit/:TermId',
         component: DialogEntryComponent,
         data: {
           component: TermEditComponent
         }
       }
     ]
-  }
+  },
 ];
 
 @NgModule({
