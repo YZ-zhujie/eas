@@ -45,6 +45,13 @@ const routes: Routes = [
         },
       },
       {
+        path: 'organization',
+        loadChildren: () => import('./organization/organization.module').then(m => m.OrganizationModule),
+        data: {
+          title: '组织管理'
+        },
+      },
+      {
         path: 'test-item',
         loadChildren: () => import('./test-item/test-item.module').then(m => m.TestItemModule),
         data: {
