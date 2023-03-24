@@ -12,7 +12,7 @@ import {CommonService} from '../../../service/common.service';
   templateUrl: './field.component.html',
   styleUrls: ['./field.component.css']
 })
-export class FieldComponent implements OnInit, AfterViewChecked {
+export class FieldComponent implements OnInit, AfterViewInit {
 
   @ViewChild('virtualContainer', {read: CdkPortalOutlet})
   virtualPortalOutlet!: CdkPortalOutlet;
@@ -38,10 +38,12 @@ export class FieldComponent implements OnInit, AfterViewChecked {
     (ref.instance as {form: FormInfo<any>}).form = this.form;
   }
 
-  ngAfterViewChecked(): void {
+  ngAfterViewInit(): void {
     const component = this.record[this.form.controlType];
     if (component !== undefined) {
+      setTimeout(() => {
         this.portalOpenTask(component);
+      });
     } else {
       this.commonService.error(() => {}, `${this.form.controlType}类型不存在`, '逻辑错误');
     }
