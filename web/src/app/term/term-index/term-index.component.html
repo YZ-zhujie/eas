@@ -27,7 +27,7 @@
     <td>0621211001</td>
     <td>1</td>
     <td>
-      <a class="btn btn-sm btn-primary mr-1" routerLink="edit"><i class="fas fa-edit"></i>编辑</a>
+      <a class="btn btn-sm btn-primary mr-1" routerLink="edit/1"><i class="fas fa-edit"></i>编辑</a>
       <button class="btn btn-sm btn-success mr-1"><i class="fas fa-hourglass-half"></i>激活</button>
       <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
     </td>
@@ -38,7 +38,7 @@
     <td>0621211002</td>
     <td>0</td>
     <td>
-      <a class="btn btn-sm btn-primary mr-1" routerLink="edit"><i class="fas fa-edit"></i>编辑</a>
+      <a class="btn btn-sm btn-primary mr-1" routerLink="edit/2"><i class="fas fa-edit"></i>编辑</a>
       <button class="btn btn-sm btn-success mr-1"><i class="fas fa-hourglass-half"></i>激活</button>
       <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
     </td>
@@ -47,46 +47,47 @@
 </table>
 
 <!--动态表单demo-->
-<div class="row">
-  <div class="col-3">
-    <h2>动态表单</h2>
-    <div class="example-outlet">
-      <label>角色：</label>
-      <select [formControl]="formSelect" (change)="formSelectChange()">
-        <option value="student">学生</option>
-        <option value="teacher">老师</option>
-        <option value="other">其他</option>
-      </select>
-      <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup)">
-        <div *ngFor="let item of baseFrom">
-          <label>{{ item.label }}：</label>
-          <input type="text" formControlName="{{ item.key }}" placeholder="{{item.placeholder}}">
-          <button *ngIf="item.key !== 'name' && item.key !== 'number'" (click)="deleteField(item)">delete</button>
-        </div>
-        <button>submit</button>
-      </form>
-    </div>
-  </div>
-  <div class="col-3">
-    <h2>动态表单添加字段</h2>
-    <div class="example-outlet">
-      <form [formGroup]="formGroupForAddField" (ngSubmit)="addField(formGroupForAddField)">
-        <label>角色：</label>
-        <select formControlName="role">
-          <option value="student">学生</option>
-          <option value="teacher">老师</option>
-          <option value="other">其他</option>
-        </select>
-        <div>
-          <label>字段：</label>
-          <input type="text" placeholder="请输入字段名称" formControlName="field">
-        </div>
-        <button>add field</button>
-      </form>
-    </div>
-  </div>
-</div>
+<!--<div class="row">-->
+<!--  <div class="col-3">-->
+<!--    <h2>动态表单</h2>-->
+<!--    <div class="example-outlet">-->
+<!--      <label>角色：</label>-->
+<!--      <select [formControl]="formSelect" (change)="formSelectChange()">-->
+<!--        <option value="student">学生</option>-->
+<!--        <option value="teacher">老师</option>-->
+<!--        <option value="other">其他</option>-->
+<!--      </select>-->
+<!--      <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup)">-->
+<!--        <div *ngFor="let item of baseFrom">-->
+<!--          <label>{{ item.label }}：</label>-->
+<!--          <input type="text" formControlName="{{ item.key }}" placeholder="{{item.placeholder}}">-->
+<!--          <button *ngIf="item.key !== 'name' && item.key !== 'number'" (click)="deleteField(item)">delete</button>-->
+<!--        </div>-->
+<!--        <button>submit</button>-->
+<!--      </form>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--  <div class="col-3">-->
+<!--    <h2>动态表单添加字段</h2>-->
+<!--    <div class="example-outlet">-->
+<!--      <form [formGroup]="formGroupForAddField" (ngSubmit)="addField(formGroupForAddField)">-->
+<!--        <label>角色：</label>-->
+<!--        <select formControlName="role">-->
+<!--          <option value="student">学生</option>-->
+<!--          <option value="teacher">老师</option>-->
+<!--          <option value="other">其他</option>-->
+<!--        </select>-->
+<!--        <div>-->
+<!--          <label>字段：</label>-->
+<!--          <input type="text" placeholder="请输入字段名称" formControlName="field">-->
+<!--        </div>-->
+<!--        <button>add field</button>-->
+<!--      </form>-->
+<!--    </div>-->
+<!--  </div>-->
+<!--</div>-->
 
 <!--基于Material Dialogs的弹窗显示动态组件demo-->
-<button mat-raised-button routerLink="add">Pick one</button>
+<button mat-raised-button routerLink="add">add</button>
+<button mat-raised-button routerLink="edit/3">edit</button>
 <router-outlet></router-outlet>
