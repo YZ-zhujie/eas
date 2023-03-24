@@ -1,4 +1,4 @@
-import {BaseMenu} from '../common/base-menu';
+import {BaseMenu} from '../entity/base-menu';
 import {RoleType} from '../entity/enum/role-type';
 
 /**

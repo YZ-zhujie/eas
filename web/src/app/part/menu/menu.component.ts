@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import {Subscription} from 'rxjs';
-import {BaseMenu} from '../../../common/base-menu';
+import {BaseMenu} from '../../../entity/base-menu';
 import {UserService} from '../../../service/user.service';
 import {Router} from '@angular/router';
 import {RoleType} from '../../../entity/enum/role-type';

@@ -15,7 +15,7 @@ export class DialogEntryComponent {
   }
   openDialog(): void {
     const dialogRef = this.dialog.open(this.route.snapshot.data.component, {
-      width: '250px'
+      width: '400px'
     });
     const relativeBackUrl = this.getRelativeBackUrl();
     dialogRef.afterClosed().subscribe(result => {
@@ -29,7 +29,7 @@ export class DialogEntryComponent {
     } else if (this.url === 'schedule-edit') {
       return '../../';
     } else {
-      return '';
+      return '../';
     }
   }
 }
