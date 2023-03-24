@@ -5,8 +5,11 @@
       <button type="submit" class="btn btn-info mt-3"><i class="fas fa-search"></i> 查询</button>
     </form>
   </div>
+<!--  <div class="col-md-4 text-right">-->
+<!--    <a routerLink="add" class="btn btn-primary"><i class="fas fa-plus"></i>新增</a>-->
+<!--  </div>-->
   <div class="col-md-4 text-right">
-    <a class="btn btn-primary"><i class="fas fa-plus"></i>新增</a>
+    <a mat-dialog-actions="add" class="btn btn-primary"><i class="fas fa-plus"></i>新增</a>
   </div>
 </div>
 <table class="table table-striped mt-2">
@@ -56,5 +59,6 @@
   </tr>
   </tbody>
 </table>
+<router-outlet></router-outlet>
 
 
