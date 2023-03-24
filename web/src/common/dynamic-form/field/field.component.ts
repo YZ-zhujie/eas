@@ -1,4 +1,4 @@
-import {AfterViewInit, ChangeDetectorRef, Component, Input, OnInit, ViewChild} from '@angular/core';
+import {AfterViewChecked, AfterViewInit, ChangeDetectorRef, Component, Input, OnInit, ViewChild} from '@angular/core';
 import {FormInfo} from '../../../entity/form-info';
 import {FormGroup, FormGroupDirective} from '@angular/forms';
 import {CdkPortalOutlet, ComponentPortal} from '@angular/cdk/portal';
@@ -12,7 +12,7 @@ import {CommonService} from '../../../service/common.service';
   templateUrl: './field.component.html',
   styleUrls: ['./field.component.css']
 })
-export class FieldComponent implements OnInit, AfterViewInit {
+export class FieldComponent implements OnInit, AfterViewChecked {
 
   @ViewChild('virtualContainer', {read: CdkPortalOutlet})
   virtualPortalOutlet!: CdkPortalOutlet;
@@ -38,13 +38,10 @@ export class FieldComponent implements OnInit, AfterViewInit {
     (ref.instance as {form: FormInfo<any>}).form = this.form;
   }
 
-  ngAfterViewInit(): void {
+  ngAfterViewChecked(): void {
     const component = this.record[this.form.controlType];
     if (component !== undefined) {
-      // 这里不使用setTimeout测试会报错TypeError: Cannot read properties of undefined (reading 'detach')
-      setTimeout(() => {
         this.portalOpenTask(component);
-      });
     } else {
       this.commonService.error(() => {}, `${this.form.controlType}类型不存在`, '逻辑错误');
     }

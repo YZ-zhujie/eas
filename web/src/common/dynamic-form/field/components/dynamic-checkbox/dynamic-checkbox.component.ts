@@ -10,7 +10,7 @@ import {DynamicFormControlInterface} from '../../../../../interface/dynamic-form
 })
 export class DynamicCheckboxComponent implements OnInit, DynamicFormControlInterface {
 
-  form!: FormInfo<any>;
+  @Input() form!: FormInfo<any>;
   formGroup!: FormGroup;
 
   constructor(private fgDirective: FormGroupDirective) { }

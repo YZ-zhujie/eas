@@ -28,10 +28,10 @@ describe('common => dynamic-form => field => FieldComponent', () => {
       controlType: 'textbox',
       type: 'text',
       options: [
-        {value: '1', label: '男'},
-        {value: '0', label: '女'}
+        {value: 1, label: '男'},
+        {value: 0, label: '女'}
       ]
-    } as FormInfo<any>;
+    } as FormInfo<number>;
 
     fixture.detectChanges();
   });

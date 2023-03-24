@@ -7,13 +7,9 @@ import {ComponentType} from '@angular/cdk/portal/portal';
 
 // 自定义组件配置类
 export const DynamicControlsRecords: Record<string, ComponentType<DynamicFormControlInterface>> = {
-  // @ts-ignore
   textbox: DynamicTextboxComponent,
-  // @ts-ignore
   radio: DynamicRadioComponent,
-  // @ts-ignore
   dropdown: DynamicDropdownComponent,
-  // @ts-ignore
   checkbox: DynamicCheckboxComponent
 };
 

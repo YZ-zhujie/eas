@@ -20,25 +20,4 @@ export class TeacherEditComponent implements OnInit {
     this.forms = this.dynamicFormService.getFormInfos(MockApply);
   }
 
-  // convertToFormInfos(): FormInfo<any>[] {
-  //   const apply = MockApply;
-  //   const formInfos: FormInfo<any>[] = [];
-  //   apply.fieldRecords.forEach(fieldRecord => {
-  //     const formInfo = new FormInfo({
-  //       key: fieldRecord.field.key,
-  //       label: fieldRecord.field.label,
-  //       weight: fieldRecord.field.weight,
-  //       controlType: fieldRecord.field.fieldType.type,
-  //       type: fieldRecord.field.type,
-  //       value: fieldRecord.value
-  //     });
-  //     if (DynamicOptionControls.includes(fieldRecord.field.fieldType.type)) {
-  //       formInfo.options = fieldRecord.field.dataSet.dataItems.map((item) => {
-  //         return {value: item.id, label: item.name, weight: item.weight};
-  //       });
-  //     }
-  //     formInfos.push(formInfo);
-  //   });
-  //   return formInfos.sort((a, b) => b.weight - a.weight);
-  // }
 }
