@@ -84,6 +84,22 @@ export class UserApi implements MockApiInterface {
           return this.getCurrentLoginUser();
         }
       },
+      {
+        method: 'GET',
+        url: `${this.baseUrl}/logout`,
+        description: '注销',
+        result: () => {
+          if (this.getCurrentLoginUser() !== null) {
+            this.clearCurrentLoginUser();
+            return null;
+          } else {
+            return new Observable<HttpErrorResponse>(subscriber => {
+              subscriber.next(new HttpErrorResponse({status: 401}));
+              subscriber.complete();
+            });
+          }
+        }
+      },
     ];
   }
 

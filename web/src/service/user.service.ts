@@ -16,7 +16,6 @@ export class UserService {
   constructor(protected httpClient: HttpClient,
               private router: Router,
   ) {
-    this.initCurrentLoginUser().subscribe();
   }
 
   /**
