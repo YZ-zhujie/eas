@@ -4,7 +4,7 @@ import {MockApplyType} from '../../../assets/mock-form-data';
 import {DynamicFormService} from '../../../service/dynamic-form.service';
 
 @Component({
-  selector: 'app-software-hardware-teacher-add',
+  selector: 'app-teacher-add',
   templateUrl: './teacher-add.component.html',
   styleUrls: ['./teacher-add.component.css']
 })
