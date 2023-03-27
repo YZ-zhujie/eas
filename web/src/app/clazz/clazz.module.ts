@@ -1,15 +1,18 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { IndexComponent } from './index/index.component';
+import {NgModule} from '@angular/core';
+import {CommonModule} from '@angular/common';
+import {ClazzIndexComponent} from './clazz-index/clazz-index.component';
+import {ClazzRoutingModule} from './clazz-routing.module';
 
 
 /**
  * 班级模块
  */
 @NgModule({
-  declarations: [IndexComponent],
+  declarations: [ClazzIndexComponent],
   imports: [
-    CommonModule
+    CommonModule,
+    ClazzRoutingModule,
   ]
 })
-export class ClazzModule { }
+export class ClazzModule {
+}

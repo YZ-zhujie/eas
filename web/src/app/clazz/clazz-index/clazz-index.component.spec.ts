@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { IndexComponent } from './index.component';
+import { ClazzIndexComponent } from './clazz-index.component';
 
-describe('clazz->IndexComponent', () => {
-  let component: IndexComponent;
-  let fixture: ComponentFixture<IndexComponent>;
+describe('clazz->ClazzIndexComponent', () => {
+  let component: ClazzIndexComponent;
+  let fixture: ComponentFixture<ClazzIndexComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ IndexComponent ]
+      declarations: [ ClazzIndexComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(IndexComponent);
+    fixture = TestBed.createComponent(ClazzIndexComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
