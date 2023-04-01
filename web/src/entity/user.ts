@@ -1,4 +1,6 @@
 import {RoleType} from './enum/role-type';
+import {ApplyNode} from './audit/apply-node';
+import {AuditUser} from './audit/audit-user';
 
 export interface User {
   /**
@@ -28,4 +30,10 @@ export interface User {
    * 身份
    */
   identity: RoleType;
+
+  /**
+   * 申请结点
+   */
+  applyNodes: ApplyNode[];
+
 }

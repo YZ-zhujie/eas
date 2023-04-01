@@ -1,0 +1,10 @@
+<label class="mt-3">选择用户</label>
+<select [formControl]="userId">
+  <option  *ngFor="let user of auditService.users" [value]="user.id">{{user.name}}</option>
+</select>
+&nbsp;&nbsp;<button (click)="addApplyForCurrentUser()">为当前用户添加申请</button>
+&nbsp;&nbsp;<button (click)="auditService.submitApplysOfCurrentUser()">提交当前用户所有申请</button>
+&nbsp;&nbsp;<button (click)="auditService.consoleData()">打印数据</button>
+<hr>
+<router-outlet></router-outlet>
+

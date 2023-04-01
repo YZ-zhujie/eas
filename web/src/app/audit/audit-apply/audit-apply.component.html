@@ -1,0 +1,32 @@
+<button class="btn btn-primary mt-3 mr-3" routerLink="../">返回</button>
+<button class="btn btn-primary mt-3" routerLink="add">新建申请</button>
+<hr>
+<table class="table table-striped mt-2 col-sm-8">
+  <thead>
+  <tr class="table-primary">
+    <th>序号</th>
+    <th>原因</th>
+    <th>目的地</th>
+    <th>状态</th>
+    <th>申请类型</th>
+    <th>结点</th>
+    <th>操作</th>
+  </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let apply of auditService.getApplysOfCurrentUser(); index as i">
+      <th>{{ i + 1 }}</th>
+      <th>{{apply.reason}}</th>
+      <th>{{apply.destination}}</th>
+      <th>{{apply.status | statusPipe: false }}</th>
+      <th>{{apply.applyType.name}}</th>
+      <th>{{showNodeByApplyNodes(apply.applyNodes)}}</th>
+      <th>
+        <button *ngIf="apply.status === ApplyStatus.unSubmit.value" (click)="onSubmit(apply.id)" class="btn btn-sm btn-primary">
+          申请
+        </button>
+      </th>
+    </tr>
+  </tbody>
+</table>
+<router-outlet></router-outlet>

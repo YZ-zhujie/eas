@@ -1,0 +1,25 @@
+<div *ngIf="auditService.currentUser">
+  <button routerLink="apply" class="btn btn-primary mr-3">申请</button>
+  <button routerLink="task" class="btn btn-primary">任务</button>
+</div>
+<hr>
+<label>所有申请类型:</label>
+<table class="table table-striped mt-2 col-sm-8">
+  <thead>
+  <tr class="table-primary">
+    <th>序号</th>
+    <th>名称</th>
+    <th>结点</th>
+    <th>操作</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr *ngFor="let applyType of auditService.applyTypes; index as i">
+    <td>{{i + 1}}</td>
+    <td>{{applyType.name}}</td>
+    <td>{{showNodeByAuditNodes(applyType.auditNodes)}}</td>
+    <td>
+    </td>
+  </tr>
+  </tbody>
+</table>

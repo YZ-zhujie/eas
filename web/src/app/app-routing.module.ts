@@ -57,6 +57,13 @@ const routes: Routes = [
           title: '测试'
         }
       },
+      {
+        path: 'audit',
+        loadChildren: () => import('./audit/audit.module').then(m => m.AuditModule),
+        data: {
+          title: '测试'
+        }
+      },
     ]
   },
 ];

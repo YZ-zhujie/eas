@@ -61,6 +61,12 @@ export const menus: Array<BaseMenu> = [
     roles: [RoleType.manager.value]
   },
   {
+    name: '审核流demo',
+    url: 'audit',
+    icon: 'fas fa-user-graduate',
+    roles: [RoleType.manager.value]
+  },
+  {
     name: '学生管理',
     url: 'student',
     icon: 'fas fa-user-graduate',

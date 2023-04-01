@@ -14,7 +14,7 @@ export class DialogEntryComponent {
     this.openDialog();
     // 检测全局路由变动
     this.router.events.subscribe(event => {
-      console.log('监听全局路由', event);
+      // console.log('监听全局路由', event);
       // 每当路由发生变动时，检测当前是否打开了DialogEntryComponent
       if (this.getCurrentRoutes()[0].component !== null) {
         if (this.getCurrentRoutes()[0].component.name !== 'DialogEntryComponent') {

@@ -3,6 +3,7 @@
  * */
 
 import {Field} from './field';
+import {AuditNode} from './audit/audit-node';
 
 export interface ApplyType {
   id: number;
@@ -10,4 +11,6 @@ export interface ApplyType {
   name: string;
 
   fields: Field[];
+
+  auditNodes: AuditNode[];
 }

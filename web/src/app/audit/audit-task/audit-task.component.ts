@@ -1,0 +1,74 @@
+import { Component, OnInit } from '@angular/core';
+import {AuditService} from '../audit-service';
+import {AuditStatus} from '../../../entity/audit/audit-status';
+import {AuditUser} from '../../../entity/audit/audit-user';
+import {FormControl, FormGroup, Validators} from '@angular/forms';
+import {Apply} from '../../../entity/apply';
+import {AuditOpinion} from '../../../entity/audit/audit-opinion';
+
+@Component({
+  selector: 'app-audit-task',
+  templateUrl: './audit-task.component.html',
+  styleUrls: ['./audit-task.component.css']
+})
+export class AuditTaskComponent implements OnInit {
+
+  formGroup = new FormGroup({
+    reason: new FormControl(),
+    destination: new FormControl(),
+    result: new FormControl(true, Validators.required),
+    opinion: new FormControl('', Validators.required)
+  });
+
+  auditUserId!: number;
+
+  status = AuditStatus.willAudit.value as AuditStatus;
+  AuditStatus = AuditStatus;
+  auditOpinions: AuditOpinion[] = [];
+  constructor(public auditService: AuditService) { }
+  auditUsers = [] as AuditUser[];
+  auditUser: AuditUser | undefined;
+  apply: Apply | undefined;
+  ngOnInit(): void {
+    this.auditUsers = this.auditService.getAuditUsersOfCurrentUser();
+  }
+
+  isSame(status: number): boolean {
+    return this.status === status;
+  }
+
+  setStatus(value: AuditStatus): void {
+    this.status = value;
+    this.auditUsers = this.auditService.getAuditUsersOfCurrentUser();
+    if (AuditStatus.alreadyAudit.value === value) {
+      this.auditOpinions = this.auditService.getAuditOpinionsOfCurrentUser();
+    }
+  }
+
+  get AuditUsers(): AuditUser[] {
+    this.setStatus(this.status);
+    return this.auditUsers.filter(auditUser => auditUser.status === this.status);
+  }
+
+  showModal(id: number): void {
+    this.auditUserId = id;
+    this.auditUser = this.auditService.getAuditUserById(id) as AuditUser;
+    this.apply = this.auditUser.applyNode.apply;
+    this.auditService.setAuditUserAuditStatus(this.auditUser, AuditStatus.auditing.value);
+    this.formGroup.setValue({
+      reason: this.apply.reason,
+      destination: this.apply.destination,
+      result: true,
+      opinion: ''
+    });
+  }
+
+  onSubmit(): void {
+    console.log('提交审核结果');
+    this.auditService.auditApply(
+      this.auditUserId,
+      Boolean(this.formGroup.get('result')?.value),
+      String(this.formGroup.get('opinion')?.value)
+    );
+  }
+}
