@@ -21,7 +21,7 @@ export class AuditIndexComponent implements OnInit {
       if (i !== 0) {
         str = str + ' ==> ';
       }
-      str = str + this.auditService.getUserById(auditNodes[i].reference)?.name;
+      str = str + this.auditService.getNodeName(auditNodes[i]);
     }
     return str;
   }

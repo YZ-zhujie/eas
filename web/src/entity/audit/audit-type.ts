@@ -11,9 +11,9 @@ export const AuditType = {
     value: 1 as AuditType,
     description: '岗位'
   } as StatusEnum<AuditType>,
-  departmentPost: {
+  organizationPost: {
     value: 2 as AuditType,
-    description: '部门岗位'
+    description: '组织岗位'
   } as StatusEnum<AuditType>,
 };
 

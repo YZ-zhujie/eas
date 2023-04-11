@@ -19,6 +19,10 @@ export class ControlCenterComponent implements OnInit {
       this.setCurrentUser(Number(value));
     });
     this.userId.setValue(1);
+    // 待删
+    // this.addApplyForCurrentUser();
+    // this.auditService.submitApplysOfCurrentUser();
+    // this.userId.setValue(2);
   }
   setCurrentUser(value: number): void {
     const filteredUsers = this.auditService.users.filter(user => user.id === value);

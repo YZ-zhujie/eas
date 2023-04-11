@@ -21,7 +21,7 @@ export class AuditApplyComponent implements OnInit {
       if (i !== 0) {
         str = str + ' ==> ';
       }
-      str = str + this.auditService.getUserById(applyNodes[i].reference)?.name;
+      str = str + this.auditService.getNodeName(applyNodes[i]);
     }
     return str;
   }

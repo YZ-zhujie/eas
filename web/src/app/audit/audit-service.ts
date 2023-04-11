@@ -1,6 +1,6 @@
-import {Injectable, ModuleWithProviders} from '@angular/core';
+import {Injectable} from '@angular/core';
 import {User} from '../../entity/user';
-import {APPLY_TYPES, USERS} from './mock-audit-data';
+import {APPLY_TYPES, ORGANIZATION_POSTS, ORGANIZATIONS, POSTS, USERS} from './mock-audit-data';
 import {AuditNode} from '../../entity/audit/audit-node';
 import {AuditType} from '../../entity/audit/audit-type';
 import {ApplyType} from '../../entity/apply-type';
@@ -10,6 +10,10 @@ import {ApplyNode} from '../../entity/audit/apply-node';
 import {AuditStatus} from '../../entity/audit/audit-status';
 import {AuditUser} from '../../entity/audit/audit-user';
 import {AuditOpinion} from '../../entity/audit/audit-opinion';
+import {Post} from '../../entity/audit/post';
+import {Organization} from '../../entity/audit/organization';
+import {OrganizationPost} from '../../entity/audit/organization-post';
+import {AuditResult} from '../../entity/audit/audit-result';
 
 @Injectable({
   providedIn: 'root'
@@ -17,6 +21,12 @@ import {AuditOpinion} from '../../entity/audit/audit-opinion';
 export class AuditService {
   // 所有用户
   users: User[] = USERS;
+  // 所有岗位
+  posts: Post[] = POSTS;
+  // 所有组织
+  organizations: Organization[] = ORGANIZATIONS;
+  // 所有组织岗位
+  organizationPosts: OrganizationPost[] = ORGANIZATION_POSTS;
   // 当前用户
   currentUser: User = USERS[0];
 
@@ -56,11 +66,24 @@ export class AuditService {
     const applyTypes = this.applyTypes.filter(applyType => {
       let auditNode = applyType.auditNodes[0];
       while (auditNode.front !== undefined) {
+        // 该节点为第一个结点
         auditNode = auditNode.front;
       }
-      return auditNode.reference === this.currentUser?.id;
+      if (auditNode.type === AuditType.user.value) {
+        // 如果结点对应审核类型为用户
+        return auditNode.reference === this.currentUser?.id;
+      } else if (auditNode.type === AuditType.organizationPost.value) {
+        // 如果结点对应审核类型为组织岗位
+        const users = this.getUsersByOrganizationPostId(auditNode.reference);
+        return this.isUsersHaveUser(users, this.currentUser);
+      } else if (auditNode.type === AuditType.post.value) {
+        // 如果结点对应审核类型为岗位
+        const post = this.getPostById(auditNode.reference) as Post;
+        const users = this.getUsersByPostId(post.id);
+        return this.isUsersHaveUser(users, this.currentUser);
+      }
+      return false;
     });
-    console.log('getApplyTypesOfCurrentUser', applyTypes);
     return applyTypes;
   }
 
@@ -86,11 +109,16 @@ export class AuditService {
     applyNode.weight = weight;
     applyNode.id = this.applyNodeId++;
     applyNode.apply = apply;
-    applyNode.type = AuditType.user.value;
+    applyNode.type = auditNode.type;
     applyNode.status = this.getAuditStatusByWeight(weight);
     applyNode.reference = auditNode.reference;
+    if (weight === 1) {
+      applyNode.user = this.currentUser;
+      applyNode.result = AuditResult.agree.value;
+      applyNode.time = new Date().getTime();
+    }
     this.applyNodes.push(applyNode);
-    this.auditUsers.push(this.getAuditUser(applyNode, auditNode.reference));
+    this.addAuditUsersByApplyNode(applyNode);
     return applyNode;
   }
 
@@ -115,7 +143,8 @@ export class AuditService {
         this.currentUser.id === auditUser.user.id &&
         auditUser.applyNode.status !== AuditStatus.willAudit.value &&
         auditUser.applyNode.weight !== 1 &&
-        auditUser.applyNode.apply.status !== ApplyStatus.unSubmit.value
+        auditUser.applyNode.apply.status !== ApplyStatus.unSubmit.value &&
+        !auditUser.deleted
       ) {
         auditUsers.push(auditUser);
       }
@@ -133,12 +162,13 @@ export class AuditService {
     this.applyNodes = applyNodes;
   }
 
-  private getAuditUser(applyNode: ApplyNode, reference: number): AuditUser {
+  private getAuditUser(applyNode: ApplyNode, user: User): AuditUser {
     return {
       id: this.auditUserId++,
       applyNode,
-      user: this.getUserById(reference),
-      status: AuditStatus.willAudit.value
+      user,
+      status: AuditStatus.willAudit.value,
+      deleted: false
     } as AuditUser;
   }
 
@@ -150,22 +180,23 @@ export class AuditService {
     return null;
   }
 
-  auditApply(auditUserId: number, result: boolean, opinion: string): void {
+  auditApply(auditUserId: number, result: boolean, opinion: string, returnNodeWeight = 1): void {
     // 用户状态改变，成为审核完成
     const auditUser = this.getAuditUserById(auditUserId) as AuditUser;
     auditUser.status = AuditStatus.alreadyAudit.value;
     // 添加历史审核意见，申请人的申请结点不添加历史审核意见
     const applyNode = auditUser.applyNode;
     this.addAuditOpinion(opinion, result, auditUser.user, applyNode.apply);
-    // 成功，申请结点修改审核状态,开放下一个审核;补充审核意见，审核时间，审核结果；
+    // 成功，申请结点修改审核状态,开放下一个审核;
+    // 补充审核意见，审核时间，审核结果；
     if (result) {
       this.checkAuditStatusOfApplyNodeByApplyNode(auditUser.applyNode);
-      applyNode.result = result;
-      applyNode.opinion = opinion;
-      applyNode.user = auditUser.user;
+      this.repairApplyNode(applyNode, result, opinion, auditUser.user);
     } else {
-      this.rejectApplyInNode(applyNode);
+      this.rejectApplyInNode(applyNode, returnNodeWeight);
     }
+    // 删除该节点其他审核人;
+    this.deleteOtherAuditUserOfApplyNode(applyNode, auditUser);
   }
 
   private checkAuditStatusOfApplyNodeByApplyNode(applyNode: ApplyNode): void {
@@ -199,16 +230,22 @@ export class AuditService {
     this.auditOpinions.push(auditOpinion);
   }
 
-  private rejectApplyInNode(applyNode: ApplyNode): void {
+  private rejectApplyInNode(applyNode: ApplyNode, returnNodeWeight: number): void {
     const applyNodes = applyNode.apply.applyNodes;
-    applyNode.apply.status = ApplyStatus.unSubmit.value;
-    for (let i = 0; i < applyNodes.length; i++) {
+    if (returnNodeWeight === 1) {
+      applyNode.apply.status = ApplyStatus.unSubmit.value;
+      returnNodeWeight++;
+    } // 申请状态修改为未提交
+    let count = 0; // 记录是否是第一个，第一个要设置为审核中，第一个之后的设置为待审核
+    for (let i = 0; i < applyNodes.length; i++) { // 针对申请结点进行更新
       const node = applyNodes[i];
-      if (node.weight > applyNode.weight) { break; }
-      const auditUser = this.getAuditUserByApplyNodeIdAndUserId(applyNode.id, applyNode.reference);
-      if (auditUser) { auditUser.status = AuditStatus.willAudit.value; }
+      console.log(i + '', node.weight, returnNodeWeight);
+      if (node.weight < returnNodeWeight) { continue; }
+      if (node.weight > applyNode.weight) { break; }  // 如果是当前结点之后的结点直接跳过
+      count++;
+      this.revertAuditUsersByApplyNode(node);    // 针对申请结点的每个 审核用户 设置状态
       if (i !== 0) {
-        node.status = i === 1 ? AuditStatus.auditing.value : AuditStatus.willAudit.value;
+        node.status = count === 1  ? AuditStatus.auditing.value : AuditStatus.willAudit.value;
         node.user = {} as User;
         node.opinion = '';
         node.time = undefined as unknown as number;
@@ -257,12 +294,147 @@ export class AuditService {
     });
   }
 
-  private getAuditUserByApplyNodeIdAndUserId(applyNodeId: number, reference: number): AuditUser | null {
-    for (const auditUser of this.auditUsers) {
-      if (auditUser.applyNode.id === applyNodeId && auditUser.user.id === reference) {
-        return auditUser;
+  getNodeName(node: AuditNode | ApplyNode): string {
+    let name = '';
+    // 通过审核结点类型的不同，查找不同的表，获取不同的name
+    if (node.type === AuditType.user.value) {
+      name = this.getUserById(node.reference)?.name as string;
+    } else if (node.type === AuditType.post.value) {
+      name = this.getPostById(node.reference)?.name as string;
+    } else if (node.type === AuditType.organizationPost.value) {
+      const organizationPost = this.getOrganizationPostById(node.reference) as OrganizationPost;
+      name = this.getNameByOrganizationPost(organizationPost);
+    }
+    return name;
+  }
+
+  private getPostById(reference: number): Post | null {
+    for (const post of this.posts) {
+      if (post.id === reference) {
+        return post;
       }
     }
     return null;
+  }
+
+  private getOrganizationPostById(reference: number): OrganizationPost | null {
+    for (const organizationPost of this.organizationPosts) {
+      if (organizationPost.id === reference) {
+        return organizationPost;
+      }
+    }
+    return null;
+  }
+
+  private getNameByOrganizationPost(organizationPost: OrganizationPost): string {
+    const organization = this.getOrganizationById(organizationPost.organization.id) as Organization;
+    const post = this.getPostById(organizationPost.post.id) as Post;
+    return organization.name + '-' + post.name;
+  }
+
+  private getOrganizationById(id: number): Organization | null {
+    for (const organization of this.organizations) {
+      if (organization.id === id) {
+        return organization;
+      }
+    }
+    return null;
+  }
+
+  private getUsersByOrganizationPostId(reference: number): User[] {
+    const users: User[] = [];
+    this.users.forEach(user => {
+      if (this.isOrganizationPostsHaveById(user.organizationPosts, reference)) {
+        users.push(user);
+      }
+    });
+    return users;
+  }
+
+  private isOrganizationPostsHaveById(organizationPosts: OrganizationPost[], organizationPostId: number): boolean {
+    let status = false;
+    organizationPosts.forEach(organizationPost => {
+      if (organizationPost.id === organizationPostId) {
+        status = true;
+      }
+    });
+    return status;
+  }
+
+  private isUsersHaveUser(users: User[], userToBeChecked: User): boolean {
+    let status = false;
+    users.forEach(user => {
+      if (user.id === userToBeChecked.id) {
+        status = true;
+      }
+    });
+    return status;
+  }
+
+  private getUsersByPostId(postId: number): User[] {
+    let users: User[] = [];
+    this.organizationPosts.forEach(organizationPost => {
+      if (organizationPost.post.id === postId) {
+        users = users.concat(this.getUsersByOrganizationPostId(organizationPost.id));
+      }
+    });
+    return users;
+  }
+
+  private addAuditUsersByApplyNode(applyNode: ApplyNode): void {
+    if (applyNode.type === AuditType.user.value) {
+      this.addAuditUserByUserAndApplyNode(this.getUserById(applyNode.reference) as User, applyNode);
+    } else if (applyNode.type === AuditType.organizationPost.value) {
+      const users = this.getUsersByOrganizationPostId(applyNode.reference);
+      this.addAuditUsersByUsersAndApplyNode(users, applyNode);
+    } else if (applyNode.type === AuditType.post.value) {
+      const users = this.getUsersByPostId(applyNode.reference);
+      this.addAuditUsersByUsersAndApplyNode(users, applyNode);
+    }
+  }
+
+  private addAuditUsersByUsersAndApplyNode(users: User[], applyNode: ApplyNode): void {
+    users.forEach(user => {
+      this.addAuditUserByUserAndApplyNode(user, applyNode);
+    });
+  }
+
+  private addAuditUserByUserAndApplyNode(user: User, applyNode: ApplyNode): void {
+    this.auditUsers.push(this.getAuditUser(applyNode, user));
+  }
+
+  private repairApplyNode(applyNode: ApplyNode, result: boolean, opinion: string, user: User): void {
+    applyNode.result = result;
+    applyNode.opinion = opinion;
+    applyNode.user = user;
+    applyNode.time = new Date().getTime();
+  }
+
+  private deleteOtherAuditUserOfApplyNode(applyNode: ApplyNode, auditUserException: AuditUser): void {
+    this.auditUsers.forEach(auditUser => {
+      if (auditUser.applyNode.id === applyNode.id &&
+        auditUser.id !== auditUserException.id) {
+        auditUser.deleted = true;
+      }
+    });
+  }
+
+  private getAuditUsersByApplyNode(applyNode: ApplyNode): AuditUser[] {
+    return this.auditUsers.filter(auditUser => {
+      return auditUser.applyNode.id === applyNode.id && !auditUser.deleted;
+    });
+  }
+
+  private revertAuditUsersByApplyNode(applyNode: ApplyNode): void {
+    const auditUsers = this.getAuditUsersByApplyNode(applyNode);
+    auditUsers.forEach(auditUser => {
+      if (auditUser) { auditUser.status = AuditStatus.willAudit.value; }
+    });
+  }
+
+  getApplyNodesBefore(applyNode: ApplyNode): ApplyNode[] {
+    const applyNodes = applyNode.apply.applyNodes;
+    return applyNodes.filter(AN => AN.weight < applyNode.weight).
+    sort((a, b) => a.weight - b.weight);
   }
 }

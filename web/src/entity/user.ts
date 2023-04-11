@@ -1,6 +1,6 @@
 import {RoleType} from './enum/role-type';
 import {ApplyNode} from './audit/apply-node';
-import {AuditUser} from './audit/audit-user';
+import {OrganizationPost} from './audit/organization-post';
 
 export interface User {
   /**
@@ -36,4 +36,5 @@ export interface User {
    */
   applyNodes: ApplyNode[];
 
+  organizationPosts: OrganizationPost[];
 }

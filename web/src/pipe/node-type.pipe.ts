@@ -13,8 +13,8 @@ export class NodeTypePipe implements PipeTransform {
     if (value === AuditType.post.value) {
       return AuditType.post.description;
     }
-    if (value === AuditType.departmentPost.value) {
-      return AuditType.departmentPost.description;
+    if (value === AuditType.organizationPost.value) {
+      return AuditType.organizationPost.description;
     }
     return '';
   }

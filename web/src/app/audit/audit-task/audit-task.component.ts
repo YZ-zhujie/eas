@@ -17,7 +17,8 @@ export class AuditTaskComponent implements OnInit {
     reason: new FormControl(),
     destination: new FormControl(),
     result: new FormControl(true, Validators.required),
-    opinion: new FormControl('', Validators.required)
+    opinion: new FormControl('', Validators.required),
+    returnNodeWeight: new FormControl(1)
   });
 
   auditUserId!: number;
@@ -31,6 +32,7 @@ export class AuditTaskComponent implements OnInit {
   apply: Apply | undefined;
   ngOnInit(): void {
     this.auditUsers = this.auditService.getAuditUsersOfCurrentUser();
+    console.log('ngOnInit', this.auditUsers);
   }
 
   isSame(status: number): boolean {
@@ -47,7 +49,8 @@ export class AuditTaskComponent implements OnInit {
 
   get AuditUsers(): AuditUser[] {
     this.setStatus(this.status);
-    return this.auditUsers.filter(auditUser => auditUser.status === this.status);
+    const auditUsers = this.auditUsers.filter(auditUser => auditUser.status === this.status);
+    return auditUsers;
   }
 
   showModal(id: number): void {
@@ -59,7 +62,8 @@ export class AuditTaskComponent implements OnInit {
       reason: this.apply.reason,
       destination: this.apply.destination,
       result: true,
-      opinion: ''
+      opinion: '',
+      returnNodeWeight: 1
     });
   }
 
@@ -68,7 +72,8 @@ export class AuditTaskComponent implements OnInit {
     this.auditService.auditApply(
       this.auditUserId,
       Boolean(this.formGroup.get('result')?.value),
-      String(this.formGroup.get('opinion')?.value)
+      String(this.formGroup.get('opinion')?.value),
+      Number(this.formGroup.get('returnNodeWeight')?.value)
     );
   }
 }

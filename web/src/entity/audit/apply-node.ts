@@ -15,5 +15,5 @@ export interface ApplyNode {
   time: number;
   result: AuditResult;
   weight: number;
-  reference: number;
+  reference: number; // 不同表对应id
 }
