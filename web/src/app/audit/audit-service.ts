@@ -14,6 +14,7 @@ import {Post} from '../../entity/audit/post';
 import {Organization} from '../../entity/audit/organization';
 import {OrganizationPost} from '../../entity/audit/organization-post';
 import {AuditResult} from '../../entity/audit/audit-result';
+import {RecordNode} from '../../entity/audit/record-node';
 
 @Injectable({
   providedIn: 'root'
@@ -43,6 +44,9 @@ export class AuditService {
   // 所有历史审核意见
   auditOpinions: AuditOpinion[] = [];
   auditOpinionId = 1;
+  // 记录结点
+  recordNodes: RecordNode[] = [];
+  recordNodeId = 1;
 
   // apply 中已包含 name 和 destination 属性
   addApply(apply: Apply, applyType: ApplyType): void {
@@ -113,11 +117,10 @@ export class AuditService {
     applyNode.status = this.getAuditStatusByWeight(weight);
     applyNode.reference = auditNode.reference;
     if (weight === 1) {
-      applyNode.user = this.currentUser;
-      applyNode.result = AuditResult.agree.value;
-      applyNode.time = new Date().getTime();
+      this.repairFirstNode(applyNode, );
     }
     this.applyNodes.push(applyNode);
+    this.addRecordNodeByApplyNode(applyNode);
     this.addAuditUsersByApplyNode(applyNode);
     return applyNode;
   }
@@ -143,8 +146,7 @@ export class AuditService {
         this.currentUser.id === auditUser.user.id &&
         auditUser.applyNode.status !== AuditStatus.willAudit.value &&
         auditUser.applyNode.weight !== 1 &&
-        auditUser.applyNode.apply.status !== ApplyStatus.unSubmit.value &&
-        !auditUser.deleted
+        auditUser.applyNode.apply.status !== ApplyStatus.unSubmit.value
       ) {
         auditUsers.push(auditUser);
       }
@@ -187,11 +189,12 @@ export class AuditService {
     // 添加历史审核意见，申请人的申请结点不添加历史审核意见
     const applyNode = auditUser.applyNode;
     this.addAuditOpinion(opinion, result, auditUser.user, applyNode.apply);
+    // 更新已办的申请结点
+    this.repairApplyNode(applyNode, result, opinion, auditUser.user);
+    this.updateRecordNodeByApplyNode(applyNode);
     // 成功，申请结点修改审核状态,开放下一个审核;
-    // 补充审核意见，审核时间，审核结果；
     if (result) {
       this.checkAuditStatusOfApplyNodeByApplyNode(auditUser.applyNode);
-      this.repairApplyNode(applyNode, result, opinion, auditUser.user);
     } else {
       this.rejectApplyInNode(applyNode, returnNodeWeight);
     }
@@ -411,17 +414,15 @@ export class AuditService {
   }
 
   private deleteOtherAuditUserOfApplyNode(applyNode: ApplyNode, auditUserException: AuditUser): void {
-    this.auditUsers.forEach(auditUser => {
-      if (auditUser.applyNode.id === applyNode.id &&
-        auditUser.id !== auditUserException.id) {
-        auditUser.deleted = true;
-      }
+    this.auditUsers = this.auditUsers.filter(auditUser => {
+      return !(auditUser.applyNode.id === applyNode.id &&
+        auditUser.id !== auditUserException.id);
     });
   }
 
   private getAuditUsersByApplyNode(applyNode: ApplyNode): AuditUser[] {
     return this.auditUsers.filter(auditUser => {
-      return auditUser.applyNode.id === applyNode.id && !auditUser.deleted;
+      return auditUser.applyNode.id === applyNode.id;
     });
   }
 
@@ -436,5 +437,45 @@ export class AuditService {
     const applyNodes = applyNode.apply.applyNodes;
     return applyNodes.filter(AN => AN.weight < applyNode.weight).
     sort((a, b) => a.weight - b.weight);
+  }
+
+  private repairFirstNode(applyNode: ApplyNode): void {
+    applyNode.user = this.currentUser;
+    applyNode.result = AuditResult.agree.value;
+    applyNode.time = new Date().getTime();
+  }
+
+  private addRecordNodeByApplyNode(applyNode: ApplyNode): void {
+    this.recordNodes.push({
+      id: this.recordNodeId++,
+      time: applyNode.time,
+      opinion: applyNode.opinion,
+      weight: applyNode.weight,
+      result: AuditResult.agree.value,
+      user: applyNode.user,
+      apply: applyNode.apply
+    } as RecordNode);
+  }
+
+  private updateRecordNodeByApplyNode(applyNode: ApplyNode): void {
+    const recordNode: RecordNode = this.getRecordNodeByApplyNode(applyNode);
+    recordNode.user = applyNode.user;
+    recordNode.opinion = applyNode.opinion;
+    recordNode.result = applyNode.result;
+    recordNode.time = applyNode.time;
+  }
+
+  private getRecordNodeByApplyNode(applyNode: ApplyNode): RecordNode {
+    const recordNodes = this.recordNodes.filter(recordNode =>
+      recordNode.apply.id === applyNode.apply.id &&
+      recordNode.weight === applyNode.weight);
+    if (recordNodes.length > 1) {
+      throw new Error();
+    }
+    return recordNodes[0];
+  }
+
+  getRecordNodesOfCurrentUser(): RecordNode[] {
+    return this.recordNodes.filter(recordNode => recordNode?.user?.id === this.currentUser.id);
   }
 }

@@ -7,5 +7,4 @@ export interface AuditUser {
   applyNode: ApplyNode;
   user: User;
   status: AuditStatus;
-  deleted: boolean;
 }

@@ -51,13 +51,13 @@
   </tr>
   </thead>
   <tbody>
-  <tr *ngFor="let auditOpinion of auditOpinions; index as i">
+  <tr *ngFor="let recordNode of recordNodes; index as i">
     <td>{{ i + 1}}</td>
-    <td>{{ auditOpinion.apply.user.name}}</td>
-    <td>{{ auditOpinion.apply.applyType.name }}</td>
-    <td>{{ auditOpinion.opinion }}</td>
-    <td>{{ auditOpinion.time | date: 'yyyy-MM-dd HH:mm:ss':'+0800' }}</td>
-    <td>{{ auditOpinion.result | auditResult}}</td>
+    <td>{{ recordNode.apply.user.name}}</td>
+    <td>{{ recordNode.apply.applyType.name }}</td>
+    <td>{{ recordNode.opinion }}</td>
+    <td>{{ recordNode.time | date: 'yyyy-MM-dd HH:mm:ss':'+0800' }}</td>
+    <td>{{ recordNode.result | auditResult}}</td>
     <td>
     </td>
   </tr>

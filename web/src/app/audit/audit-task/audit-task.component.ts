@@ -5,6 +5,7 @@ import {AuditUser} from '../../../entity/audit/audit-user';
 import {FormControl, FormGroup, Validators} from '@angular/forms';
 import {Apply} from '../../../entity/apply';
 import {AuditOpinion} from '../../../entity/audit/audit-opinion';
+import {RecordNode} from '../../../entity/audit/record-node';
 
 @Component({
   selector: 'app-audit-task',
@@ -25,7 +26,7 @@ export class AuditTaskComponent implements OnInit {
 
   status = AuditStatus.willAudit.value as AuditStatus;
   AuditStatus = AuditStatus;
-  auditOpinions: AuditOpinion[] = [];
+  recordNodes: RecordNode[] = [];
   constructor(public auditService: AuditService) { }
   auditUsers = [] as AuditUser[];
   auditUser: AuditUser | undefined;
@@ -43,7 +44,7 @@ export class AuditTaskComponent implements OnInit {
     this.status = value;
     this.auditUsers = this.auditService.getAuditUsersOfCurrentUser();
     if (AuditStatus.alreadyAudit.value === value) {
-      this.auditOpinions = this.auditService.getAuditOpinionsOfCurrentUser();
+      this.recordNodes = this.auditService.getRecordNodesOfCurrentUser();
     }
   }
 
