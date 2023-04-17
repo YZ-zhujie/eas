@@ -7,4 +7,5 @@ export interface AuditUser {
   applyNode: ApplyNode;
   user: User;
   status: AuditStatus;
+  isShow: boolean; // 是否对当前用户显示
 }

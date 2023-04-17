@@ -146,7 +146,8 @@ export class AuditService {
         this.currentUser.id === auditUser.user.id &&
         auditUser.applyNode.status !== AuditStatus.willAudit.value &&
         auditUser.applyNode.weight !== 1 &&
-        auditUser.applyNode.apply.status !== ApplyStatus.unSubmit.value
+        auditUser.applyNode.apply.status !== ApplyStatus.unSubmit.value &&
+        auditUser.isShow
       ) {
         auditUsers.push(auditUser);
       }
@@ -170,7 +171,8 @@ export class AuditService {
       applyNode,
       user,
       status: AuditStatus.willAudit.value,
-      deleted: false
+      deleted: false,
+      isShow: true
     } as AuditUser;
   }
 
@@ -199,7 +201,7 @@ export class AuditService {
       this.rejectApplyInNode(applyNode, returnNodeWeight);
     }
     // 删除该节点其他审核人;
-    this.deleteOtherAuditUserOfApplyNode(applyNode, auditUser);
+    this.updateOtherAuditUserOfApplyNode(applyNode, auditUser);
   }
 
   private checkAuditStatusOfApplyNodeByApplyNode(applyNode: ApplyNode): void {
@@ -246,6 +248,11 @@ export class AuditService {
       if (node.weight < returnNodeWeight) { continue; }
       if (node.weight > applyNode.weight) { break; }  // 如果是当前结点之后的结点直接跳过
       count++;
+      // 如果是4结点打回给2结点，3结点不只审过的用户显示，其他用户也进行显示
+      if (count !== 0 && node.weight !== applyNode.weight) {
+        const auditUsers = this.getAuditUsersByApplyNode(node);
+        this.updateAuditUsersIsShow(auditUsers, true);
+      }
       this.revertAuditUsersByApplyNode(node);    // 针对申请结点的每个 审核用户 设置状态
       if (i !== 0) {
         node.status = count === 1  ? AuditStatus.auditing.value : AuditStatus.willAudit.value;
@@ -413,10 +420,11 @@ export class AuditService {
     applyNode.time = new Date().getTime();
   }
 
-  private deleteOtherAuditUserOfApplyNode(applyNode: ApplyNode, auditUserException: AuditUser): void {
-    this.auditUsers = this.auditUsers.filter(auditUser => {
-      return !(auditUser.applyNode.id === applyNode.id &&
-        auditUser.id !== auditUserException.id);
+  private updateOtherAuditUserOfApplyNode(applyNode: ApplyNode, auditUserException: AuditUser): void {
+    this.auditUsers.forEach(auditUser => {
+      if (auditUser.applyNode.id === applyNode.id && auditUser.id !== auditUserException.id) {
+        auditUser.isShow = false;
+      }
     });
   }
 
@@ -477,5 +485,11 @@ export class AuditService {
 
   getRecordNodesOfCurrentUser(): RecordNode[] {
     return this.recordNodes.filter(recordNode => recordNode?.user?.id === this.currentUser.id);
+  }
+
+  updateAuditUsersIsShow(auditUsers: AuditUser[], isShow: boolean): void {
+    auditUsers.forEach(auditUser => {
+      auditUser.isShow = isShow;
+    });
   }
 }
