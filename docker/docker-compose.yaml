@@ -1,0 +1,25 @@
+version: '3.1'
+
+services:
+
+  eas_mysql:
+#   image: mysql:5.7
+    image: mariadb:10.2
+    hostname: mysql57
+    ports:
+      - "3311:3306"
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: yunzhi
+      MYSQL_DATABASE: eas
+    volumes:
+      - ./db:/var/lib/mysql
+    networks:
+      - net
+
+  eas_java:
+#   image: maven:3.6-openjdk-8
+    image: maven:3.8.6-openjdk-8-slim
+
+networks:
+  net:
