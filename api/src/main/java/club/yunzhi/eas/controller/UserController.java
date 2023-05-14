@@ -1,18 +1,20 @@
 package club.yunzhi.eas.controller;
 
 import club.yunzhi.eas.entity.User;
+import club.yunzhi.eas.repository.UserRepository;
 import club.yunzhi.eas.service.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
+import java.util.List;
 
 @RestController
-@RequestMapping("user")
+@RequestMapping("User")
 public class UserController {
   UserService userService;
   HttpServletRequest request;
-
 
   UserController(UserService userService,
                  HttpServletRequest request) {
@@ -20,24 +22,24 @@ public class UserController {
     this.request = request;
   }
 
-  @GetMapping("{id}")
-  public User getById(@PathVariable Long id) {
-    return this.userService.findById(id);
-  }
-
+  //  @GetMapping("{id}")
+//  public User getById(@PathVariable Long id) {
+//    return this.userService.findById(id);
+//  }
+//
   @GetMapping("me")
-  public User getCurrentLoginUser() {
-    return this.userService.getCurrentLoginUser();
+  public User me() {
+    return this.userService.me();
   }
 
-  @PostMapping
-  @ResponseStatus(HttpStatus.CREATED)
-  public User save(@RequestBody User student) {
-    return userService.save(student);
-  }
-
-  @RequestMapping("login")
-  public User login() {
-    return this.userService.login();
+//  @PostMapping
+//  @ResponseStatus(HttpStatus.CREATED)
+//  public User save(@RequestBody User user) {
+//    return userService.save(user);
+//  }
+//
+  @PostMapping("login")
+  public boolean login(@RequestBody User user) {
+    return this.userService.login(user.getUsername(), user.getPassword());
   }
 }

@@ -27,7 +27,8 @@ public class CommandLineRunnerImpl implements CommandLineRunner {
       String password = "yunzhi";
       user.setUsername("13900000000");
       user.setName("admin");
-      user.setPassword(Encoder.getMD5Result(password));
+      user.setPassword(password);
+//      user.setPassword(Encoder.getMD5Result(password));
       user.setIdentity(identity);
       this.userRepository.save(user);
     }

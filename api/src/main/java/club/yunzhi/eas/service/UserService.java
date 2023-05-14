@@ -4,11 +4,12 @@ package club.yunzhi.eas.service;
 import club.yunzhi.eas.entity.User;
 
 public interface UserService {
-  User findById(Long id);
+//  User findById(Long id);
 
-  User save(User student);
+//  User save(User student);
 
-  User login();
+  boolean login(String username, String password);
+//  User login();
 
   /**
    * 判断用户是否登录
@@ -21,5 +22,5 @@ public interface UserService {
    * 获取当前登录用户
    * @return user
    */
-  User getCurrentLoginUser();
+  User me();
 }

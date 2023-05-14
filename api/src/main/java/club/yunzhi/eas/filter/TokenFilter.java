@@ -17,8 +17,6 @@ import java.util.UUID;
 /**
  * 令牌过滤器
  * 继承HttpFilter以过滤http请求与响应
- *
- * @author panjie
  */
 @WebFilter
 public class TokenFilter extends HttpFilter {
@@ -34,14 +32,13 @@ public class TokenFilter extends HttpFilter {
   @Override
   protected void doFilter(HttpServletRequest request, HttpServletResponse response, FilterChain chain) throws IOException, ServletException {
     // 获取 header中的token
-//    String token = request.getHeader(this.TOKEN_KEY);
-    String token = request.getHeader(TOKEN_KEY);
+     String token = request.getHeader(TOKEN_KEY);
     if (!this.validateToken(token)) {
-      // 如果无效则分发送的token
+//      // 如果无效则分发送的token
       token = this.makeToken();
       logger.info("原token无效，发布的新的token为" + token);
-
-      // 设置header中的auth-token
+//
+//      // 设置header中的auth-token
       request = new HttpServletRequestTokenWrapper(request, token);
     }
 
@@ -49,8 +46,10 @@ public class TokenFilter extends HttpFilter {
     response.setHeader(TOKEN_KEY, token);
 
     logger.info("在控制器被调用以前执行");
+
     // 转发数据。spring开始调用控制器中的特定方法
     chain.doFilter(request, response);
+
     logger.info("在控制器被调用以后执行");
   }
 

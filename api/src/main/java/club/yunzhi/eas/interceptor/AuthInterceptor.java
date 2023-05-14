@@ -4,6 +4,7 @@ import club.yunzhi.eas.filter.TokenFilter;
 import club.yunzhi.eas.service.UserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
@@ -18,9 +19,11 @@ import javax.servlet.http.HttpServletResponse;
  * @author panjie
  */
 @Component
-public class AuthInterceptor implements HandlerInterceptor {
+public class AuthInterceptor extends HandlerInterceptorAdapter {
   private static final Logger logger = LoggerFactory.getLogger(AuthInterceptor.class);
-  UserService userService;
+  private UserService userService;
+
+  @Autowired
   AuthInterceptor(UserService userService) {
     this.userService = userService;
   }
@@ -28,15 +31,17 @@ public class AuthInterceptor implements HandlerInterceptor {
   @Override
   public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
     throws Exception {
+
     // 获取请求地址及请求方法
     String url = request.getRequestURI();
     String method = request.getMethod();
-    //  && "GET".equals(method)
+
     // 判断请求地址、方法是否与用户登录相同
-    if ("/user/login".equals(url) && "GET".equals(method)) {
+    if ("/User/login".equals(url) && "POST".equals(method)) {
       return true;
     }
-    // auth-token是否绑定了用户
+
+    // auth-token是否绑定了用户(此处可能有问题)
     String authToken = request.getHeader(TokenFilter.TOKEN_KEY);
     if (this.userService.isLogin(authToken)) {
       System.out.println("用户已登录");
@@ -48,7 +53,7 @@ public class AuthInterceptor implements HandlerInterceptor {
     return false;
   }
 
-  @Override
+//  @Override
   public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler,
                          @Nullable ModelAndView modelAndView) throws Exception {
     logger.info("执行拦截器postHandle");
