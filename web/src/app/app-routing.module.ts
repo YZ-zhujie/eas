@@ -37,6 +37,13 @@ const routes: Routes = [
         }
       },
       {
+        path: 'grade',
+        loadChildren: () => import('./grade/grade.module').then(m => m.GradeModule),
+        data: {
+          title: '年级管理'
+        }
+      },
+      {
         path: 'teacher',
         loadChildren: () => import('./teacher/teacher.module').then(m => m.TeacherModule),
         data: {
