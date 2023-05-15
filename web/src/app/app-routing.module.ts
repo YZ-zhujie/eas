@@ -44,6 +44,13 @@ const routes: Routes = [
         },
       },
       {
+        path: 'student',
+        loadChildren: () => import('./student/student.module').then(m => m.StudentModule),
+        data: {
+          title: '学生管理'
+        }
+      },
+      {
         path: 'post',
         loadChildren: () => import('./post/post.module').then(m => m.PostModule),
         data: {

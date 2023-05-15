@@ -1,15 +1,17 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {IndexModule} from './index/index.module';
+import {StudentRoutingModule} from './student-routing.module';
+import {StudentIndexComponent} from './student-index/student-index.component';
+
 
 /**
  * 学生模块
  */
 @NgModule({
-  declarations: [],
+  declarations: [StudentIndexComponent],
   imports: [
     CommonModule,
-    IndexModule,
+    StudentRoutingModule
   ]
 })
 export class StudentModule {
