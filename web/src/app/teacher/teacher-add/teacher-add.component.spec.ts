@@ -2,7 +2,7 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {TeacherAddComponent} from './teacher-add.component';
 
-describe('teacher -> AddComponent', () => {
+describe('teacher -> ScheduleAddComponent', () => {
   let component: TeacherAddComponent;
   let fixture: ComponentFixture<TeacherAddComponent>;
 
