@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { LabCourseComponent } from './lab-course/lab-course.component';
 import { LabCourseIndexComponent } from './lab-course-index/lab-course-index.component';
 
 
@@ -8,7 +7,7 @@ import { LabCourseIndexComponent } from './lab-course-index/lab-course-index.com
  * 实验课程模块
  */
 @NgModule({
-  declarations: [LabCourseComponent, LabCourseIndexComponent],
+  declarations: [LabCourseIndexComponent],
   imports: [
     CommonModule
   ]

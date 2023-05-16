@@ -19,7 +19,7 @@ describe('GradeIndexComponent', () => {
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
-  fit('should create', () => {
+  it('should create', () => {
     expect(component).toBeTruthy();
   });
 });
