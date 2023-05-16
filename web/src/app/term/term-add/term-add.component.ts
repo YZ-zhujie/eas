@@ -1,21 +1,11 @@
-import {Component, Inject, Injectable, OnInit} from '@angular/core';
-import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
+import {Component, OnInit} from '@angular/core';
 @Component({
   selector: 'app-term-schedule-add',
   templateUrl: './term-add.component.html',
   styleUrls: ['./term-add.component.css']
 })
 export class TermAddComponent implements OnInit {
-  name: string | undefined;
-  constructor(
-    public dialogRef: MatDialogRef<TermAddComponent>,
-  ) {}
+  constructor() {}
   ngOnInit(): void {
-  }
-  onNoClick(): void {
-    this.dialogRef.close();
-  }
-  onOkClick(): void {
-    this.dialogRef.close();
   }
 }

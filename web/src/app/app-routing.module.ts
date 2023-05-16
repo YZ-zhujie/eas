@@ -31,6 +31,13 @@ const routes: Routes = [
         }
       },
       {
+        path: 'clazz',
+        loadChildren: () => import('./clazz/clazz.module').then(m => m.ClazzModule),
+        data: {
+          title: '班级管理'
+        }
+      },
+      {
         path: 'teacher',
         loadChildren: () => import('./teacher/teacher.module').then(m => m.TeacherModule),
         data: {
@@ -77,6 +84,13 @@ const routes: Routes = [
         loadChildren: () => import('./software-hardware/software-hardware.module').then(m => m.SoftwareHardwareModule),
         data: {
           title: '软硬件管理'
+        }
+      },
+      {
+        path: 'test',
+        loadChildren: () => import('./test/test.module').then(m => m.TestModule),
+        data: {
+          title: '测试'
         }
       },
     ]

@@ -34,6 +34,35 @@ angular-test:
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
+spring-test:
+  # 后台使用docker来构建
+  tags:
+    - docker
+  stage: unit-test
+  image: maven:3.6-openjdk-8
+  services:
+    - name: mysql:5.7
+      alias: mysql
+      variables:
+        MYSQL_ROOT_PASSWORD: root
+        MYSQL_DATABASE: eas
+      command: ['mysqld', '--character-set-server=utf8mb4', '--collation-server=utf8mb4_unicode_ci']
+  cache:
+    - key:
+       files:
+          - api/pom.xml
+      paths:
+        - /root/.m2
+        - /usr/share/maven/ref/
+  before_script:
+    - cd api
+  script:
+    - env
+    - mvn -v
+    - mvn package
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+
 
 dingding-error:
   stage: notify

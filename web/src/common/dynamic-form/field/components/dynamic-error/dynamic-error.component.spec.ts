@@ -25,7 +25,7 @@ describe('common => dynamic-form => field => DynamicErrorComponent', () => {
     component.form = {
       key: 'test',
       label: '姓名',
-      order: 1,
+      weight: 1,
       controlType: 'textbox',
       type: 'text'
     } as FormInfo<any>;

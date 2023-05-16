@@ -8,19 +8,9 @@ import {TermAddComponent} from '../term-add/term-add.component';
   styleUrls: ['./term-edit.component.css']
 })
 export class TermEditComponent implements OnInit {
-
   title: string | undefined;
-  constructor(
-    public dialogRef: MatDialogRef<TermAddComponent>,
-    ) { }
-
+  constructor() { }
   ngOnInit(): void {
-  }
-  onNoClick(): void {
-    this.dialogRef.close();
-  }
-  onOkClick(): void {
-    this.dialogRef.close();
   }
 
 }

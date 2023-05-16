@@ -1,15 +1,16 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {FormGroup, FormGroupDirective} from '@angular/forms';
 import {FormInfo} from '../../../../../entity/form-info';
+import {DynamicFormControlInterface} from '../../../../../interface/dynamic-form.interface';
 
 @Component({
   selector: 'app-dynamic-checkbox',
   templateUrl: './dynamic-checkbox.component.html',
   styleUrls: ['./dynamic-checkbox.component.scss']
 })
-export class DynamicCheckboxComponent implements OnInit {
+export class DynamicCheckboxComponent implements OnInit, DynamicFormControlInterface {
 
-  @Input() form!: FormInfo<any>;
+  form!: FormInfo<any>;
   formGroup!: FormGroup;
 
   constructor(private fgDirective: FormGroupDirective) { }

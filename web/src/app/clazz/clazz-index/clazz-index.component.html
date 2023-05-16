@@ -7,7 +7,7 @@
     <!--    <button class="btn btn-info" type="button">-->
     <!--      <i class="fas fa-file-import"></i>导入-->
     <!--    </button>-->
-    <a class="btn btn-primary" ><i class="fas fa-plus"></i>新增</a>
+    <a routerLink="add" class="btn btn-primary"><i class="fas fa-plus"></i>新增</a>
   </div>
 </div>
 <table class="table table-striped mt-2">
@@ -31,7 +31,7 @@
     <td>软件工程</td>
     <td>信息技术工程学院</td>
     <td>
-      <a class="btn btn-sm btn-primary mr-1" data-toggle="modal" data-target="#editModal"><i class="fas fa-edit"></i>编辑</a>
+      <a routerLink="edit/1" class="btn btn-sm btn-primary mr-1"><i class="fas fa-edit"></i>编辑</a>
       <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
     </td>
   </tr>
@@ -43,7 +43,7 @@
     <td>软件工程</td>
     <td>信息技术工程学院</td>
     <td>
-      <a class="btn btn-sm btn-primary mr-1" routerLink="edit"><i class="fas fa-edit"></i>编辑</a>
+      <a routerLink="edit/1" class="btn btn-sm btn-primary mr-1"><i class="fas fa-edit"></i>编辑</a>
       <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
     </td>
   </tr>
@@ -55,12 +55,12 @@
     <td>软件工程</td>
     <td>信息技术工程学院</td>
     <td>
-      <a class="btn btn-sm btn-primary mr-1" routerLink="edit"><i class="fas fa-edit"></i>编辑</a>
+      <a routerLink="edit/1" class="btn btn-sm btn-primary mr-1"><i class="fas fa-edit"></i>编辑</a>
       <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
     </td>
   </tr>
   </tbody>
 </table>
-
+<router-outlet></router-outlet>
 
 

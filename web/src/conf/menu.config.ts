@@ -80,10 +80,23 @@ export const menus: Array<BaseMenu> = [
     roles: [RoleType.manager.value]
   },
   {
+<<<<<<< HEAD
     name: '实验项目',
     url: 'test-item',
     icon: 'fas fa-university',
     roles: [RoleType.manager.value]
+=======
+    name: '测试',
+    url: 'test',
+    icon: 'fas fa-user-graduate',
+    roles: [RoleType.manager.value]
+  },
+  {
+    name: '实验课程',
+    url: 'lab-course',
+    icon: 'fas fa-user-graduate',
+    roles: [RoleType.teacher.value]
+>>>>>>> 760cd3817ac246b46f9ab94309e7aa1f6a696c75
   },
   {
     name: '实验课程',
