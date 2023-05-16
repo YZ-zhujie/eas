@@ -1,0 +1,18 @@
+spring:
+  datasource:
+#    提交机器人测试，数据库
+    url: "jdbc:mysql://mysql/eas?characterEncoding=utf-8"
+    username: "root"
+    password: "root"
+#    生产数据库
+#    url: "jdbc:mysql://localhost:3311/eas?characterEncoding=utf-8"
+#    username: "root"
+#    password: "yunzhi"
+  jpa:
+    generate-ddl: true
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: "org.hibernate.dialect.MySQL57Dialect"
+    hibernate:
+      ddl-auto: "create-drop"

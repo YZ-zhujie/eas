@@ -10,9 +10,6 @@ describe('TermEditComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [ TermEditComponent ],
-      providers: [
-        { provide: MatDialogRef, useValue: {} },
-      ],
     })
     .compileComponents();
   });

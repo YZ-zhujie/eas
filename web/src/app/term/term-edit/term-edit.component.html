@@ -1,8 +1,5 @@
 <h1 mat-dialog-title>Hi! term-edit works</h1>
-<div mat-dialog-content>
-  <p>What's your favorite animal?</p>
-</div>
 <div mat-dialog-actions>
-  <button mat-button (click)="onNoClick()">No Thanks</button>
-  <button mat-button (click)="onOkClick()" cdkFocusInitial>Ok</button>
+  <button mat-button routerLink="term">No Thanks</button>
+  <button mat-button routerLink="term" cdkFocusInitial>Ok</button>
 </div>

@@ -18,14 +18,18 @@ const routes: Routes = [
         }
       },
       {
+<<<<<<< HEAD
         path: 'schedule-edit',
+=======
+        path: 'edit/:TermId',
+>>>>>>> 760cd3817ac246b46f9ab94309e7aa1f6a696c75
         component: DialogEntryComponent,
         data: {
           component: TermEditComponent
         }
       }
     ]
-  }
+  },
 ];
 
 @NgModule({

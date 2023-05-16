@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
-import swal, {SweetAlertIcon, SweetAlertResult} from 'sweetalert2';
+import swal, {SweetAlertResult} from 'sweetalert2';
+import {User} from '../entity/user';
+import {FormInfo} from '../entity/form-info';
 
 @Injectable({
   providedIn: 'root'

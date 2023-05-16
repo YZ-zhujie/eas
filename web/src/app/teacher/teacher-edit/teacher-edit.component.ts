@@ -1,4 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import {FormInfo} from '../../../entity/form-info';
+import {MockApply} from '../../../assets/mock-form-data';
+import {DynamicFormService} from '../../../service/dynamic-form.service';
 
 @Component({
   selector: 'app-schedule-edit',
@@ -8,9 +11,12 @@ import { Component, OnInit } from '@angular/core';
 export class TeacherEditComponent implements OnInit {
   teacherId: number | undefined;
 
-  constructor() { }
+  forms: FormInfo<any>[] = [];
+
+  constructor(private dynamicFormService: DynamicFormService) { }
 
   ngOnInit(): void {
+    this.forms = this.dynamicFormService.getFormInfos(MockApply);
   }
 
 }

@@ -1,0 +1,62 @@
+<div class="row mt-3 mb-3">
+  <div class="col-md-8">
+    <form class="form-inline">
+      <input type="text" class="form-control mr-2" placeholder="实验报告名称">
+      <button type="submit" class="btn btn-info"><i class="fas fa-search"></i> 查询</button>
+    </form>
+  </div>
+  <div class="col-md-4 text-right">
+    <a routerLink="add" class="btn btn-primary"><i class="fas fa-plus"></i>新增</a>
+  </div>
+</div>
+<table class="table table-striped mt-2">
+  <thead>
+  <tr class="table-primary">
+    <th>序号</th>
+    <th>学生名称</th>
+    <th>状态</th>
+    <th>审核人</th>
+    <th>审核状态</th>
+<!--    <th>实验项目排课</th>-->
+    <th>操作</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+    <td>1</td>
+    <td>张三</td>
+    <td>已审核</td>
+    <td>三毛</td>
+    <td>通过</td>
+<!--    <td></td>-->
+    <td>
+      <a class="btn btn-sm btn-primary mr-1" routerLink="edit"><i class="fas fa-edit"></i>编辑</a>
+      <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
+    </td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>王五</td>
+    <td>已审核</td>
+    <td>秦明</td>
+    <td>拒绝</td>
+<!--    <td></td>-->
+    <td>
+      <a class="btn btn-sm btn-primary mr-1" routerLink="edit"><i class="fas fa-edit"></i>编辑</a>
+      <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
+    </td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>李四</td>
+    <td>未审核</td>
+    <td>狗蛋</td>
+    <td>拒绝</td>
+<!--    <td></td>-->
+    <td>
+      <a class="btn btn-sm btn-primary mr-1" routerLink="edit"><i class="fas fa-edit"></i>编辑</a>
+      <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
+    </td>
+  </tr>
+  </tbody>
+</table>

@@ -1,5 +1,5 @@
 import {NgModule} from '@angular/core';
-import {MatDialogModule} from '@angular/material/dialog';
+import {MatDialogModule, MatDialogRef} from '@angular/material/dialog';
 import {DialogEntryComponent} from './dialog-entry.component';
 
 @NgModule({
@@ -9,6 +9,12 @@ import {DialogEntryComponent} from './dialog-entry.component';
   imports: [
     MatDialogModule
   ],
+  providers: [
+    {provide: MatDialogRef, useValue: {}},
+  ],
+  exports: [
+    DialogEntryComponent
+  ]
 })
 export class DialogEntryModule {
 }

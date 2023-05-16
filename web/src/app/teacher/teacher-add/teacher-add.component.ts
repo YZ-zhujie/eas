@@ -1,4 +1,7 @@
 import {Component, OnInit} from '@angular/core';
+import {FormInfo} from '../../../entity/form-info';
+import {MockApplyType} from '../../../assets/mock-form-data';
+import {DynamicFormService} from '../../../service/dynamic-form.service';
 
 @Component({
   selector: 'app-software-hardware-teacher-schedule-add',
@@ -7,9 +10,11 @@ import {Component, OnInit} from '@angular/core';
 })
 export class TeacherAddComponent implements OnInit {
 
-  constructor() { }
+  forms: FormInfo<any>[] = [];
+
+  constructor(private dynamicFormService: DynamicFormService) { }
 
   ngOnInit(): void {
+    this.forms = this.dynamicFormService.getFormInfos(MockApplyType);
   }
-
 }

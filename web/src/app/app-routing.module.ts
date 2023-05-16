@@ -31,6 +31,13 @@ const routes: Routes = [
         }
       },
       {
+        path: 'clazz',
+        loadChildren: () => import('./clazz/clazz.module').then(m => m.ClazzModule),
+        data: {
+          title: '班级管理'
+        }
+      },
+      {
         path: 'teacher',
         loadChildren: () => import('./teacher/teacher.module').then(m => m.TeacherModule),
         data: {
@@ -45,10 +52,24 @@ const routes: Routes = [
         },
       },
       {
+        path: 'organization',
+        loadChildren: () => import('./organization/organization.module').then(m => m.OrganizationModule),
+        data: {
+          title: '组织管理'
+        },
+      },
+      {
         path: 'test-item',
         loadChildren: () => import('./test-item/test-item.module').then(m => m.TestItemModule),
         data: {
           title: '实验项目'
+        }
+      },
+      {
+        path: 'test-report',
+        loadChildren: () => import('./test-report/test-report.module').then(m => m.TestReportModule),
+        data: {
+          title: '实验报告'
         }
       },
       {
@@ -63,6 +84,13 @@ const routes: Routes = [
         loadChildren: () => import('./software-hardware/software-hardware.module').then(m => m.SoftwareHardwareModule),
         data: {
           title: '软硬件管理'
+        }
+      },
+      {
+        path: 'test',
+        loadChildren: () => import('./test/test.module').then(m => m.TestModule),
+        data: {
+          title: '测试'
         }
       },
     ]
