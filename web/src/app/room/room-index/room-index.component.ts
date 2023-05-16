@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 
+/**
+ * 教室列表 index
+ */
 @Component({
   selector: 'app-room-index',
   templateUrl: './room-index.component.html',
