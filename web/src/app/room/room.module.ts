@@ -8,7 +8,7 @@ import { RoomIndexComponent } from './room-index/room-index.component';
  * 教室模块
  */
 @NgModule({
-  declarations: [NoComponent, RoomIndexComponent],
+  declarations: [RoomIndexComponent],
   imports: [
     CommonModule
   ]
