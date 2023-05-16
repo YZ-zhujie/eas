@@ -64,6 +64,13 @@ const routes: Routes = [
           title: '测试'
         }
       },
+      {
+        path: 'test-item',
+        loadChildren: () => import('./test-item/test-item.module').then(m => m.TestItemModule),
+        data: {
+          title: '实验项目'
+        }
+      },
     ]
   },
 ];

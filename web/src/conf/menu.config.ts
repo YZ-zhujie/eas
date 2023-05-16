@@ -94,7 +94,7 @@ export const menus: Array<BaseMenu> = [
     name: '实验项目',
     url: 'lab-project',
     icon: 'fas fa-user-graduate',
-    roles: [RoleType.teacher.value]
+    roles: [RoleType.manager.value]
   },
   {
     name: '实验报告',
