@@ -25,6 +25,12 @@ export const menus: Array<BaseMenu> = [
     roles: [RoleType.manager.value]
   },
   {
+    name: '实验项目',
+    url: 'test-item',
+    icon: 'fas fa-university',
+    roles: [RoleType.manager.value]
+  },
+  {
     name: '岗位管理',
     url: 'post',
     icon: 'fas fa-university',
@@ -94,7 +100,7 @@ export const menus: Array<BaseMenu> = [
     name: '实验项目',
     url: 'lab-project',
     icon: 'fas fa-user-graduate',
-    roles: [RoleType.teacher.value]
+    roles: [RoleType.manager.value]
   },
   {
     name: '实验报告',
