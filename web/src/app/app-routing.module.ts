@@ -79,6 +79,13 @@ const routes: Routes = [
           title: '实验项目'
         }
       },
+      {
+        path: 'schedule',
+        loadChildren: () => import('./schedule/schedule.module').then(m => m.ScheduleModule),
+        data: {
+          title: '排课管理'
+        }
+      },
     ]
   },
 ];
