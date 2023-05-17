@@ -3,7 +3,7 @@ import {MatDialogRef} from '@angular/material/dialog';
 import {TermAddComponent} from '../term-add/term-add.component';
 
 @Component({
-  selector: 'app-term-edit',
+  selector: 'app-term-schedule-edit',
   templateUrl: './term-edit.component.html',
   styleUrls: ['./term-edit.component.css']
 })

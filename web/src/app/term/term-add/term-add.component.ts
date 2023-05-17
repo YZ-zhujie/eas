@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 @Component({
-  selector: 'app-term-add',
+  selector: 'app-term-schedule-add',
   templateUrl: './term-add.component.html',
   styleUrls: ['./term-add.component.css']
 })
