@@ -8,6 +8,21 @@
   <div class="col-md-4 text-right">
     <a routerLink="add" class="btn btn-primary"><i class="fas fa-plus"></i>新增</a>
   </div>
+
+  <div class="col-md-8">
+    <br>
+    <form class="form-inline">
+      <p> 本页大小</p>
+      <select  class="form-control mr-2" >
+        <option value="1">10条</option>
+        <option value="2">20条</option>
+        <option value="3">50条</option>
+        <option value="4">100条</option>
+      </select>
+
+    </form>
+  </div>
+
 </div>
 <table class="table table-striped mt-2">
   <thead>
@@ -50,7 +65,6 @@
 </table>
 <nav class="row justify-content-md-center" >
   <ul class="pagination col-md-auto">
-    <li class="page-item"><span class="page-link">每页5条</span></li>
     <li class="page-item"><span class="page-link">上一页</span></li>
     <li class="page-item">
       <span class="page-link" >1</span>
