@@ -45,10 +45,31 @@ const routes: Routes = [
         },
       },
       {
+        path: 'schedule',
+        loadChildren: () => import('./schedule/schedule.module').then(m => m.ScheduleModule),
+        data: {
+          title: '排课管理'
+        },
+      },
+      {
+        path: 'organization',
+        loadChildren: () => import('./organization/organization.module').then(m => m.OrganizationModule),
+        data: {
+          title: '组织管理'
+        },
+      },
+      {
         path: 'test-item',
         loadChildren: () => import('./test-item/test-item.module').then(m => m.TestItemModule),
         data: {
           title: '实验项目'
+        }
+      },
+      {
+        path: 'test-report',
+        loadChildren: () => import('./test-report/test-report.module').then(m => m.TestReportModule),
+        data: {
+          title: '实验报告'
         }
       },
       {

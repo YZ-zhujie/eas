@@ -20,7 +20,7 @@ const routes: Routes = [
     }
   },
   {
-    path: 'edit',
+    path: 'schedule-edit',
     component: PostEditComponent,
     data: {
       title: '编辑',

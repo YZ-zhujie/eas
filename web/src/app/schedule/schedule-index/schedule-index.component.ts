@@ -13,3 +13,9 @@ export class ScheduleIndexComponent implements OnInit {
   }
 
 }
+<<<<<<< HEAD
+=======
+
+
+
+>>>>>>> origin/24

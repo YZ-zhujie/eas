@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import {Route, Router} from '@angular/router';
 
 @Component({
-  selector: 'app-software-hardware-teacher-add',
+  selector: 'app-software-hardware-teacher-schedule-add',
   templateUrl: './software-hardware-add.component.html',
   styleUrls: ['./software-hardware-add.component.css']
 })

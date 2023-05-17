@@ -34,9 +34,18 @@ export class DialogEntryComponent {
     });
   }
   private getRelativeBackUrl(): string {
+<<<<<<< HEAD
+    if (this.url === 'add') {
+      return '../';
+    } else if (this.url === 'schedule-edit') {
+      return '../../';
+    } else {
+      return '../';
+=======
     let result = '';
     for (const item of this.url) {
       result = result + '../';
+>>>>>>> 760cd3817ac246b46f9ab94309e7aa1f6a696c75
     }
     return result;
   }

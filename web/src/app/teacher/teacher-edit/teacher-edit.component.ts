@@ -4,7 +4,7 @@ import {MockApply} from '../../../assets/mock-form-data';
 import {DynamicFormService} from '../../../service/dynamic-form.service';
 
 @Component({
-  selector: 'app-edit',
+  selector: 'app-schedule-edit',
   templateUrl: './teacher-edit.component.html',
   styleUrls: ['./teacher-edit.component.css']
 })
