@@ -59,6 +59,13 @@ const routes: Routes = [
         }
       },
       {
+        path: 'college',
+        loadChildren: () => import('./college/college.module').then(m => m.CollegeModule),
+        data: {
+          title: '学院管理'
+        }
+      },
+      {
         path: 'software-hardware',
         loadChildren: () => import('./software-hardware/software-hardware.module').then(m => m.SoftwareHardwareModule),
         data: {
