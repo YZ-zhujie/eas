@@ -12,13 +12,13 @@
   <div class="col-md-8">
     <br>
     <form class="form-inline">
-      <p> 本页大小</p>
-      <select  class="form-control mr-2" >
-        <option value="1">10条</option>
-        <option value="2">20条</option>
-        <option value="3">50条</option>
-        <option value="4">100条</option>
+      <label class="mr-1">每页</label>
+      <select class="form-control-sm form-control mr-1">
+        <option>20</option>
+        <option>50</option>
+        <option>100</option>
       </select>
+      <label>条</label>
 
     </form>
   </div>
@@ -48,7 +48,7 @@
     <td>2022-2023(1)</td>
     <td>通信原理</td>
     <td>
-      <a routerLink="edit/1" class="btn btn-sm btn-primary mr-1"><i class="fas fa-edit"></i>编辑</a>
+      <a routerLink="edit/2" class="btn btn-sm btn-primary mr-1"><i class="fas fa-edit"></i>编辑</a>
       <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
     </td>
   </tr>
@@ -57,7 +57,7 @@
     <td>2022-2023(2)</td>
     <td>数字电路</td>
     <td>
-      <a routerLink="edit/1" class="btn btn-sm btn-primary mr-1"><i class="fas fa-edit"></i>编辑</a>
+      <a routerLink="edit/3" class="btn btn-sm btn-primary mr-1"><i class="fas fa-edit"></i>编辑</a>
       <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
     </td>
   </tr>
@@ -78,6 +78,7 @@
     <li class="page-item"><span class="page-link">下一页</span></li>
   </ul>
 </nav>
+<router-outlet></router-outlet>
 
 
 
