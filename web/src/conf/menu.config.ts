@@ -101,5 +101,11 @@ export const menus: Array<BaseMenu> = [
     url: 'lab-paper',
     icon: 'fas fa-user-graduate',
     roles: [RoleType.student.value]
+  },
+  {
+    name: '学院管理',
+    url: 'college',
+    icon: 'fas fa-user-graduate',
+    roles: [RoleType.manager.value]
   }
 ];
