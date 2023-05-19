@@ -80,6 +80,13 @@ const routes: Routes = [
         }
       },
       {
+        path: 'user',
+        loadChildren: () => import('./user/user.module').then(m => m.UserModule),
+        data: {
+          title: '用户管理'
+        }
+      },
+      {
         path: 'schedule',
         loadChildren: () => import('./schedule/schedule.module').then(m => m.ScheduleModule),
         data: {
