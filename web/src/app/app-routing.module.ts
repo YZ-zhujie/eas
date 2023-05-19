@@ -101,6 +101,13 @@ const routes: Routes = [
         }
       },
       {
+        path: 'user-tag',
+        loadChildren: () => import('./user-tag/user-tag.module').then(m => m.UserTagModule),
+        data: {
+          title: '用户标签管理'
+        }
+      },
+      {
         path: 'tag',
         loadChildren: () => import('./tag/tag.module').then(m => m.TagModule),
         data: {

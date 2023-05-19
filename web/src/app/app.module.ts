@@ -13,7 +13,7 @@ import { TestItemIndexComponent } from './test-item/test-item-index/test-item-in
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
   ],
   imports: [
     // Demo环境使用ApiDemoModule
