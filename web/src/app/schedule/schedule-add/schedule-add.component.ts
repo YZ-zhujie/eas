@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 
+/*
+*排课列表add
+ */
 @Component({
   selector: 'app-schedule-add',
   templateUrl: './schedule-add.component.html',
