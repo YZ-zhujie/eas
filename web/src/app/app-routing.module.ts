@@ -100,6 +100,13 @@ const routes: Routes = [
           title: '排课管理'
         }
       },
+      {
+        path: 'tag',
+        loadChildren: () => import('./tag/tag.module').then(m => m.TagModule),
+        data: {
+          title: '标签管理'
+        }
+      },
     ]
   },
 ];
