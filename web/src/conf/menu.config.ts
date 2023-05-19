@@ -107,5 +107,5 @@ export const menus: Array<BaseMenu> = [
     url: 'college',
     icon: 'fas fa-user-graduate',
     roles: [RoleType.manager.value]
-  }
+  },
 ];
