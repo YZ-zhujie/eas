@@ -1,6 +1,6 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { IndexComponent } from './index/index.component';
+import {NgModule} from '@angular/core';
+import {CommonModule} from '@angular/common';
+import {IndexComponent} from './index/index.component';
 import {TagRoutingModule} from './tag-routing.module';
 
 /**
@@ -13,4 +13,5 @@ import {TagRoutingModule} from './tag-routing.module';
     TagRoutingModule
   ]
 })
-export class TagModule { }
+export class TagModule {
+}
