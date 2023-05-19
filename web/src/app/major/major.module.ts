@@ -3,8 +3,9 @@ import { CommonModule } from '@angular/common';
 import { MajorIndexComponent } from './major-index/major-index.component';
 
 
-
-
+/**
+ * 系(专业)模块
+ */
 @NgModule({
   declarations: [MajorIndexComponent],
   imports: [
