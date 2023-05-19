@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-/*
-*学院管理
+ /*
+ *学院管理
  */
 @Component({
-  selector: 'app-index',
+  selector: 'app-college-index',
   templateUrl: './index.component.html',
   styleUrls: ['./index.component.css']
 })
