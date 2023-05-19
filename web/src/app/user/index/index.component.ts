@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 
-/*
-*用户index
+/**
+ * 用户index
  */
 @Component({
   selector: 'app-user-index',
