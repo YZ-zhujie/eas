@@ -1,0 +1,65 @@
+<div class="row mt-3 mb-3">
+  <div class="col-md-8">
+    <form class="form-inline">
+      <input type="text" class="form-control mr-2" placeholder="">
+      <button type="submit" class="btn btn-info"><i class="fas fa-search"></i> 查询</button>
+    </form>
+  </div>
+</div>
+<div class="row mb-2 mt-2">
+  <div class="col-md-6">
+    <div class="form-inline">
+      <label class="mr-1">每页</label>
+      <select class="form-control-sm form-control mr-1">
+        <option>5</option>
+        <option>10</option>
+        <option>15</option>
+      </select>
+      <label>条</label>
+    </div>
+  </div>
+</div>
+<table class="table table-striped mt-2">
+  <thead>
+  <tr class="table-primary">
+    <th>序号</th>
+    <th>ip地址</th>
+    <th>用户访问的id</th>
+    <th>url</th>
+    <th>请求方式</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr>
+    <td>1</td>
+    <td>127.0.0.13</td>
+    <td>0001</td>
+    <td>‘/clazz’</td>
+    <td>GET</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>127.0.0.17</td>
+    <td>0002</td>
+    <td>‘/teacher’</td>
+    <td>POST</td>
+  </tr>
+  </tbody>
+</table>
+<nav class="row justify-content-md-center">
+  <ul class="pagination col-md-auto">
+    <li  class="page-item">
+    </li>
+    <li  class="page-item"><span class="page-link">上一页</span></li>
+    <li class="page-item">
+      <span class="page-link">1</span>
+    </li>
+    <li class="page-item">
+      <span class="page-link">2</span>
+    </li>
+    <li class="page-item">
+      <span class="page-link">3</span>
+    </li>
+    <li class="page-item"><span class="page-link">下一页</span></li>
+  </ul>
+</nav>
