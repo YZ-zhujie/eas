@@ -114,4 +114,10 @@ export const menus: Array<BaseMenu> = [
     icon: 'fas fa-user-graduate',
     roles: [RoleType.manager.value]
   },
+  {
+    name: '标签管理',
+    url: 'tag',
+    icon: 'fas fa-user-graduate',
+    roles: [RoleType.manager.value]
+  },
 ];
