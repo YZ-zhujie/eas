@@ -5,8 +5,21 @@
       <button type="submit" class="btn btn-info"><i class="fas fa-search"></i> 查询</button>
     </form>
   </div>
-  <div class="col-md-4 text-right">
-    <a routerLink="add" class="btn btn-primary"><i class="fas fa-plus"></i>新增</a>
+</div>
+<div class="row mb-2 mt-2">
+  <div class="col-md-6">
+    <div class="form-inline">
+      <label class="mr-1">每页</label>
+      <select class="form-control-sm form-control mr-1">
+        <option>5</option>
+        <option>10</option>
+        <option>15</option>
+      </select>
+      <label>条</label>
+    </div>
+  </div>
+  <div class="col-6 text-right">
+    <a class="btn btn-primary" routerLink="add"><i class="fas fa-plus"></i>新增</a>
   </div>
 </div>
 <table class="table table-striped mt-2">
