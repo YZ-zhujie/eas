@@ -107,6 +107,27 @@ const routes: Routes = [
           title: '标签管理'
         }
       },
+      {
+        path: 'data-item',
+        loadChildren: () => import('./data-item/data-item.module').then(m => m.DataItemModule),
+        data: {
+          title: '数据项管理'
+        }
+      },
+      {
+        path: 'data-set',
+        loadChildren: () => import('./data-set/data-set.module').then(m => m.DataSetModule),
+        data: {
+          title: '数据集管理'
+        }
+      },
+      {
+        path: 'semester',
+        loadChildren: () => import('./semester/semester.module').then(m => m.SemesterModule),
+        data: {
+          title: '学期管理'
+        }
+      },
     ]
   },
 ];
