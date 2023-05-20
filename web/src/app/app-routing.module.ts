@@ -107,6 +107,13 @@ const routes: Routes = [
           title: '标签管理'
         }
       },
+      {
+        path: 'data-item',
+        loadChildren: () => import('./data-item/data-item.module').then(m => m.DataItemModule),
+        data: {
+          title: '数据项管理'
+        }
+      },
     ]
   },
 ];
