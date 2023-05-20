@@ -1,63 +1,72 @@
-//package club.yunzhi.eas.config;
-//
-//import org.springframework.context.annotation.Bean;
-//import org.springframework.context.annotation.Configuration;
-////import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-////import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-////import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
-////import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-////import org.springframework.security.crypto.password.PasswordEncoder;
-//import org.springframework.web.cors.CorsConfiguration;
-//import org.springframework.web.cors.CorsConfigurationSource;
-//import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-//
-//import java.util.Arrays;
-//
-//@Configuration
-//public class MvcSecurityConfig {
-//  public static String xAuthTokenKey = "x-auth-token";
-//
-//  public MvcSecurityConfig() {
-//  }
-//
-//  /**
-//   * https://spring.io/guides/gs/securing-web/
-//   *
-//   * @param http http安全
-//   * @throws Exception 异常
-//   */
-////  @Override
-////  protected void configure(HttpSecurity http) throws Exception {
-////    http
-////      .authorizeRequests()
-////      .anyRequest().authenticated()
-////      .and().cors()
-////      .and().httpBasic()
-////      .and().csrf().disable();
-////  }
-//
-//  /**
-//   * CORS设置.
-//   * CORS出现错误时，请日志等级设置为debug查看具体原因
-//   *
-//   * @return 配置
-//   */
-//  @Bean
-//  CorsConfigurationSource corsConfigurationSource() {
-//    CorsConfiguration configuration = new CorsConfiguration();
-////    configuration.setAllowedOrigins(Arrays.asList("http://localhost:9876", "http://localhost:4200"));
-//    configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE"));
-//    configuration.setAllowedHeaders(Arrays.asList("content-type", "x-auth-token", "authorization"));
-//    configuration.setExposedHeaders(Arrays.asList("x-auth-token"));
-//    UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-//    source.registerCorsConfiguration("/**", configuration);
-//    return source;
-//  }
-//
-////  @Bean
-////  PasswordEncoder passwordEncoder() {
-////    PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
-//////    Teacher.setPasswordEncoder(passwordEncoder);
-////    return passwordEncoder;
-////  }
-//}
+package club.yunzhi.eas.config;
+
+import club.yunzhi.eas.config.HeaderAndParamHttpSessionStrategy;
+import club.yunzhi.eas.entity.User;
+import club.yunzhi.eas.security.myBCryptPasswordEncoder;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.session.MapSessionRepository;
+import org.springframework.session.SessionRepository;
+import org.springframework.session.config.annotation.web.http.EnableSpringHttpSession;
+import org.springframework.session.web.http.HttpSessionStrategy;
+
+@Configuration
+@EnableWebSecurity
+@EnableSpringHttpSession
+public class MvcSecurityConfig {
+
+  private final BCryptPasswordEncoder passwordEncoder;
+
+
+  public MvcSecurityConfig() {
+    this.passwordEncoder = new myBCryptPasswordEncoder();
+    User.setPasswordEncoder(this.passwordEncoder);
+  }
+
+  @Bean
+  public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    http.authorizeRequests()
+      // 开放端口
+      .antMatchers("/user/getLoginQrCode/**").permitAll()
+      .anyRequest().authenticated()
+      .and()
+      .httpBasic()
+      .and().cors()
+      .and().csrf().disable();
+    http.headers().frameOptions().disable();
+
+    return http.build();
+  }
+
+  /**
+   * 使用header认证来替换默认的cookie认证
+   */
+  @Bean
+  public HttpSessionStrategy httpSessionStrategy() {
+    return new HeaderAndParamHttpSessionStrategy();
+  }
+
+
+  /**
+   * 由于我们启用了@EnableSpringHttpSession后，而非RedisHttpSession.
+   * 所以应该为SessionRepository提供一个实现。
+   * 而Spring中默认给了一个SessionRepository的实现MapSessionRepository.
+   *
+   * @return session策略
+   */
+  @Bean
+  public SessionRepository sessionRepository() {
+    return new MapSessionRepository();
+  }
+
+
+  @Bean
+  PasswordEncoder passwordEncoder() {
+    return this.passwordEncoder;
+  }
+}

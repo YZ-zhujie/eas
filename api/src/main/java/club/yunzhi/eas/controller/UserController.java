@@ -3,43 +3,35 @@ package club.yunzhi.eas.controller;
 import club.yunzhi.eas.entity.User;
 import club.yunzhi.eas.repository.UserRepository;
 import club.yunzhi.eas.service.UserService;
+import com.fasterxml.jackson.annotation.JsonView;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
+import java.security.Principal;
 import java.util.List;
 
 @RestController
 @RequestMapping("User")
 public class UserController {
-  UserService userService;
-  HttpServletRequest request;
+  private static final Logger logger = LoggerFactory.getLogger(UserController.class);
 
-  UserController(UserService userService,
-                 HttpServletRequest request) {
+  private final UserService userService;
+
+  public UserController(UserService userService) {
     this.userService = userService;
-    this.request = request;
   }
 
-  //  @GetMapping("{id}")
-//  public User getById(@PathVariable Long id) {
-//    return this.userService.findById(id);
-//  }
-//
-  @GetMapping("me")
-  public User me() {
-    return this.userService.me();
+  @RequestMapping("login")
+  @JsonView(LoginJsonView.class)
+  public User login(Principal user) {
+    return this.userService.getByUsername(user.getName());
   }
 
-//  @PostMapping
-//  @ResponseStatus(HttpStatus.CREATED)
-//  public User save(@RequestBody User user) {
-//    return userService.save(user);
-//  }
-//
-  @PostMapping("login")
-  public boolean login(@RequestBody User user) {
-    return this.userService.login(user.getUsername(), user.getPassword());
+
+  public interface LoginJsonView extends User.UsernameJsonView, User.NameJsonView {
   }
 }
