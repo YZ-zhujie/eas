@@ -121,6 +121,13 @@ const routes: Routes = [
           title: '数据集管理'
         }
       },
+      {
+        path: 'semester',
+        loadChildren: () => import('./semester/semester.module').then(m => m.SemesterModule),
+        data: {
+          title: '学期管理'
+        }
+      },
     ]
   },
 ];
