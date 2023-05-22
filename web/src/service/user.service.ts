@@ -9,7 +9,7 @@ import {Router} from '@angular/router';
   providedIn: 'root'
 })
 export class UserService {
-  protected baseUrl = 'user';
+  protected baseUrl = 'User';
   private currentLoginUser: User | null | undefined;
 
 
@@ -82,8 +82,6 @@ export class UserService {
   login(user: {username: string, password: string}): Observable<User> {
     // 新建Headers，并添加认证信息
     let headers = new HttpHeaders();
-    // 添加 content-type
-    headers = headers.append('Content-Type', 'application/x-www-form-urlencoded');
     // 添加认证信息
     headers = headers.append('Authorization',
       'Basic ' + btoa(user.username + ':' + encodeURIComponent(user.password)));
@@ -111,8 +109,11 @@ export class UserService {
    */
   setCurrentLoginUser(user: User | null): void {
     this.currentLoginUser = user;
+    console.log('this.currentLoginUser', this.currentLoginUser);
     // @ts-ignore
     this.currentLoginUser$.next(user);
+    // @ts-ignore
+    console.log('this.currentLoginUser$', this.currentLoginUser$.next(user));
   }
 
   /**

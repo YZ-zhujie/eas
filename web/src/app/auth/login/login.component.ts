@@ -64,6 +64,7 @@ export class LoginComponent implements OnInit {
           this.commonService.error(() => {}, '登录失败，请检查您填写的信息是否正确');
         }
       }, () => {
+        console.log(user);
         this.errorInfo = '登录失败，请检查您填写的信息是否正确';
       });
   }
