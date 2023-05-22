@@ -98,6 +98,9 @@ deploy:
     - angular-build
   script:
     - ls -a -l
+    - cd web
+    - ls -a -l
+    - cd ..
     - |
       if [ "$(docker ps -q -f name=eas-web)" ]; then
       docker stop eas-web
@@ -114,7 +117,7 @@ deploy:
     - rm -rf /home/app/eas/web
     - mkdir -p /home/app/eas/web
     - chmod -R u+rwx /home/app/eas/web
-    - cp -r web/dist/web/* /home/app/eas/web/
+    - cp -r web/dist/* /home/app/eas/web/
     - cp nginx.cd.conf /home/app/eas/nginx.conf
     - |
       if [ "$(docker ps -a -q -f name=eas-web)" ];
