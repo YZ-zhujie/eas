@@ -100,6 +100,9 @@ deploy:
     - ls -a -l
     - cd web
     - ls -a -l
+    - cd dist
+    - ls -a -l
+    - cd ..
     - cd ..
     - |
       if [ "$(docker ps -q -f name=eas-web)" ]; then
