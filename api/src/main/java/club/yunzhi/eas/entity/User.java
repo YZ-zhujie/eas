@@ -31,6 +31,18 @@ public class User {
   @JsonView(NameJsonView.class)
   private String name;
 
+  @Column(nullable = false)
+  @JsonView(IdentityJsonView.class)
+  private short identity;
+
+  public short getIdentity() {
+    return identity;
+  }
+
+  public void setIdentity(short identity) {
+    this.identity = identity;
+  }
+
   public Long getId() {
     return id;
   }
@@ -78,6 +90,9 @@ public class User {
   }
 
   public interface NameJsonView {
+  }
+
+  public interface IdentityJsonView {
   }
 
   private class PasswordJsonView {

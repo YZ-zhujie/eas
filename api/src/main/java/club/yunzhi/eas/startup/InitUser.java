@@ -34,6 +34,7 @@ public class InitUser implements ApplicationListener<ContextRefreshedEvent>, Ord
       user.setName("zhangsan");
       user.setUsername("13900000000");
       user.setPassword("yunzhi");
+      user.setIdentity((short) 0);
       userRepository.save(user);
     }
   }
