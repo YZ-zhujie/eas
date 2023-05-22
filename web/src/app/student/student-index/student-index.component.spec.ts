@@ -1,21 +1,20 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
+import {StudentIndexComponent} from './student-index.component';
 
-import {IndexComponent} from './index.component';
-import {IndexModule} from './index.module';
 
 describe('student->IndexComponent', () => {
-  let component: IndexComponent;
-  let fixture: ComponentFixture<IndexComponent>;
+  let component: StudentIndexComponent;
+  let fixture: ComponentFixture<StudentIndexComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [IndexModule]
+      declarations: [StudentIndexComponent]
     })
       .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(IndexComponent);
+    fixture = TestBed.createComponent(StudentIndexComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

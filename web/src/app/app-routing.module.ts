@@ -45,6 +45,13 @@ const routes: Routes = [
         },
       },
       {
+        path: 'student',
+        loadChildren: () => import('./student/student.module').then(m => m.StudentModule),
+        data: {
+          title: '学生管理'
+        }
+      },
+      {
         path: 'test-item',
         loadChildren: () => import('./test-item/test-item.module').then(m => m.TestItemModule),
         data: {
@@ -128,6 +135,10 @@ const routes: Routes = [
           title: '学期管理'
         }
       },
+      {
+        path: 'grade',
+        loadChildren: () => import('./grade/grade.module').then(m => m.GradeModule)
+      }
     ]
   },
 ];
