@@ -114,7 +114,7 @@ deploy:
     - rm -rf /home/app/eas/web
     - mkdir -p /home/app/eas/web
     - chmod -R u+rwx /home/app/eas/web
-    - cp -r web/dist/esa/* /home/app/eas/web/
+    - cp -r web/dist/eas/* /home/app/eas/web/
     - cp nginx.cd.conf /home/app/eas/nginx.conf
     - |
       if [ "$(docker ps -a -q -f name=eas-web)" ];
