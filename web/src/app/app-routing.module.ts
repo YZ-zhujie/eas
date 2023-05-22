@@ -24,6 +24,13 @@ const routes: Routes = [
         }
       },
       {
+        path: 'organization',
+        loadChildren: () => import('./organization/organization.module').then(m => m.OrganizationModule),
+        data: {
+          title: '组织管理'
+        }
+      },
+      {
         path: 'term',
         loadChildren: () => import('./term/term.module').then(m => m.TermModule),
         data: {
@@ -49,6 +56,13 @@ const routes: Routes = [
         loadChildren: () => import('./student/student.module').then(m => m.StudentModule),
         data: {
           title: '学生管理'
+        }
+      },
+      {
+        path: 'room',
+        loadChildren: () => import('./room/room.module').then(m => m.RoomModule),
+        data: {
+          title: '教室管理'
         }
       },
       {
