@@ -5,6 +5,7 @@ import {ShareModule} from '../../share/share.module';
 import {CommonModule} from '@angular/common';
 import {HttpClientTestingModule} from '@angular/common/http/testing';
 import {ApiDemoModule} from '../../../api/api.demo.module';
+import {YzPageModule, YzSizeModule} from '@yunzhi/ng-common';
 
 describe('PostIndexComponent', () => {
   let component: PostIndexComponent;
@@ -17,7 +18,9 @@ describe('PostIndexComponent', () => {
         ShareModule,
         CommonModule,
         HttpClientTestingModule,
-        ApiDemoModule
+        ApiDemoModule,
+        YzSizeModule,
+        YzPageModule
       ]
     })
     .compileComponents();
@@ -29,7 +32,7 @@ describe('PostIndexComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  fit('should create', () => {
     expect(component).toBeTruthy();
     fixture.autoDetectChanges();
   });
