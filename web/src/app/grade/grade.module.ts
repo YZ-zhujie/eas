@@ -1,8 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {GradeIndexComponent} from './grade-index/grade-index.component';
-
-
+import {GradeRoutingModule} from './grade-routing.module';
 
 /**
  * 年级模块
@@ -10,7 +9,8 @@ import {GradeIndexComponent} from './grade-index/grade-index.component';
 @NgModule({
   declarations: [GradeIndexComponent],
   imports: [
-    CommonModule
+    CommonModule,
+    GradeRoutingModule
   ]
 })
 export class GradeModule { }

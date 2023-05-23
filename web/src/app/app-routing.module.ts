@@ -24,6 +24,13 @@ const routes: Routes = [
         }
       },
       {
+        path: 'organization',
+        loadChildren: () => import('./organization/organization.module').then(m => m.OrganizationModule),
+        data: {
+          title: '组织管理'
+        }
+      },
+      {
         path: 'term',
         loadChildren: () => import('./term/term.module').then(m => m.TermModule),
         data: {
@@ -43,6 +50,20 @@ const routes: Routes = [
         data: {
           title: '教师管理'
         },
+      },
+      {
+        path: 'student',
+        loadChildren: () => import('./student/student.module').then(m => m.StudentModule),
+        data: {
+          title: '学生管理'
+        }
+      },
+      {
+        path: 'room',
+        loadChildren: () => import('./room/room.module').then(m => m.RoomModule),
+        data: {
+          title: '教室管理'
+        }
       },
       {
         path: 'test-item',
@@ -107,6 +128,31 @@ const routes: Routes = [
           title: '标签管理'
         }
       },
+      {
+        path: 'data-item',
+        loadChildren: () => import('./data-item/data-item.module').then(m => m.DataItemModule),
+        data: {
+          title: '数据项管理'
+        }
+      },
+      {
+        path: 'data-set',
+        loadChildren: () => import('./data-set/data-set.module').then(m => m.DataSetModule),
+        data: {
+          title: '数据集管理'
+        }
+      },
+      {
+        path: 'semester',
+        loadChildren: () => import('./semester/semester.module').then(m => m.SemesterModule),
+        data: {
+          title: '学期管理'
+        }
+      },
+      {
+        path: 'grade',
+        loadChildren: () => import('./grade/grade.module').then(m => m.GradeModule)
+      }
     ]
   },
 ];

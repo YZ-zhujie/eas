@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {OrganizationIndexComponent} from './organization-index/organization-index.component';
+import {OrganizationRoutingModule} from './organization-routing.module';
 
 
 /**
@@ -9,7 +10,8 @@ import {OrganizationIndexComponent} from './organization-index/organization-inde
 @NgModule({
   declarations: [OrganizationIndexComponent],
   imports: [
-    CommonModule
+    CommonModule,
+    OrganizationRoutingModule
   ]
 })
 export class OrganizationModule { }
