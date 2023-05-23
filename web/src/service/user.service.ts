@@ -9,7 +9,7 @@ import {Router} from '@angular/router';
   providedIn: 'root'
 })
 export class UserService {
-  protected baseUrl = 'User';
+  protected baseUrl = 'user';
   private currentLoginUser: User | null | undefined;
 
 
@@ -109,11 +109,8 @@ export class UserService {
    */
   setCurrentLoginUser(user: User | null): void {
     this.currentLoginUser = user;
-    console.log('this.currentLoginUser', this.currentLoginUser);
     // @ts-ignore
     this.currentLoginUser$.next(user);
-    // @ts-ignore
-    console.log('this.currentLoginUser$', this.currentLoginUser$.next(user));
   }
 
   /**

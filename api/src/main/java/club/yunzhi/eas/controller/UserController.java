@@ -38,25 +38,23 @@ public class UserController {
 
   @GetMapping("currentLoginUser")
   @JsonView(GetCurrentLoginUserJsonView.class)
-  public User getCurrentLoginUser(HttpSession httpSession, Principal principal) {
-    return principal == null ? null : this.userService.getCurrentLoginUser().get();
+  public User getCurrentLoginUser() {
+    return this.userService.getCurrentAuditor().get();
   }
 
   @GetMapping("logout")
-  public void logout(HttpServletRequest request, HttpServletResponse response) {
-    logger.info("用户注销");
-    // 获取用户认证信息
-    Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-
-    // 存在认证信息，注销
-    if (authentication != null) {
-      new SecurityContextLogoutHandler().logout(request, response, authentication);
-    }
+  public void logout(HttpSession httpSession) {
+    httpSession.invalidate();
+    this.userService.logout();
   }
 
-  public interface GetCurrentLoginUserJsonView extends User.NameJsonView, User.UsernameJsonView{
+  @GetMapping("getRolesByUsername")
+  public List<Long> getRolesByUsername(@RequestParam String username) {
+    return this.userService.getRolesByUsername(username);
   }
 
+  private interface GetCurrentLoginUserJsonView extends User.RolesJsonView {
+  }
 
   public interface LoginJsonView extends User.UsernameJsonView, User.NameJsonView {
   }
