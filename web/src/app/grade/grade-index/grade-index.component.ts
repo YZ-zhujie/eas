@@ -16,6 +16,7 @@ export class GradeIndexComponent implements OnInit {
   ngOnInit(): void {
     this.gradeService.getAll().subscribe( grades => {
       this.grades = grades;
+      console.log(this.grades);
     });
   }
 

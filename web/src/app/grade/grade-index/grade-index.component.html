@@ -23,7 +23,7 @@
   <tr *ngFor="let grade of grades, index as index">
     <td>{{index + 1}}</td>
     <td>{{grade.name}}</td>
-    <td>{{grade.date | date:'yyyy年MM月dd日' }}</td>
+    <td>{{grade.date | date:'yyyy-MM-dd' }}</td>
     <td>
       <a class="btn btn-sm btn-primary mr-1" data-toggle="modal" data-target="#editModal"><i class="fas fa-edit"></i>编辑</a>
       <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
