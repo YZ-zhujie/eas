@@ -155,6 +155,7 @@ dingding-success:
   image: registry.cn-beijing.aliyuncs.com/mengyunzhi/dingding:1.0.0
   variables:
     GIT_STRATEGY: none
+    APP_URL: "http://eas.mengyunzhi.com:17087"
     YZ_DING_TOKEN: "09ed4fa2397cf89fa828b5fe94cd5f7dc3a555ac3ef24c18247ed42ac9616c71"
   script:
     - env
