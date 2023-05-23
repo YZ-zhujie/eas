@@ -3,6 +3,8 @@ import { AuthorityRoleIndexComponent } from './authority-role-index.component';
 import {CommonModule} from '@angular/common';
 import {ApiDemoModule} from '../../../api/api.demo.module';
 import {HttpClientTestingModule} from '@angular/common/http/testing';
+import {YzPageComponent, YzSizeComponent} from '@yunzhi/ng-common';
+import {FormsModule} from '@angular/forms';
 
 describe('AuthorityRoleIndexComponent', () => {
   let component: AuthorityRoleIndexComponent;
@@ -10,11 +12,12 @@ describe('AuthorityRoleIndexComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AuthorityRoleIndexComponent ],
+      declarations: [ AuthorityRoleIndexComponent, YzPageComponent, YzSizeComponent ],
       imports: [
         HttpClientTestingModule,
         ApiDemoModule,
-        CommonModule
+        CommonModule,
+        FormsModule
       ]
     })
     .compileComponents();

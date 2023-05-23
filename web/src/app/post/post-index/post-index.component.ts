@@ -32,7 +32,6 @@ export class PostIndexComponent implements OnInit {
   load(): void {
     this.postService.page(this.param).subscribe( posts => {
       this.page = posts;
-      console.log('总数' + this.page.totalElements);
     });
   }
 
