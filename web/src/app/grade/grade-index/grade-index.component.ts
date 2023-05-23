@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import {Grade} from '../../../entity/grade';
+import {GradeService} from '../../../service/grade.service';
 /**
  * 年级列表index
  */
@@ -8,10 +10,13 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./grade-index.component.css']
 })
 export class GradeIndexComponent implements OnInit {
-
-  constructor() { }
+  grades = [] as Grade[];
+  constructor(private gradeService: GradeService) { }
 
   ngOnInit(): void {
+    this.gradeService.getAll().subscribe( grades => {
+      this.grades = grades;
+    });
   }
 
 }

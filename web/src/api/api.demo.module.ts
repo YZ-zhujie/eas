@@ -3,6 +3,7 @@ import {HTTP_INTERCEPTORS} from '@angular/common/http';
 import {MockApiInterceptor} from '@yunzhi/ng-mock-api';
 import {UserApi} from './user.api';
 import {AuthorityRoleApi} from './authority-role-api';
+import {GradeApi} from './grade-api';
 
 
 /**
@@ -13,7 +14,8 @@ import {AuthorityRoleApi} from './authority-role-api';
     {
       provide: HTTP_INTERCEPTORS, multi: true, useClass: MockApiInterceptor.forRoot([
         UserApi,
-        AuthorityRoleApi
+        AuthorityRoleApi,
+        GradeApi
       ])
     }]
 })

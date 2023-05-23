@@ -20,28 +20,10 @@
   </tr>
   </thead>
   <tbody>
-  <tr>
-    <td>1</td>
-    <td>21级</td>
-    <td>2021-9-01</td>
-    <td>
-      <a class="btn btn-sm btn-primary mr-1" data-toggle="modal" data-target="#editModal"><i class="fas fa-edit"></i>编辑</a>
-      <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
-    </td>
-  </tr>
-  <tr>
-    <td>2</td>
-    <td>20级</td>
-    <td>2020-9-01</td>
-    <td>
-      <a class="btn btn-sm btn-primary mr-1" data-toggle="modal" data-target="#editModal"><i class="fas fa-edit"></i>编辑</a>
-      <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
-    </td>
-  </tr>
-  <tr>
-    <td>3</td>
-    <td>19级</td>
-    <td>2019-9-01</td>
+  <tr *ngFor="let grade of grades, index as index">
+    <td>{{index + 1}}</td>
+    <td>{{grade.name}}</td>
+    <td>{{grade.date | date:'yyyy年MM月dd日' }}</td>
     <td>
       <a class="btn btn-sm btn-primary mr-1" data-toggle="modal" data-target="#editModal"><i class="fas fa-edit"></i>编辑</a>
       <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
