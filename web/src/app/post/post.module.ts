@@ -6,6 +6,7 @@ import { PostIndexComponent } from './post-index/post-index.component';
 import { PostRoutingModule } from './post-routing.module';
 import { DateModule} from '../../common/data/date.module';
 import { PortalModule } from '@angular/cdk/portal';
+import {ShareModule} from '../share/share.module';
 
 
 /**
@@ -17,7 +18,8 @@ import { PortalModule } from '@angular/cdk/portal';
     CommonModule,
     PostRoutingModule,
     DateModule,
-    PortalModule
+    PortalModule,
+    ShareModule
   ]
 })
 export class PostModule { }

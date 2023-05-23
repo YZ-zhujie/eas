@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import {GradeIndexComponent} from './grade-index.component';
-
+import {HttpClientTestingModule} from '@angular/common/http/testing';
+import {CommonModule, DatePipe} from '@angular/common';
+import {ApiDemoModule} from '../../../api/api.demo.module';
 
 
 describe('GradeIndexComponent', () => {
@@ -9,7 +11,15 @@ describe('GradeIndexComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ GradeIndexComponent ]
+      declarations: [ GradeIndexComponent ],
+      imports: [
+        HttpClientTestingModule,
+        CommonModule,
+        ApiDemoModule
+      ],
+      providers: [
+        DatePipe
+      ]
     })
     .compileComponents();
   });
@@ -21,5 +31,6 @@ describe('GradeIndexComponent', () => {
   });
   it('should create', () => {
     expect(component).toBeTruthy();
+    fixture.autoDetectChanges();
   });
 });
