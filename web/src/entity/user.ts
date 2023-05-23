@@ -1,4 +1,4 @@
-import {RoleType} from './enum/role-type';
+import {Role} from './Role';
 
 export interface User {
   /**
@@ -27,5 +27,5 @@ export interface User {
   /**
    * 身份
    */
-  identity: RoleType;
+  roles: Array<Role>;
 }

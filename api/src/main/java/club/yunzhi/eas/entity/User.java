@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonView;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import javax.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 用户
@@ -31,16 +33,19 @@ public class User {
   @JsonView(NameJsonView.class)
   private String name;
 
-  @Column(nullable = false)
-  @JsonView(IdentityJsonView.class)
-  private short identity;
+  /**
+   * 角色.
+   */
+  @ManyToMany(fetch = FetchType.EAGER)
+  @JsonView(RolesJsonView.class)
+  private List<Roles> roles = new ArrayList<>();
 
-  public short getIdentity() {
-    return identity;
+  public List<Roles> getRoles() {
+    return roles;
   }
 
-  public void setIdentity(short identity) {
-    this.identity = identity;
+  public void setRoles(List<Roles> roles) {
+    this.roles = roles;
   }
 
   public Long getId() {
@@ -96,6 +101,9 @@ public class User {
   }
 
   private class PasswordJsonView {
+  }
+
+  public interface RolesJsonView {
   }
 
 }

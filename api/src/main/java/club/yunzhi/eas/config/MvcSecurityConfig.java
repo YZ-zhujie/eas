@@ -33,6 +33,7 @@ public class MvcSecurityConfig {
     http.authorizeRequests()
       // 开放端口
       .antMatchers("/user/getLoginQrCode/**").permitAll()
+//      .antMatchers("/user/getRolesByUsername").permitAll()
       .anyRequest().authenticated()
       .and()
       .httpBasic()
