@@ -1,4 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import {HttpClient} from '@angular/common/http';
+import {Room} from '../../../entity/room';
+import {RoomService} from '../../../service/room.service';
 
 /**
  * 教室列表 index
@@ -10,9 +13,16 @@ import { Component, OnInit } from '@angular/core';
 })
 export class RoomIndexComponent implements OnInit {
 
-  constructor() { }
+  //教室列表
+  rooms = [] as Room[];
+  constructor(private roomService: RoomService) {
 
-  ngOnInit(): void {
   }
 
+  ngOnInit(): void {
+    this.roomService.getAll()
+      .subscribe(room => {
+        this.rooms = room;
+      });
+  }
 }

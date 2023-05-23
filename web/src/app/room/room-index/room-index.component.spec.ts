@@ -1,6 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { RoomIndexComponent } from './room-index.component';
+import {ApiDemoModule} from '../../../api/api.demo.module';
+import {HttpClient, HttpClientModule} from '@angular/common/http';
+import {CommonModule} from '@angular/common';
+import {HttpClientTestingModule} from '@angular/common/http/testing';
 
 describe('RoomIndexComponent', () => {
   let component: RoomIndexComponent;
@@ -8,7 +12,12 @@ describe('RoomIndexComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ RoomIndexComponent ]
+      declarations: [ RoomIndexComponent ],
+      imports: [
+        ApiDemoModule,
+        HttpClientTestingModule,
+        CommonModule
+      ]
     })
     .compileComponents();
   });
@@ -21,5 +30,6 @@ describe('RoomIndexComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+    fixture.autoDetectChanges();
   });
 });
