@@ -50,8 +50,8 @@ export class LoginComponent implements OnInit {
 
   login(): void {
     const user = {
-      username: this.loginForm.get('username')!.value as string,
-      password: this.loginForm.get('password')!.value as string,
+      username: this.loginForm.get('username').value as string,
+      password: this.loginForm.get('password').value as string,
     };
 
     this.userService.login(user)

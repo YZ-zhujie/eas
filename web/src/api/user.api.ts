@@ -38,7 +38,6 @@ export class UserApi implements MockApiInterface {
           const auth = options.headers.get('Authorization');
           if (auth === null) {
             throw Error('auth is null, please check header Authorization');
-            return;
           }
           const auths = atob(auth.substr(6)).split(':');
 

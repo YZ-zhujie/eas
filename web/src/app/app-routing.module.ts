@@ -45,6 +45,13 @@ const routes: Routes = [
         }
       },
       {
+        path: 'authority-role',
+        loadChildren: () => import('./authority-role/authority-role.module').then(m => m.AuthorityRoleModule),
+        data: {
+          title: '角色权限'
+        }
+      },
+      {
         path: 'teacher',
         loadChildren: () => import('./teacher/teacher.module').then(m => m.TeacherModule),
         data: {

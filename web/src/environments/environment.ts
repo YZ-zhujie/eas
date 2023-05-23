@@ -9,7 +9,7 @@ export const environment = {
   style: 'record',
   // frontWebSiteUrl: 'http://192.168.0.243:8006',
   // defaultPassword: 'hebut',
-  size: 5
+  size: 10
 };
 
 /*

@@ -1,6 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {AuthorityRole} from '../../../entity/Authority-role';
 import {AuthorityRoleService} from '../../../service/authority-role.service';
+import {Page} from '@yunzhi/ng-common';
+import {environment} from '../../../environments/environment';
+
 /**
  * 权限角色index
  */
@@ -10,14 +13,33 @@ import {AuthorityRoleService} from '../../../service/authority-role.service';
   styleUrls: ['./authority-role-index.component.css']
 })
 export class AuthorityRoleIndexComponent implements OnInit {
-   authRoles = [] as AuthorityRole[];
+  param = {
+    page: 0,
+    size: environment.size
+  };
 
-  constructor(private authorityRoleService: AuthorityRoleService) { }
+  page = new Page<AuthorityRole>();
+
+  constructor(private authorityRoleService: AuthorityRoleService) {
+  }
 
   ngOnInit(): void {
-    this.authorityRoleService.getAll().subscribe( authRoles => {
-      this.authRoles = authRoles;
+    this.load();
+  }
+
+  onChangePage(page: number): void {
+    this.param.page = page;
+    this.load();
+  }
+
+  load(): void {
+    this.authorityRoleService.page(this.param).subscribe(authRoles => {
+      this.page = authRoles;
     });
   }
 
+  onChangeSize(size: number): void {
+    this.param.size = size;
+    this.load();
+  }
 }

@@ -70,14 +70,14 @@ export class MenuComponent implements OnInit {
     if (this.active(menu)) {
       return environment.color;
     }
-    return;
+    return undefined;
   }
 
   getTextColor(menu: BaseMenu): string | undefined {
     if (this.active(menu)) {
       return 'white';
     }
-    return;
+    return undefined;
   }
 
   OnDestroy(): void {

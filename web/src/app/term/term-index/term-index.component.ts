@@ -1,7 +1,4 @@
-import {ChangeDetectorRef, Component, OnInit, ViewChild} from '@angular/core';
-import {CdkPortalOutlet, ComponentPortal} from '@angular/cdk/portal';
-import {TermAddComponent} from '../term-add/term-add.component';
-import {TermEditComponent} from '../term-edit/term-edit.component';
+import {Component, OnInit} from '@angular/core';
 import {FormControl, FormGroup, ValidatorFn, Validators} from '@angular/forms';
 import {MatDialog} from '@angular/material/dialog';
 import {ActivatedRoute} from '@angular/router';
@@ -42,7 +39,7 @@ export class TermIndexComponent implements OnInit {
           {
             key: item,
             label: item,
-            value: null,
+            value: null as any,
             placeholder: '请输入' + item,
             validators: [Validators.required]
           }

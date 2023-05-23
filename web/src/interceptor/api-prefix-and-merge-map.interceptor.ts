@@ -11,6 +11,10 @@ import {mergeMap} from 'rxjs/operators';
  */
 @Injectable()
 export class ApiPrefixAndMergeMapInterceptor implements HttpInterceptor {
+  // tslint:disable-next-line:variable-name
+  static _api = undefined as unknown as string;
+  public static DONT_INTERCEPT_HEADER_KEY = 'do_not_intercept';
+
   static forRoot(data: {
     api: string
   }): typeof ApiPrefixAndMergeMapInterceptor {
@@ -21,10 +25,6 @@ export class ApiPrefixAndMergeMapInterceptor implements HttpInterceptor {
   static set api(api: string) {
     this._api = api;
   }
-
-  // tslint:disable-next-line:variable-name
-  static _api = undefined as unknown as string;
-  public static DONT_INTERCEPT_HEADER_KEY = 'do_not_intercept';
 
   /**
    * 获取带有API前缀的URL.

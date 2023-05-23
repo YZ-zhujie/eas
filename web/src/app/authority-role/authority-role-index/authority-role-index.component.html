@@ -4,15 +4,7 @@
 </form>
 <div class="row mb-2 mt-2">
   <div class="col-md-6">
-    <div class="form-inline">
-      <label class="mr-1">每页</label>
-      <select class="form-control-sm form-control mr-1">
-        <option>5</option>
-        <option>10</option>
-        <option>15</option>
-      </select>
-      <label>条</label>
-    </div>
+    <yz-size [size]="page.size" (changeSize)="onChangeSize($event)"></yz-size>
   </div>
   <div class="col-6 text-right">
     <a class="btn btn-primary" routerLink="add"><i class="fas fa-plus"></i>新增</a>
@@ -28,7 +20,7 @@
   </tr>
   </thead>
   <tbody>
-  <tr *ngFor="let authRole of authRoles, index as index">
+  <tr *ngFor="let authRole of page.content, index as index">
     <td>{{index + 1}}</td>
     <td>{{authRole.name}}</td>
     <td>{{authRole.description}}</td>
@@ -39,20 +31,7 @@
   </tr>
   </tbody>
 </table>
-<nav class="row justify-content-md-center">
-  <ul class="pagination col-md-auto">
-    <li  class="page-item">
-    </li>
-    <li  class="page-item"><span class="page-link">上一页</span></li>
-    <li class="page-item">
-      <span class="page-link">1</span>
-    </li>
-    <li class="page-item">
-      <span class="page-link">2</span>
-    </li>
-    <li class="page-item">
-      <span class="page-link">3</span>
-    </li>
-    <li class="page-item"><span class="page-link">下一页</span></li>
-  </ul>
-</nav>
+<yz-page [size]="page.size"
+         [page]="page.number"
+         [totalElements]="page.totalElements"
+         (changePage)="onChangePage($event)"></yz-page>

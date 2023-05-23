@@ -16,7 +16,27 @@ export class XAuthTokenInterceptor implements HttpInterceptor {
   private static token = window.sessionStorage.getItem('x-auth-token');
 
   public static getToken(): string {
-    return <string>XAuthTokenInterceptor.token;
+    return XAuthTokenInterceptor.token as string;
+  }
+
+  /**
+   * 设置token
+   * 如果接收到了新的token则更新，否则什么也不做
+   * @param xAuthToken token
+   */
+  public static setToken(xAuthToken: string): void {
+    if (xAuthToken && this.token !== xAuthToken) {
+      this.token = xAuthToken;
+      window.sessionStorage.setItem('x-auth-token', this.token);
+    }
+  }
+
+  /**
+   * 清空token
+   */
+  public static clearToken(): void {
+    this.token = null;
+    window.sessionStorage.removeItem('x-auth-token');
   }
 
   constructor() {
@@ -38,25 +58,5 @@ export class XAuthTokenInterceptor implements HttpInterceptor {
         }
       }
     }));
-  }
-
-  /**
-   * 设置token
-   * 如果接收到了新的token则更新，否则什么也不做
-   * @param xAuthToken token
-   */
-  public static setToken(xAuthToken: string): void {
-    if (xAuthToken && this.token !== xAuthToken) {
-      this.token = xAuthToken;
-      window.sessionStorage.setItem('x-auth-token', this.token);
-    }
-  }
-
-  /**
-   * 清空token
-   */
-  public static clearToken() {
-    this.token = null;
-    window.sessionStorage.removeItem('x-auth-token');
   }
 }

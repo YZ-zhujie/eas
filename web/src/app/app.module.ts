@@ -11,16 +11,15 @@ import {ApiProModule} from '../api/api.pro.module';
 
 
 
-
 @NgModule({
   declarations: [
     AppComponent,
   ],
   imports: [
     // 前后台环境使用ApiProModule
-    ApiProModule,
+    // ApiProModule,
     // Demo环境使用ApiDemoModule
-    // ApiDemoModule,
+    ApiDemoModule,
     AppRoutingModule,
     BrowserModule,
     HttpClientModule,
