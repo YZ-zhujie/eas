@@ -1,7 +1,7 @@
 /**
  * 前台菜单实体
  */
-import {RoleType} from './enum/role-type';
+import {UserRole} from './enum/user-role';
 
 export class BaseMenu {
   /** 名称 */
@@ -16,5 +16,5 @@ export class BaseMenu {
   /** 默认显示: 可选 无论是否有权限都显示 */
   defaultShow?: boolean;
 
-  roles = new Array<RoleType>();
+  roles = new Array<UserRole>();
 }

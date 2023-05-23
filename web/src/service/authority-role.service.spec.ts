@@ -8,18 +8,12 @@ import {CommonModule} from '@angular/common';
 
 describe('AuthorityRoleService', () => {
   let service: AuthorityRoleService;
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [ AuthorityRoleIndexComponent ],
-      imports: [
-        HttpClientTestingModule,
-        ApiDemoModule
-      ]
-    })
-      .compileComponents();
-  });
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({
+      imports: [
+        HttpClientTestingModule
+      ]
+    });
     service = TestBed.inject(AuthorityRoleService);
   });
 

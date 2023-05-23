@@ -5,8 +5,11 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.repository.CrudRepository;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface UserRepository extends CrudRepository<User, Long>, JpaSpecificationExecutor<User> {
-  List<User> findAllByNameContains(String name);
-  User findByUsername(String username);
+  /**
+   * 根据用户名查询用户
+   */
+  Optional<User> findByUsername(String username);
 }

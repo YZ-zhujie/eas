@@ -28,7 +28,6 @@ export class HeaderComponent implements OnInit {
     this.subscription = this.userService.getCurrentLoginUser$()
       .subscribe(user => {
         this.currentUser = user;
-        console.log(user);
       });
   }
 

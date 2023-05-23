@@ -3,24 +3,25 @@ package club.yunzhi.eas.service;
 
 import club.yunzhi.eas.entity.User;
 
+import java.util.List;
+import java.util.Optional;
+
 public interface UserService {
-//  User findById(Long id);
-
-//  User save(User student);
-
-  boolean login(String username, String password);
-//  User login();
-
-  /**
-   * 判断用户是否登录
-   * @param XAuthToken 认证令牌
-   * @return
-   */
-  boolean isLogin(String XAuthToken);
+  User getByUsername(String username);
 
   /**
    * 获取当前登录用户
+   *
    * @return user
    */
-  User me();
+  Optional<User> getCurrentAuditor();
+
+  List<Long> getRolesByUsername(String username);
+
+  /**
+   * 注销
+   *
+   */
+  void logout();
 }
+

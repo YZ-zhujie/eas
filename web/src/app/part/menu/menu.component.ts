@@ -3,7 +3,6 @@ import {Subscription} from 'rxjs';
 import {BaseMenu} from '../../../entity/base-menu';
 import {UserService} from '../../../service/user.service';
 import {Router} from '@angular/router';
-import {RoleType} from '../../../entity/enum/role-type';
 import {isNotNullOrUndefined} from '../../../common/utils';
 import { environment } from 'src/environments/environment';
 import { menus } from 'src/conf/menu.config';
@@ -29,13 +28,17 @@ export class MenuComponent implements OnInit {
     this.menus = [];
     this.subscription = this.userService.getCurrentLoginUser$().subscribe((user: User) => {
       this.menus = [];
+      // console.log('menu.component', user);
       if (user) {
         menus.forEach(menu => {
-            if (menu.roles.indexOf(user.identity) >= 0) {
+          menu.roles.forEach(role => {
+            // tslint:disable-next-line:no-non-null-assertion
+            if (user.roles.map(roles => roles.id)!.indexOf(role) >= 0) {
+              console.log(1);
               this.menus.push(menu);
             }
-          }
-        );
+          });
+        });
       }
     });
   }

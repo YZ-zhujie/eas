@@ -2,7 +2,8 @@ import {ApiInjector, MockApiInterface, randomNumber, randomString} from '@yunzhi
 import {HttpErrorResponse, HttpHeaders} from '@angular/common/http';
 import {User} from '../entity/user';
 import {Observable} from 'rxjs';
-import {RoleType} from '../entity/enum/role-type';
+import {USER_ROLE} from '../entity/enum/user-role';
+import {Role} from '../entity/Role';
 
 export class UserApi implements MockApiInterface {
 
@@ -52,15 +53,25 @@ export class UserApi implements MockApiInterface {
             } as User;
 
             if (username === '13900000000') {
-              user.identity = RoleType.manager.value;
+              // user.identity = RoleType.manager.value;
+              const role = {
+                id: USER_ROLE.admin.value
+              } as Role;
+              user.roles = [role];
             }
 
             if (username === '13900001111') {
-              user.identity = RoleType.teacher.value;
+              const role = {
+                id: USER_ROLE.teacher.value
+              } as Role;
+              user.roles = [role];
             }
 
             if (username === '13900002222') {
-              user.identity = RoleType.student.value;
+              const role = {
+                id: USER_ROLE.student.value
+              } as Role;
+              user.roles = [role];
             }
 
             // 设置user基本信息

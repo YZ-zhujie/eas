@@ -7,6 +7,7 @@ import {ApiDemoModule} from '../api/api.demo.module';
 import {LayoutModule} from './part/layout/layout.module';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import { TestItemIndexComponent } from './test-item/test-item-index/test-item-index.component';
+import {ApiProModule} from '../api/api.pro.module';
 
 
 
@@ -16,8 +17,10 @@ import { TestItemIndexComponent } from './test-item/test-item-index/test-item-in
     AppComponent,
   ],
   imports: [
+    // 前后台环境使用ApiProModule
+    ApiProModule,
     // Demo环境使用ApiDemoModule
-    ApiDemoModule,
+    // ApiDemoModule,
     AppRoutingModule,
     BrowserModule,
     HttpClientModule,

@@ -1,38 +1,51 @@
 package club.yunzhi.eas.entity;
 
-import io.swagger.annotations.ApiModelProperty;
+import com.fasterxml.jackson.annotation.JsonView;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import java.security.Identity;
+import javax.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
+/**
+ * 用户
+ */
 @Entity
 public class User {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @ApiModelProperty("id")
-  private Long id;
+  protected Long id;
 
-  @ApiModelProperty("名字")
-  private String name;
 
-  @ApiModelProperty("用户名")
+  @Column(nullable = false, length = 200)
+  @JsonView(UsernameJsonView.class)
   private String username;
 
-  @ApiModelProperty("密码")
+  /**
+   * 密码加密
+   */
+  private static PasswordEncoder passwordEncoder;
+
+  @JsonView(PasswordJsonView.class)
   private String password;
 
-  @ApiModelProperty("身份")
-  private Short identity;
+  @Column(nullable = false)
+  @JsonView(NameJsonView.class)
+  private String name;
 
-  public Short getIdentity() {
-    return identity;
+  /**
+   * 角色.
+   */
+  @ManyToMany(fetch = FetchType.EAGER)
+  @JsonView(RolesJsonView.class)
+  private List<Roles> roles = new ArrayList<>();
+
+  public List<Roles> getRoles() {
+    return roles;
   }
 
-  public void setIdentity(Short identity) {
-    this.identity = identity;
+  public void setRoles(List<Roles> roles) {
+    this.roles = roles;
   }
 
   public Long getId() {
@@ -43,14 +56,6 @@ public class User {
     this.id = id;
   }
 
-  public String getName() {
-    return name;
-  }
-
-  public void setName(String name) {
-    this.name = name;
-  }
-
   public String getUsername() {
     return username;
   }
@@ -59,11 +64,46 @@ public class User {
     this.username = username;
   }
 
+  public static PasswordEncoder getPasswordEncoder() {
+    return passwordEncoder;
+  }
+
+  public static void setPasswordEncoder(PasswordEncoder passwordEncoder) {
+    User.passwordEncoder = passwordEncoder;
+  }
+
   public String getPassword() {
     return password;
   }
 
   public void setPassword(String password) {
-    this.password = password;
+    if (User.passwordEncoder == null) {
+      throw new RuntimeException("未设置User实体的passwordEncoder，请调用set方法设置");
+    }
+    this.password = User.passwordEncoder.encode(password);
   }
+
+  public String getName() {
+    return name;
+  }
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  public interface UsernameJsonView {
+  }
+
+  public interface NameJsonView {
+  }
+
+  public interface IdentityJsonView {
+  }
+
+  private class PasswordJsonView {
+  }
+
+  public interface RolesJsonView {
+  }
+
 }
