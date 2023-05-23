@@ -31,6 +31,7 @@ angular-test:
     - pwd
     # 构建出错时，加入-d -dd 或 -ddd
     - npm install -dd
+    - npm run lint
     - npm run test -- --no-watch --no-progress --browsers=ChromeHeadlessCI
     - npm run build
   rules:
