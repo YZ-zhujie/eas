@@ -22,13 +22,9 @@ import {OrganizationApi} from './organization-api';
         AuthorityRoleApi,
         GradeApi,
         PostApi,
-<<<<<<< HEAD
-        SoftwareHardwareApi,
-        OrganizationApi
-=======
+        OrganizationApi,
         CollegeApi,
         SoftwareHardwareApi
->>>>>>> main
       ])
     }]
 })
