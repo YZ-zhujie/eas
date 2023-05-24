@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import {CollegeService} from '../../../service/college.service';
+import {College} from '../../../entity/college';
 
 /**
  * 学院管理
@@ -9,10 +11,16 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./index.component.css']
 })
 export class IndexComponent implements OnInit {
+  colleges = [] as College[];
 
-  constructor() { }
+  constructor(private collegeService: CollegeService) {
+
+  }
 
   ngOnInit(): void {
+    this.collegeService.getAll().subscribe(college => {
+      this.colleges = college;
+    });
   }
 
 }

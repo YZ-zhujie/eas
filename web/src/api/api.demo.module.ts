@@ -5,6 +5,7 @@ import {UserApi} from './user.api';
 import {AuthorityRoleApi} from './authority-role-api';
 import {GradeApi} from './grade-api';
 import {PostApi} from './post-api';
+import {CollegeApi} from './college-api';
 
 
 /**
@@ -17,7 +18,8 @@ import {PostApi} from './post-api';
         UserApi,
         AuthorityRoleApi,
         GradeApi,
-        PostApi
+        PostApi,
+        CollegeApi
       ])
     }]
 })
