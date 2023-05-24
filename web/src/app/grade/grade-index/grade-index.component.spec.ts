@@ -3,6 +3,8 @@ import {GradeIndexComponent} from './grade-index.component';
 import {HttpClientTestingModule} from '@angular/common/http/testing';
 import {CommonModule, DatePipe} from '@angular/common';
 import {ApiDemoModule} from '../../../api/api.demo.module';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {YzPageComponent, YzSizeComponent} from '@yunzhi/ng-common';
 
 
 describe('GradeIndexComponent', () => {
@@ -11,11 +13,13 @@ describe('GradeIndexComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ GradeIndexComponent ],
+      declarations: [ GradeIndexComponent, YzSizeComponent, YzPageComponent ],
       imports: [
         HttpClientTestingModule,
         CommonModule,
-        ApiDemoModule
+        ApiDemoModule,
+        FormsModule,
+        ReactiveFormsModule
       ],
       providers: [
         DatePipe

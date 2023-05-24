@@ -7,7 +7,7 @@ import {College} from '../entity/college';
 
 /**
  * 模拟学院api
- * @param department 部门id 暂时定义的any类型，后面要改成number类型
+ * @param department 部门id 暂时定义的any类型，后面要改成部门类型，
  */
 export class CollegeApi implements MockApiInterface{
   getInjectors(): ApiInjector[] {
