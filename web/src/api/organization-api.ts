@@ -3,7 +3,7 @@ import {RequestOptions} from '@yunzhi/ng-mock-api/lib/mock-api.types';
 import {HttpParams} from '@angular/common/http';
 import {Assert, randomString, randomNumber, randomBoolean} from '@yunzhi/utils';
 import {generatePage} from '@yunzhi/ng-common';
-import {Organization} from '../entity/organization';
+import {Department} from '../entity/department';
 /**
  * 组织（部门）api
  */
@@ -22,15 +22,21 @@ export class OrganizationApi implements MockApiInterface{
           Assert.isInteger(page, 'page类型不正确');
           Assert.isInteger(size, 'size类型不正确');
           Assert.isString(name, 'name的类型不正确');
-          return generatePage<Organization>(
+          return generatePage<Department>(
             page, size, index => {
               return {
                 id: index + 1,
                 name: randomString(name, 3),
                 weight: randomNumber(10),
-                parent: randomNumber(5),
-                department: randomString('年级', 3)
-              } as Organization;
+                parent: {
+                  id: randomNumber(10),
+                  name: randomString(name, 3),
+                  weight: randomNumber(10),
+                  parent: null,
+                  type: 'school'
+                },
+                type: 'clazz'
+              } as Department;
             });
         }
       }

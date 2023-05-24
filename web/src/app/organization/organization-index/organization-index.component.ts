@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import {OrganizationService} from '../../../service/organization.service';
 import {environment} from '../../../environments/environment';
 import {Page} from '@yunzhi/ng-common';
-import {Organization} from '../../../entity/organization';
+import {Department} from '../../../entity/department';
 import {FormControl} from '@angular/forms';
 /**
  * 组织（部门）index
@@ -18,7 +18,7 @@ export class OrganizationIndexComponent implements OnInit {
     page: 0,
     size: environment.size
   };
-  page = new Page<Organization>();
+  page = new Page<Department>();
   name = new FormControl();
   constructor(private organizationService: OrganizationService) { }
 

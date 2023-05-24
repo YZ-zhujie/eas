@@ -24,8 +24,8 @@
   <tr *ngFor="let organization of page.content, index as index">
     <td>{{index + 1}}</td>
     <td>{{organization.name}}</td>
-    <td>{{organization.parent}}</td>
-    <td>{{organization.department}}</td>
+    <td>{{organization.parent.id}}</td>
+    <td>{{organization.type}}</td>
     <td>
       <a class="btn btn-primary btn-sm mr-1">编辑</a>
       <span class="btn btn-sm btn-danger">删除</span>
