@@ -4,9 +4,9 @@ import { SoftwareHardwareIndexComponent } from './software-hardware-index/softwa
 import { SoftwareHardwareAddComponent } from './software-hardware-add/software-hardware-add.component';
 import { SoftwareHardwareEditComponent } from './software-hardware-edit/software-hardware-edit.component';
 import {SoftwareHardwareRoutingModule} from './software-hardware-routing.module';
-import {YzMaskModule} from '../../common/yz-mask/yz-mask.module';
-import {YzModalModule} from '../../common/yz-modal/yz-modal.module';
 import {DialogEntryModule} from '../../common/dialog-entry/dialog-entry.module';
+import {YzPageModule, YzSizeModule} from '@yunzhi/ng-common';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 
 
 /**
@@ -17,7 +17,11 @@ import {DialogEntryModule} from '../../common/dialog-entry/dialog-entry.module';
   imports: [
     CommonModule,
     SoftwareHardwareRoutingModule,
-    DialogEntryModule
+    DialogEntryModule,
+    YzSizeModule,
+    YzPageModule,
+    ReactiveFormsModule,
+    FormsModule
   ]
 })
 export class SoftwareHardwareModule { }
