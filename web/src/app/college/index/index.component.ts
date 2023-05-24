@@ -15,9 +15,9 @@ import {FormControl} from '@angular/forms';
 })
 export class IndexComponent implements OnInit {
   param = {
-    name:'',
     page: 0,
-    size: environment.size
+    size: environment.size,
+    name: ''
   };
 
   name = new FormControl();
@@ -45,7 +45,7 @@ export class IndexComponent implements OnInit {
     this.collegeService.page(this.param)
       .subscribe(colleges => {
         this.page = colleges;
-      })
+      });
   }
 
   /**

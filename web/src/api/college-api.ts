@@ -7,7 +7,7 @@ import {College} from '../entity/college';
 
 /**
  * 模拟学院api
- * @param organize 组织id 暂时定义的string类型，后面要改成number类型
+ * @param department 部门id 暂时定义的any类型，后面要改成number类型
  */
 export class CollegeApi implements MockApiInterface{
   getInjectors(): ApiInjector[] {
@@ -40,10 +40,9 @@ export class CollegeApi implements MockApiInterface{
           return generatePage<College>(
             page, size, index => {
               return {
-                id: index + 1,
                 name: randomString(name, 3),
-                organizeId: randomString('todo', 1 )
-              }as College
+                department: randomString('todo', 1 )
+              }as College;
             }
           );
         }

@@ -15,7 +15,7 @@
     <tr class="table-primary">
       <th>序号</th>
       <th>学院名称</th>
-      <th>组织名称</th>
+      <th>部门名称</th>
       <th>操作</th>
     </tr>
   </thead>
@@ -23,7 +23,7 @@
     <tr *ngFor="let college of page.content; index as index">
       <td>{{index + 1}}</td>
       <td>{{college.name}}</td>
-      <td>{{college.organizeId}}</td>
+      <td>{{college.department}}</td>
       <td>
         <a routerLink="edit/1" class="btn btn-sm btn-primary mr-1"><i class="fas fa-edit"></i>编辑</a>
         <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
