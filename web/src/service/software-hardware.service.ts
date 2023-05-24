@@ -3,7 +3,9 @@ import {HttpClient, HttpParams} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {Page} from '@yunzhi/ng-common';
 import {SoftwareHardware} from '../entity/software-hardware';
-
+/**
+ * 软硬件service
+ */
 @Injectable({
   providedIn: 'root'
 })
