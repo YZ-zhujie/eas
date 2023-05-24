@@ -1,4 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import {CollegeService} from '../../../service/college.service';
+import {College} from '../../../entity/college';
+import {environment} from '../../../environments/environment';
+import {Page} from '@yunzhi/ng-common';
+import {FormControl} from '@angular/forms';
 
 /**
  * 学院管理
@@ -9,10 +14,45 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./index.component.css']
 })
 export class IndexComponent implements OnInit {
+  param = {
+    page: 0,
+    size: environment.size,
+    name: ''
+  };
 
-  constructor() { }
+  name = new FormControl();
+  page = new Page<College>();
 
-  ngOnInit(): void {
+  constructor(private collegeService: CollegeService) {
+
   }
 
+  ngOnInit(): void {
+   this.load();
+  }
+
+  onChangPage(page: number): void {
+    this.param.page = page;
+    this.load();
+  }
+
+  onChangSize(size: number): void {
+    this.param.size = size;
+    this.load();
+  }
+
+  load(): void {
+    this.collegeService.page(this.param)
+      .subscribe(colleges => {
+        this.page = colleges;
+      });
+  }
+
+  /**
+   * 查询
+   */
+  onQuery(): void {
+    this.param.name = this.name.value;
+    this.load();
+  }
 }
