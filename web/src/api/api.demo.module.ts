@@ -8,6 +8,7 @@ import {PostApi} from './post-api';
 import {CollegeApi} from './college-api';
 import {SoftwareHardwareApi} from './software-hardware-api';
 import {OrganizationApi} from './organization-api';
+import {MajorApi} from './major-api';
 
 
 
@@ -24,7 +25,8 @@ import {OrganizationApi} from './organization-api';
         PostApi,
         OrganizationApi,
         CollegeApi,
-        SoftwareHardwareApi
+        SoftwareHardwareApi,
+        MajorApi
       ])
     }]
 })
