@@ -6,7 +6,6 @@ import {CommonModule} from '@angular/common';
 import {ApiDemoModule} from '../../../api/api.demo.module';
 import {HttpClient, HttpClientModule} from '@angular/common/http';
 import {YzPageComponent, YzPageModule, YzSizeComponent, YzSizeModule} from '@yunzhi/ng-common';
-import {NgModule} from '@angular/core';
 
 describe('IndexComponent', () => {
   let component: IndexComponent;
