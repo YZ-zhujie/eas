@@ -6,6 +6,7 @@ import {AuthorityRoleApi} from './authority-role-api';
 import {GradeApi} from './grade-api';
 import {PostApi} from './post-api';
 import {SoftwareHardwareApi} from './software-hardware-api';
+import {OrganizationApi} from './organization-api';
 
 
 /**
@@ -19,7 +20,8 @@ import {SoftwareHardwareApi} from './software-hardware-api';
         AuthorityRoleApi,
         GradeApi,
         PostApi,
-        SoftwareHardwareApi
+        SoftwareHardwareApi,
+        OrganizationApi
       ])
     }]
 })
