@@ -25,26 +25,8 @@ export const menus: Array<BaseMenu> = [
     roles: [USER_ROLE.admin.value]
   },
   {
-    name: '实验项目',
-    url: 'test-item',
-    icon: 'fas fa-university',
-    roles: [USER_ROLE.admin.value]
-  },
-  {
     name: '岗位管理',
     url: 'post',
-    icon: 'fas fa-university',
-    roles: [USER_ROLE.admin.value]
-  },
-  {
-    name: '学期管理',
-    url: 'term',
-    icon: 'fas fa-university',
-    roles: [USER_ROLE.admin.value]
-  },
-  {
-    name: '排课管理',
-    url: 'schedule',
     icon: 'fas fa-university',
     roles: [USER_ROLE.admin.value]
   },
@@ -73,18 +55,6 @@ export const menus: Array<BaseMenu> = [
     roles: [USER_ROLE.admin.value]
   },
   {
-    name: '教室管理',
-    url: 'room',
-    icon: 'fas fa-user-graduate',
-    roles: [USER_ROLE.admin.value]
-  },
-  {
-    name: '软硬件管理',
-    url: 'software-hardware',
-    icon: 'fas fa-user-graduate',
-    roles: [USER_ROLE.admin.value]
-  },
-  {
     name: '测试',
     url: 'test',
     icon: 'fas fa-user-graduate',
@@ -97,16 +67,16 @@ export const menus: Array<BaseMenu> = [
     roles: [USER_ROLE.admin.value, USER_ROLE.teacher.value]
   },
   {
-    name: '实验报告',
-    url: 'lab-paper',
+    name: '学院管理',
+    url: 'college',
     icon: 'fas fa-user-graduate',
     roles: [USER_ROLE.admin.value, USER_ROLE.student.value]
   },
   {
-    name: '学院管理',
-    url: 'college',
+    name: '实验报告',
+    url: 'lab-paper',
     icon: 'fas fa-user-graduate',
-    roles: [USER_ROLE.admin.value, USER_ROLE.admin.value]
+    roles: [USER_ROLE.admin.value, USER_ROLE.student.value]
   },
   {
     name: '用户管理',
