@@ -61,20 +61,8 @@ export const menus: Array<BaseMenu> = [
     roles: [USER_ROLE.admin.value]
   },
   {
-    name: '实验课程',
-    url: 'lab-course',
-    icon: 'fas fa-user-graduate',
-    roles: [USER_ROLE.admin.value, USER_ROLE.teacher.value]
-  },
-  {
     name: '学院管理',
     url: 'college',
-    icon: 'fas fa-user-graduate',
-    roles: [USER_ROLE.admin.value, USER_ROLE.student.value]
-  },
-  {
-    name: '实验报告',
-    url: 'lab-paper',
     icon: 'fas fa-user-graduate',
     roles: [USER_ROLE.admin.value, USER_ROLE.student.value]
   },
