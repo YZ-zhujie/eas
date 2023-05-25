@@ -9,9 +9,6 @@ import {DialogEntryComponent} from './dialog-entry.component';
   imports: [
     MatDialogModule
   ],
-  providers: [
-    {provide: MatDialogRef, useValue: {}},
-  ],
   exports: [
     DialogEntryComponent
   ]
