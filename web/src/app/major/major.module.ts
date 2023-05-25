@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MajorIndexComponent } from './major-index/major-index.component';
-import {ReactiveFormsModule} from '@angular/forms';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {YzPageModule, YzSizeModule} from '@yunzhi/ng-common';
 
 
@@ -14,7 +14,8 @@ import {YzPageModule, YzSizeModule} from '@yunzhi/ng-common';
     CommonModule,
     ReactiveFormsModule,
     YzSizeModule,
-    YzPageModule
+    YzPageModule,
+    FormsModule
   ]
 })
 export class MajorModule { }

@@ -1,9 +1,11 @@
 import {ApiInjector, MockApiInterface} from '@yunzhi/ng-mock-api';
 import {RequestOptions} from '@yunzhi/ng-mock-api/lib/mock-api.types';
 import {HttpParams} from '@angular/common/http';
-import {Assert, randomString} from '@yunzhi/utils';
+import {Assert, randomNumber, randomString} from '@yunzhi/utils';
 import {generatePage} from '@yunzhi/ng-common';
 import {Major} from '../entity/major';
+import {Department} from '../entity/department';
+import {College} from '../entity/college';
 
 /**
  * 系(专业)api
@@ -28,8 +30,35 @@ export class MajorApi implements MockApiInterface{
               return {
                 id: index + 1,
                 name: randomString(name, 3),
-                collegeId: randomString('todo', 1),
-                departmentId: randomString('todo', 1)
+                college: {
+                  name: randomString('学院', 3),
+                  department: {
+                    id: index + 1,
+                    name: randomString('部门', 3),
+                    weight: randomNumber(10),
+                    parent: {
+                      id: randomNumber(10),
+                      name: randomString(name, 3),
+                      weight: randomNumber(10),
+                      parent: null,
+                      type: 'school'
+                    },
+                    type: 'clazz'
+                  } as Department
+                }as College,
+                department: {
+                  id: index + 1,
+                  name: randomString('学院', 3),
+                  weight: randomNumber(10),
+                  parent: {
+                    id: randomNumber(10),
+                    name: randomString(name, 3),
+                    weight: randomNumber(10),
+                    parent: null,
+                    type: 'school'
+                  },
+                  type: 'clazz'
+                } as Department
               } as Major;
             }
           );

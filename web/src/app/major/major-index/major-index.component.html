@@ -24,8 +24,8 @@
   <tr *ngFor="let major of page.content; index as index">
     <td>{{index + 1}}</td>
     <td>{{major.name}}</td>
-    <td>{{major.collegeId}}</td>
-    <td>{{major.departmentId}}</td>
+    <td>{{major.college.name}}</td>
+    <td>{{major.department.name}}</td>
     <td>
       <a routerLink="edit/1" class="btn btn-sm btn-primary mr-1"><i class="fas fa-edit"></i>编辑</a>
       <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
