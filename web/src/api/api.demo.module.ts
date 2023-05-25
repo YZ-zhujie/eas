@@ -10,6 +10,7 @@ import {SoftwareHardwareApi} from './software-hardware-api';
 import {DepartmentApi} from './departmentApi';
 import {MajorApi} from './major-api';
 import {DepartmentalPositionApi} from './departmental-position-api';
+import {TeacherApi} from './teacher-api';
 
 
 
@@ -28,7 +29,8 @@ import {DepartmentalPositionApi} from './departmental-position-api';
         CollegeApi,
         SoftwareHardwareApi,
         MajorApi,
-        DepartmentalPositionApi
+        DepartmentalPositionApi,
+        TeacherApi
       ])
     }]
 })

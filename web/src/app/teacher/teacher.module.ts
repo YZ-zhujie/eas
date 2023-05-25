@@ -6,6 +6,8 @@ import { TeacherAddComponent } from './teacher-add/teacher-add.component';
 import { TeacherEditComponent } from './teacher-edit/teacher-edit.component';
 import {DialogEntryModule} from '../../common/dialog-entry/dialog-entry.module';
 import {DynamicFormModule} from '../../common/dynamic-form/dynamic-form.module';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {YzPageModule, YzSizeModule} from '@yunzhi/ng-common';
 
 
 /**
@@ -17,7 +19,11 @@ import {DynamicFormModule} from '../../common/dynamic-form/dynamic-form.module';
     CommonModule,
     TeacherRoutingModule,
     DialogEntryModule,
-    DynamicFormModule
+    DynamicFormModule,
+    FormsModule,
+    YzSizeModule,
+    YzPageModule,
+    ReactiveFormsModule
   ]
 })
 export class TeacherModule { }
