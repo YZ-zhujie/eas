@@ -1,12 +1,13 @@
-<div class="row mt-3 mb-3">
-  <div class="col-md-8">
-    <form class="form-inline">
-      <input type="text" class="form-control mr-2" placeholder="学期名称">
-      <button type="submit" class="btn btn-info"><i class="fas fa-search"></i> 查询</button>
-    </form>
+<form class="form-inline" (ngSubmit)="onQuery()">
+  <input type="text" class="form-control mr-2 mt-3" [formControl]="name"  placeholder="教师名称">
+  <button type="submit" class="btn btn-info mt-3"><i class="fas fa-search"></i>查询</button>
+</form>
+<div class="row mb-2 mt-2">
+  <div class="col-md-6">
+    <yz-size [size]="page.size" (changeSize)="onChangSize($event)"></yz-size>
   </div>
-  <div class="col-md-4 text-right">
-    <a routerLink="add" class="btn btn-primary"><i class="fas fa-plus"></i>新增</a>
+  <div class="col-6 text-right">
+    <a class="btn btn-primary" routerLink="add"><i class="fas fa-plus"></i>新增</a>
   </div>
 </div>
 <table class="table table-striped mt-2">
@@ -15,23 +16,16 @@
     <th>序号</th>
     <th>姓名</th>
     <th>工号</th>
+    <th>用户</th>
     <th>操作</th>
   </tr>
   </thead>
   <tbody>
-  <tr>
-    <td>1</td>
-    <td>张三</td>
-    <td>0621211001</td>
-    <td>
-      <a routerLink="edit/1" class="btn btn-sm btn-primary mr-1"><i class="fas fa-edit"></i>编辑</a>
-      <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
-    </td>
-  </tr>
-  <tr>
-    <td>2</td>
-    <td>李四</td>
-    <td>0621211002</td>
+  <tr *ngFor="let teacher of page.content, index as index">
+    <td>{{index + 1}}</td>
+    <td>{{teacher.name}}</td>
+    <td>{{teacher.jobNumber}}</td>
+    <td>{{teacher.user.name}}</td>
     <td>
       <a routerLink="edit/1" class="btn btn-sm btn-primary mr-1"><i class="fas fa-edit"></i>编辑</a>
       <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
@@ -39,4 +33,10 @@
   </tr>
   </tbody>
 </table>
-<router-outlet></router-outlet>
+<yz-page [size]="page.size"
+         [page]="page.number"
+         [totalElements]="page.totalElements"
+         (changePage)="onChangPage($event)"
+></yz-page>
+
+
