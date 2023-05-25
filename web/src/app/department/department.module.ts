@@ -1,23 +1,23 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {OrganizationIndexComponent} from './organization-index/organization-index.component';
-import {OrganizationRoutingModule} from './organization-routing.module';
+import {DepartmentRoutingModule} from './department-routing.module';
 import {YzPageModule, YzSizeModule} from '@yunzhi/ng-common';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {DepartmentIndexComponent} from './department-index/department-index.component';
 
 
 /**
  * 组织（部门）模块
  */
 @NgModule({
-  declarations: [OrganizationIndexComponent],
+  declarations: [DepartmentIndexComponent],
   imports: [
     CommonModule,
-    OrganizationRoutingModule,
+    DepartmentRoutingModule,
     YzPageModule,
     YzSizeModule,
     FormsModule,
     ReactiveFormsModule
   ]
 })
-export class OrganizationModule { }
+export class DepartmentModule { }

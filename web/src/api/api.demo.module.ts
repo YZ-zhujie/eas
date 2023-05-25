@@ -7,8 +7,9 @@ import {GradeApi} from './grade-api';
 import {PostApi} from './post-api';
 import {CollegeApi} from './college-api';
 import {SoftwareHardwareApi} from './software-hardware-api';
-import {OrganizationApi} from './organization-api';
+import {DepartmentApi} from './departmentApi';
 import {MajorApi} from './major-api';
+import {DepartmentalPositionApi} from './departmental-position-api';
 
 
 
@@ -23,10 +24,11 @@ import {MajorApi} from './major-api';
         AuthorityRoleApi,
         GradeApi,
         PostApi,
-        OrganizationApi,
+        DepartmentApi,
         CollegeApi,
         SoftwareHardwareApi,
-        MajorApi
+        MajorApi,
+        DepartmentalPositionApi
       ])
     }]
 })

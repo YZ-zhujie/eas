@@ -1,18 +1,18 @@
 import { Component, OnInit } from '@angular/core';
-import {OrganizationService} from '../../../service/organization.service';
 import {environment} from '../../../environments/environment';
 import {Page} from '@yunzhi/ng-common';
 import {Department} from '../../../entity/department';
 import {FormControl} from '@angular/forms';
+import {DepartmentService} from '../../../service/department.service';
 /**
  * 组织（部门）index
  */
 @Component({
-  selector: 'app-organization-index',
-  templateUrl: './organization-index.component.html',
-  styleUrls: ['./organization-index.component.css']
+  selector: 'app-department-index',
+  templateUrl: './department-index.component.html',
+  styleUrls: ['./department-index.component.css']
 })
-export class OrganizationIndexComponent implements OnInit {
+export class DepartmentIndexComponent implements OnInit {
   param = {
     name: '',
     page: 0,
@@ -20,7 +20,7 @@ export class OrganizationIndexComponent implements OnInit {
   };
   page = new Page<Department>();
   name = new FormControl();
-  constructor(private organizationService: OrganizationService) { }
+  constructor(private departmentService: DepartmentService) { }
 
   ngOnInit(): void {
     this.load();
@@ -32,7 +32,7 @@ export class OrganizationIndexComponent implements OnInit {
   }
 
   load(): void {
-    this.organizationService.page(this.param).subscribe( page => {
+    this.departmentService.page(this.param).subscribe( page => {
       this.page = page;
     });
   }
