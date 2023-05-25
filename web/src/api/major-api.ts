@@ -48,7 +48,7 @@ export class MajorApi implements MockApiInterface{
                 }as College,
                 department: {
                   id: index + 1,
-                  name: randomString('学院', 3),
+                  name: randomString('部门', 3),
                   weight: randomNumber(10),
                   parent: {
                     id: randomNumber(10),
