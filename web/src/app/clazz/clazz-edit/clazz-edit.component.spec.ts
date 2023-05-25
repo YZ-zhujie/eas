@@ -1,6 +1,7 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { ClazzEditComponent } from './clazz-edit.component';
+import {ClazzEditComponent} from './clazz-edit.component';
+import {RouterTestingModule} from '@angular/router/testing';
 
 describe('ClazzEditComponent', () => {
   let component: ClazzEditComponent;
@@ -8,9 +9,10 @@ describe('ClazzEditComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ClazzEditComponent ]
+      declarations: [ClazzEditComponent],
+      imports: [RouterTestingModule]
     })
-    .compileComponents();
+      .compileComponents();
   });
 
   beforeEach(() => {
