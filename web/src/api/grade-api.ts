@@ -37,7 +37,7 @@ export class GradeApi implements MockApiInterface{
             page, size, index => {
               return {
                 name: randomString(name, 3),
-                date: randomNumber(10)
+                date: Math.floor(Math.random() * Date.now())
               }as Grade;
             }
           );

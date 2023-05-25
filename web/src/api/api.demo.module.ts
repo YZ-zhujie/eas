@@ -11,6 +11,7 @@ import {DepartmentApi} from './departmentApi';
 import {MajorApi} from './major-api';
 import {DepartmentalPositionApi} from './departmental-position-api';
 import {TeacherApi} from './teacher-api';
+import {AccessRecordsApi} from './access-records-api';
 
 
 
@@ -30,7 +31,8 @@ import {TeacherApi} from './teacher-api';
         SoftwareHardwareApi,
         MajorApi,
         DepartmentalPositionApi,
-        TeacherApi
+        TeacherApi,
+        AccessRecordsApi
       ])
     }]
 })
