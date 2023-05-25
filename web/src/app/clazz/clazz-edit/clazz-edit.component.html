@@ -1,5 +1,5 @@
 <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup)">
   <p>clazz-edit works!</p>
   <a class="btn mr-3" routerLink="clazz">Cancel</a>
-  <a class="btn mr-3" routerLink="clazz">Ok</a>
+  <button type="button" class="btn mr-3" (click)="onOk()">Ok</button>
 </form>
