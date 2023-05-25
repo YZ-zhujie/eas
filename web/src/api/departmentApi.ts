@@ -8,11 +8,11 @@ import {Department} from '../entity/department';
  * 组织（部门）api
  */
 
-export class OrganizationApi implements MockApiInterface{
+export class DepartmentApi implements MockApiInterface{
   getInjectors(): ApiInjector[] {
     return [
       {
-        url: '/organization/page',
+        url: '/department/page',
         method: 'GET',
         result: (urlMatches: string[], options: RequestOptions) => {
           const params = options.params as HttpParams;

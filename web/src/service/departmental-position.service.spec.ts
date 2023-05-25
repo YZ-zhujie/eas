@@ -1,10 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 
-import { OrganizationService } from './organization.service';
+import { DepartmentalPositionService } from './departmental-position.service';
 import {HttpClientTestingModule} from '@angular/common/http/testing';
 
-describe('OrganizationService', () => {
-  let service: OrganizationService;
+describe('DepartmentalPositionService', () => {
+  let service: DepartmentalPositionService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -12,7 +12,7 @@ describe('OrganizationService', () => {
         HttpClientTestingModule
       ]
     });
-    service = TestBed.inject(OrganizationService);
+    service = TestBed.inject(DepartmentalPositionService);
   });
 
   it('should be created', () => {

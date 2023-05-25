@@ -1,18 +1,18 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { OrganizationIndexComponent } from './organization-index.component';
-import {FormControl, FormsModule, ReactiveFormsModule} from '@angular/forms';
+import { ComponentFixture, TestBed } from '@angular/core/testing';;
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {HttpClientTestingModule} from '@angular/common/http/testing';
 import {ApiDemoModule} from '../../../api/api.demo.module';
 import {CommonModule} from '@angular/common';
 import {YzPageComponent, YzPageModule, YzSizeComponent} from '@yunzhi/ng-common';
+import {DepartmentIndexComponent} from './department-index.component';
 
-describe('OrganizationIndexComponent', () => {
-  let component: OrganizationIndexComponent;
-  let fixture: ComponentFixture<OrganizationIndexComponent>;
+describe('DepartmentIndexComponent', () => {
+  let component: DepartmentIndexComponent;
+  let fixture: ComponentFixture<DepartmentIndexComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ OrganizationIndexComponent, YzSizeComponent, YzPageComponent ],
+      declarations: [ DepartmentIndexComponent, YzSizeComponent, YzPageComponent ],
       imports: [
         CommonModule,
         HttpClientTestingModule,
@@ -26,7 +26,7 @@ describe('OrganizationIndexComponent', () => {
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(OrganizationIndexComponent);
+    fixture = TestBed.createComponent(DepartmentIndexComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

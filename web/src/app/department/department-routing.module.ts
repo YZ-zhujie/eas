@@ -1,12 +1,12 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Routes, RouterModule } from '@angular/router';
-import {OrganizationIndexComponent} from './organization-index/organization-index.component';
+import {DepartmentIndexComponent} from './department-index/department-index.component';
 
 const routes: Routes = [
   {
     path: '',
-    component: OrganizationIndexComponent
+    component: DepartmentIndexComponent
   }
 ];
 @NgModule({
@@ -19,4 +19,4 @@ const routes: Routes = [
     RouterModule
   ]
 })
-export class OrganizationRoutingModule { }
+export class DepartmentRoutingModule { }
