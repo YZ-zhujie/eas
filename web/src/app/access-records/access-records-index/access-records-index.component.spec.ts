@@ -13,7 +13,7 @@ describe('AccessRecordsIndexComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AccessRecordsIndexComponent, YzSizeComponent,YzPageComponent],
+      declarations: [ AccessRecordsIndexComponent, YzSizeComponent, YzPageComponent ],
       imports: [
         HttpClientTestingModule,
         CommonModule,

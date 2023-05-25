@@ -14,7 +14,6 @@ import {AccessRecordsService} from '../../../service/access-records.service';
   styleUrls: ['./access-records-index.component.css']
 })
 export class AccessRecordsIndexComponent implements OnInit {
-
   param = {
     page: 0,
     size: environment.size,
