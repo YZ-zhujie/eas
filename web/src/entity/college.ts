@@ -1,3 +1,4 @@
+import {Department} from './department';
 
 /**
  * 学院实体，
@@ -5,5 +6,5 @@
  */
 export interface College {
   name: string;
-  department: any;
+  department: Department;
 }

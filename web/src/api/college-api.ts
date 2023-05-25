@@ -4,6 +4,7 @@ import {HttpParams} from '@angular/common/http';
 import {Assert, randomBoolean, randomNumber, randomString} from '@yunzhi/utils';
 import {generatePage} from '@yunzhi/ng-common';
 import {College} from '../entity/college';
+import {Department} from '../entity/department';
 
 /**
  * 模拟学院api
@@ -41,7 +42,19 @@ export class CollegeApi implements MockApiInterface{
             page, size, index => {
               return {
                 name: randomString(name, 3),
-                department: randomString('todo', 1 )
+                department: {
+                  id: index + 1,
+                  name: randomString('部门', 3),
+                  weight: randomNumber(10),
+                  parent: {
+                    id: randomNumber(10),
+                    name: randomString(name, 3),
+                    weight: randomNumber(10),
+                    parent: null,
+                    type: 'school'
+                  },
+                  type: 'clazz'
+                } as Department
               }as College;
             }
           );
