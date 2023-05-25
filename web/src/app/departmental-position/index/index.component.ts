@@ -34,7 +34,6 @@ export class IndexComponent implements OnInit {
   load(): void {
     this.departmentalPositionService.page(this.param).subscribe(page => {
       this.page = page;
-      console.log(this.page);
     }, error => {
       console.log('错误');
     });
