@@ -7,7 +7,7 @@ import {ApiDemoModule} from '../../../api/api.demo.module';
 import {HttpClient, HttpClientModule} from '@angular/common/http';
 import {YzPageComponent, YzPageModule, YzSizeComponent, YzSizeModule} from '@yunzhi/ng-common';
 
-describe('IndexComponent', () => {
+describe('CollegeIndexComponent', () => {
   let component: IndexComponent;
   let fixture: ComponentFixture<IndexComponent>;
 

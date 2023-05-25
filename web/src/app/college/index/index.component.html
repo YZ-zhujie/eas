@@ -23,7 +23,7 @@
     <tr *ngFor="let college of page.content; index as index">
       <td>{{index + 1}}</td>
       <td>{{college.name}}</td>
-      <td>{{college.department}}</td>
+      <td>{{college.department.name}}</td>
       <td>
         <a routerLink="edit/1" class="btn btn-sm btn-primary mr-1"><i class="fas fa-edit"></i>编辑</a>
         <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
