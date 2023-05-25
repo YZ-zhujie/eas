@@ -20,7 +20,7 @@ export const menus: Array<BaseMenu> = [
   },
   {
     name: '组织管理',
-    url: 'organization',
+    url: 'department',
     icon: 'fas fa-university',
     roles: [USER_ROLE.admin.value]
   },
