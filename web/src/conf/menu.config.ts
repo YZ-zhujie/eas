@@ -85,18 +85,6 @@ export const menus: Array<BaseMenu> = [
     roles: [USER_ROLE.admin.value]
   },
   {
-    name: '数据项管理',
-    url: 'data-item',
-    icon: 'fas fa-user-graduate',
-    roles: [USER_ROLE.admin.value]
-  },
-  {
-    name: '数据集管理',
-    url: 'data-set',
-    icon: 'fas fa-user-graduate',
-    roles: [USER_ROLE.admin.value]
-  },
-  {
     name: '学期管理',
     url: 'semester',
     icon: 'fas fa-user-graduate',
