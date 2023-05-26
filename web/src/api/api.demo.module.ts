@@ -9,8 +9,11 @@ import {CollegeApi} from './college-api';
 import {SoftwareHardwareApi} from './software-hardware-api';
 import {DepartmentApi} from './departmentApi';
 import {MajorApi} from './major-api';
+<<<<<<< Updated upstream
 import {DepartmentalPositionApi} from './departmental-position-api';
 import {TeacherApi} from './teacher-api';
+=======
+>>>>>>> Stashed changes
 import {AccessRecordsApi} from './access-records-api';
 
 
@@ -30,8 +33,11 @@ import {AccessRecordsApi} from './access-records-api';
         CollegeApi,
         SoftwareHardwareApi,
         MajorApi,
+<<<<<<< Updated upstream
         DepartmentalPositionApi,
         TeacherApi,
+=======
+>>>>>>> Stashed changes
         AccessRecordsApi
       ])
     }]
