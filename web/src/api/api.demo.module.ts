@@ -12,6 +12,7 @@ import {MajorApi} from './major-api';
 import {DepartmentalPositionApi} from './departmental-position-api';
 import {TeacherApi} from './teacher-api';
 import {AccessRecordsApi} from './access-records-api';
+import {UserDepartPostApi} from './user-depart-post-api';
 
 
 
@@ -32,7 +33,8 @@ import {AccessRecordsApi} from './access-records-api';
         MajorApi,
         DepartmentalPositionApi,
         TeacherApi,
-        AccessRecordsApi
+        AccessRecordsApi,
+        UserDepartPostApi
       ])
     }]
 })
