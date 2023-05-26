@@ -5,6 +5,7 @@ import {ApiDemoModule} from '../../../api/api.demo.module';
 import {CommonModule} from '@angular/common';
 import {YzPageComponent, YzPageModule, YzSizeComponent} from '@yunzhi/ng-common';
 import {DepartmentIndexComponent} from './department-index.component';
+import {ShareModule} from '../../share/share.module';
 
 describe('DepartmentIndexComponent', () => {
   let component: DepartmentIndexComponent;
@@ -19,7 +20,8 @@ describe('DepartmentIndexComponent', () => {
         ApiDemoModule,
         YzPageModule,
         ReactiveFormsModule,
-        FormsModule
+        FormsModule,
+        ShareModule
       ]
     })
     .compileComponents();

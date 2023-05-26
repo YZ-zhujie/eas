@@ -35,7 +35,7 @@ export class DepartmentApi implements MockApiInterface{
                   parent: null,
                   type: 'school'
                 },
-                type: 'clazz'
+                type: 'school'
               } as Department;
             });
         }
