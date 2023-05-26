@@ -13,6 +13,7 @@ import {DepartmentalPositionApi} from './departmental-position-api';
 import {TeacherApi} from './teacher-api';
 import {AccessRecordsApi} from './access-records-api';
 import {UserDepartPostApi} from './user-depart-post-api';
+import {ClazzApi} from './clazz-api';
 
 
 
@@ -34,7 +35,8 @@ import {UserDepartPostApi} from './user-depart-post-api';
         DepartmentalPositionApi,
         TeacherApi,
         AccessRecordsApi,
-        UserDepartPostApi
+        UserDepartPostApi,
+        ClazzApi
       ])
     }]
 })

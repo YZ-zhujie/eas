@@ -4,8 +4,10 @@ import {ClazzIndexComponent} from './clazz-index/clazz-index.component';
 import {ClazzRoutingModule} from './clazz-routing.module';
 import {ClazzAddComponent} from './clazz-add/clazz-add.component';
 import {ClazzEditComponent} from './clazz-edit/clazz-edit.component';
-import {ReactiveFormsModule} from '@angular/forms';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {DialogEntryModule} from '../../common/dialog-entry/dialog-entry.module';
+import {CollegeRoutingModule} from '../college/college-routing.module';
+import {YzPageModule, YzSizeModule} from '@yunzhi/ng-common';
 
 
 /**
@@ -14,10 +16,13 @@ import {DialogEntryModule} from '../../common/dialog-entry/dialog-entry.module';
 @NgModule({
   declarations: [ClazzIndexComponent, ClazzAddComponent, ClazzEditComponent],
   imports: [
-    CommonModule,
     ClazzRoutingModule,
     DialogEntryModule,
+    CommonModule,
+    YzPageModule,
+    YzSizeModule,
     ReactiveFormsModule,
+    FormsModule
   ]
 })
 export class ClazzModule {
