@@ -10,5 +10,6 @@ export interface AccessRecords {
   ipAddress: string;
   accessRoleId: any;
   url: string;
+  date: number;
   method: string;
 }

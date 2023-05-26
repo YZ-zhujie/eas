@@ -28,6 +28,7 @@ export class AccessRecordsApi implements MockApiInterface{
               ipAddress: randomString('127.0.0.1.', 3),
               accessRoleId: randomString(name, 3),
               url: randomString('www.yunzhi.com.', 3),
+              date: Date.now() + Math.floor(Math.random() * 10000),
               method: randomString('GET', 1)
             } as AccessRecords;
           }

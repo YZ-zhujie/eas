@@ -1,5 +1,5 @@
 <form class="form-inline" (ngSubmit)="onQuery()">
-  <input type="text" class="form-control mr-2 mt-3" [formControl]="name"  placeholder="专业名称">
+  <input type="text" class="form-control mr-2 mt-3" [formControl]="name"  placeholder="名称">
   <button type="submit" class="btn btn-info mt-3"><i class="fas fa-search"></i>查询</button>
 </form>
 <div class="row mb-2 mt-2">
@@ -14,9 +14,9 @@
   <thead>
   <tr class="table-primary">
     <th>序号</th>
-    <th>系(专业)名称</th>
+    <th>名称</th>
     <th>学院</th>
-    <th>组织</th>
+    <th>部门</th>
     <th>操作</th>
   </tr>
   </thead>

@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { IndexComponent } from './index/index.component';
 import {CollegeRoutingModule} from './college-routing.module';
 import {YzPageModule, YzSizeModule} from '@yunzhi/ng-common';
-import {ReactiveFormsModule} from '@angular/forms';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 
 /**
  * 学院模块
@@ -16,7 +16,8 @@ import {ReactiveFormsModule} from '@angular/forms';
     CollegeRoutingModule,
     YzPageModule,
     YzSizeModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    FormsModule
   ]
 })
 export class CollegeModule { }
