@@ -1,3 +1,5 @@
+import {User} from './user';
+
 /**
  * 访问记录实体
  * @param id 自己的id
@@ -8,7 +10,7 @@
 export interface AccessRecords {
   id: number;
   ipAddress: string;
-  accessRoleId: any;
+  user: User;
   url: string;
   date: number;
   method: string;
