@@ -22,6 +22,8 @@ export class DepartmentApi implements MockApiInterface{
           Assert.isInteger(page, 'page类型不正确');
           Assert.isInteger(size, 'size类型不正确');
           Assert.isString(name, 'name的类型不正确');
+          const types: ('clazz' | 'grade' | 'major' | 'school')[]
+            = ['clazz', 'grade', 'major', 'school'];
           return generatePage<Department>(
             page, size, index => {
               return {
@@ -35,7 +37,7 @@ export class DepartmentApi implements MockApiInterface{
                   parent: null,
                   type: 'school'
                 },
-                type: 'school'
+                type: types[Math.floor(Math.random() * types.length)]
               } as Department;
             });
         }
