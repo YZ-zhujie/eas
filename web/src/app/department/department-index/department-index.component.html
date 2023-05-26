@@ -1,5 +1,5 @@
 <form class="form-inline" (ngSubmit)="onQuery()" >
-  <input type="text" class="form-control mr-2 mt-3" [formControl]="name" placeholder="部门名称">
+  <input type="text" class="form-control mr-2 mt-3" [formControl]="name" placeholder="名称">
   <button type="submit" class="btn btn-info mt-3" ><i class="fas fa-search"></i>查询</button>
 </form>
 <div class="row mb-2 mt-2">
@@ -15,17 +15,17 @@
   <tr class="table-primary">
     <th>序号</th>
     <th>名称</th>
-    <th>pid</th>
+    <th>父部门</th>
     <th>类型</th>
     <th>操作</th>
   </tr>
   </thead>
   <tbody>
-  <tr *ngFor="let organization of page.content, index as index">
+  <tr *ngFor="let department of page.content, index as index">
     <td>{{index + 1}}</td>
-    <td>{{organization.name}}</td>
-    <td>{{organization.parent.id}}</td>
-    <td>{{organization.type}}</td>
+    <td>{{department.name}}</td>
+    <td>{{department.parent.name}}</td>
+    <td>{{department.type | typeTransform}}</td>
     <td>
       <a class="btn btn-primary btn-sm mr-1">编辑</a>
       <span class="btn btn-sm btn-danger">删除</span>

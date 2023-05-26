@@ -4,6 +4,7 @@ import {DepartmentRoutingModule} from './department-routing.module';
 import {YzPageModule, YzSizeModule} from '@yunzhi/ng-common';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {DepartmentIndexComponent} from './department-index/department-index.component';
+import {ShareModule} from '../share/share.module';
 
 
 /**
@@ -17,7 +18,8 @@ import {DepartmentIndexComponent} from './department-index/department-index.comp
     YzPageModule,
     YzSizeModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    ShareModule
   ]
 })
 export class DepartmentModule { }

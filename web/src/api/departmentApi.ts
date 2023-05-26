@@ -18,10 +18,12 @@ export class DepartmentApi implements MockApiInterface{
           const params = options.params as HttpParams;
           const page = +params.get('page');
           const size = +params.get('size');
-          const name = params.get('name') ? params.get('name') : '组织名称';
+          const name = params.get('name') ? params.get('name') : '部门';
           Assert.isInteger(page, 'page类型不正确');
           Assert.isInteger(size, 'size类型不正确');
           Assert.isString(name, 'name的类型不正确');
+          const types: ('clazz' | 'grade' | 'major' | 'school')[]
+            = ['clazz', 'grade', 'major', 'school'];
           return generatePage<Department>(
             page, size, index => {
               return {
@@ -29,13 +31,9 @@ export class DepartmentApi implements MockApiInterface{
                 name: randomString(name, 3),
                 weight: randomNumber(10),
                 parent: {
-                  id: randomNumber(10),
-                  name: randomString(name, 3),
-                  weight: randomNumber(10),
-                  parent: null,
-                  type: 'school'
+                  name: randomString(name, 3)
                 },
-                type: 'clazz'
+                type: types[Math.floor(Math.random() * types.length)]
               } as Department;
             });
         }
