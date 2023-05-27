@@ -1,10 +1,22 @@
-<form class="form-inline" (ngSubmit)="onQuery()" >
-  <input type="text" class="form-control mr-2 mt-3" [formControl]="name" placeholder="名称">
-  <button type="submit" class="btn btn-info mt-3" ><i class="fas fa-search"></i>查询</button>
-</form>
+<div class="row mt-3 mb-3">
+  <div class="col-md-8">
+    <form class="form-inline">
+      <input type="text" class="form-control mr-2" placeholder="名称">
+      <button type="submit" class="btn btn-info"><i class="fas fa-search"></i> 查询</button>
+    </form>
+  </div>
+</div>
 <div class="row mb-2 mt-2">
   <div class="col-md-6">
-    <yz-size [size]="page.size" (changeSize)="onChangeSize($event)"></yz-size>
+    <div class="form-inline">
+      <label class="mr-1">每页</label>
+      <select class="form-control-sm form-control mr-1">
+        <option>5</option>
+        <option>10</option>
+        <option>15</option>
+      </select>
+      <label>条</label>
+    </div>
   </div>
   <div class="col-6 text-right">
     <a class="btn btn-primary" routerLink="add"><i class="fas fa-plus"></i>新增</a>
