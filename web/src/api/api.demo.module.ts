@@ -15,6 +15,7 @@ import {AccessRecordsApi} from './access-records-api';
 import {UserDepartPostApi} from './user-depart-post-api';
 import {ClazzApi} from './clazz-api';
 import {LabCourseApi} from './lab-course-api';
+import {LabProjectApi} from './lab-project-api';
 
 
 
@@ -38,7 +39,8 @@ import {LabCourseApi} from './lab-course-api';
         AccessRecordsApi,
         UserDepartPostApi,
         ClazzApi,
-        LabCourseApi
+        LabCourseApi,
+        LabProjectApi
       ])
     }]
 })
