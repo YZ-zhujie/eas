@@ -5,7 +5,9 @@ import {Assert, randomString} from '@yunzhi/utils';
 import {generatePage} from '@yunzhi/ng-common';
 import {Teacher} from '../entity/Teacher';
 import {LabCourse} from '../entity/lab-course';
-
+/**
+ * 实验课程MockApi
+ */
 export class LabCourseApi implements MockApiInterface{
   getInjectors(): ApiInjector[] {
     return [
