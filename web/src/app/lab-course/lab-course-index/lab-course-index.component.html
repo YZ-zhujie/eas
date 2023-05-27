@@ -1,9 +1,12 @@
-<form class="form-inline">
-  <input type="text" class="form-control mr-2 mt-3" placeholder="实验课程名称">
-  <button type="submit" class="btn btn-info mt-3"><i class="fas fa-search"></i> 查询</button>
+<form class="form-inline" (ngSubmit)="onQuery()">
+  <input type="text" class="form-control mr-2 mt-3" [formControl]="name"  placeholder="名称">
+  <button type="submit" class="btn btn-info mt-3"><i class="fas fa-search"></i>查询</button>
 </form>
-<div class="row mb-2">
-  <div class="col-12 text-right">
+<div class="row mb-2 mt-2">
+  <div class="col-md-6">
+    <yz-size [size]="page.size" (changeSize)="onChangSize($event)"></yz-size>
+  </div>
+  <div class="col-6 text-right">
     <a class="btn btn-primary" routerLink="add"><i class="fas fa-plus"></i>新增</a>
   </div>
 </div>
@@ -17,23 +20,19 @@
   </tr>
   </thead>
   <tbody>
-  <tr>
-    <td>1</td>
-    <td>Linux实验</td>
-    <td>赵老师</td>
+  <tr *ngFor="let labCourse of page.content, index as index">
+    <td>{{index + 1}}</td>
+    <td>{{labCourse.name}}</td>
+    <td>{{labCourse.teacher.name}}</td>
     <td>
       <a class="btn btn-sm btn-primary mr-1" routerLink="edit/1"><i class="fas fa-edit"></i>编辑</a>
       <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
     </td>
   </tr>
-  <tr>
-    <td>2</td>
-    <td>算法实验</td>
-    <td>廖老师</td>
-    <td>
-      <a class="btn btn-sm btn-primary mr-1" routerLink="edit/2"><i class="fas fa-edit"></i>编辑</a>
-      <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
-    </td>
-  </tr>
   </tbody>
 </table>
+<yz-page [size]="page.size"
+         [page]="page.number"
+         [totalElements]="page.totalElements"
+         (changePage)="onChangPage($event)"
+></yz-page>

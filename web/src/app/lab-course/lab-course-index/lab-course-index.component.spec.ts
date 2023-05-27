@@ -1,6 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LabCourseIndexComponent } from './lab-course-index.component';
+import {CommonModule} from '@angular/common';
+import {YzPageModule, YzSizeModule} from '@yunzhi/ng-common';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {HttpClientTestingModule} from '@angular/common/http/testing';
+import {ApiDemoModule} from '../../../api/api.demo.module';
 
 describe('LabCourseIndexComponent', () => {
   let component: LabCourseIndexComponent;
@@ -8,7 +13,16 @@ describe('LabCourseIndexComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ LabCourseIndexComponent ]
+      declarations: [ LabCourseIndexComponent ],
+      imports: [
+        CommonModule,
+        YzPageModule,
+        FormsModule,
+        ReactiveFormsModule,
+        YzSizeModule,
+        HttpClientTestingModule,
+        ApiDemoModule
+      ]
     })
     .compileComponents();
   });
@@ -21,5 +35,6 @@ describe('LabCourseIndexComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+    fixture.autoDetectChanges();
   });
 });
