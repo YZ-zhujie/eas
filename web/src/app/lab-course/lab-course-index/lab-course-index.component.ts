@@ -41,7 +41,7 @@ export class LabCourseIndexComponent implements OnInit {
 
   load(): void {
     this.labCourseService.page(this.param)
-      .subscribe(labCourses => {
+      .subscribe(labCourses  => {
         this.page = labCourses;
       }, );
   }

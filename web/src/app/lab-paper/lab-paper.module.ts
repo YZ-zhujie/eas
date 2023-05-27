@@ -1,6 +1,9 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { LabPaperIndexComponent } from './lab-paper-index/lab-paper-index.component';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {RouterModule} from '@angular/router';
+import {YzSizeModule} from '@yunzhi/ng-common';
 
 
 /**
@@ -9,7 +12,11 @@ import { LabPaperIndexComponent } from './lab-paper-index/lab-paper-index.compon
 @NgModule({
   declarations: [LabPaperIndexComponent],
   imports: [
-    CommonModule
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    RouterModule,
+    YzSizeModule
   ]
 })
 export class LabPaperModule { }

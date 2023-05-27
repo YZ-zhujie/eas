@@ -29,7 +29,7 @@ export class LabProjectApi implements MockApiInterface{
                 id: index + 1,
                 name: randomString(name, 3),
                 hours: randomNumber(10) * 10,
-                weights: randomString('必修', 3),
+                weights: randomNumber(10),
                 labCourse: {
                   name: randomString('实验课程', 3)
                 } as LabCourse,

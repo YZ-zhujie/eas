@@ -16,6 +16,7 @@ import {UserDepartPostApi} from './user-depart-post-api';
 import {ClazzApi} from './clazz-api';
 import {LabCourseApi} from './lab-course-api';
 import {LabProjectApi} from './lab-project-api';
+import {StudentApi} from './student-api';
 
 
 
@@ -40,7 +41,8 @@ import {LabProjectApi} from './lab-project-api';
         UserDepartPostApi,
         ClazzApi,
         LabCourseApi,
-        LabProjectApi
+        LabProjectApi,
+        StudentApi
       ])
     }]
 })

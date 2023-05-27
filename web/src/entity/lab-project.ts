@@ -7,7 +7,7 @@ export interface LabProject {
   id: number;
   name: string;
   hours: number;
-  weights: string;
+  weights: number;
   labCourse: LabCourse;
   groupPeople: number;
 }

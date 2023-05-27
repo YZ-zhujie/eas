@@ -1,33 +1,33 @@
-<form class="form-inline">
-  <input type="text" class="form-control mr-2 mt-3" placeholder="学生名称">
-  <button type="submit" class="btn btn-info mt-3"><i class="fas fa-search"></i>查询</button>
+<form class="form-inline" (ngSubmit)="onQuery()" >
+  <input type="text" class="form-control mr-2 mt-3" [formControl]="name" placeholder="名称">
+  <button type="submit" class="btn btn-info mt-3" ><i class="fas fa-search"></i>查询</button>
 </form>
-<div class="row mb-2">
-  <div class="col-12 text-right">
-    <a routerLink="add" class="btn btn-primary"><i class="fas fa-plus"></i>新增</a>
+<div class="row mb-2 mt-2">
+  <div class="col-md-6">
+    <yz-size [size]="page.size" (changeSize)="onChangeSize($event)"></yz-size>
+  </div>
+  <div class="col-6 text-right">
+    <a class="btn btn-primary" routerLink="add"><i class="fas fa-plus"></i>新增</a>
   </div>
 </div>
 <table class="table table-striped mt-2">
   <thead>
   <tr class="table-primary">
     <th>序号</th>
-    <th>姓名</th>
     <th>学号</th>
     <th>手机号</th>
+    <th>用户名</th>
     <th>班级</th>
     <th>操作</th>
   </tr>
   </thead>
   <tbody>
-  <tr>
-    <td>1</td><td>张三</td><td>0621211001</td><td>18511112222</td><td>软件2101</td>
-    <td>
-      <a routerLink="edit/1" class="btn btn-sm btn-primary mr-1"><i class="fas fa-edit"></i>编辑</a>
-      <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
-    </td>
-  </tr>
-  <tr>
-    <td>2</td><td>李四</td><td>0621211002</td><td>18522223333</td><td>软件2102</td>
+  <tr *ngFor="let student of page.content, index as index">
+    <td>{{index + 1}}</td>
+    <td>{{student.sno}}</td>
+    <td>{{student.phone}}</td>
+    <td>{{student.user.name}}</td>
+    <td>{{student.clazz.name}}</td>
     <td>
       <a routerLink="edit/1" class="btn btn-sm btn-primary mr-1"><i class="fas fa-edit"></i>编辑</a>
       <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
@@ -35,3 +35,7 @@
   </tr>
   </tbody>
 </table>
+<yz-page [size]="page.size"
+         [page]="page.number"
+         [totalElements]="page.totalElements"
+         (changePage)="onChangePage($event)"></yz-page>

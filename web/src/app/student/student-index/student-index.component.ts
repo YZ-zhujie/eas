@@ -1,5 +1,9 @@
 import {Component, OnInit} from '@angular/core';
-
+import {environment} from '../../../environments/environment';
+import {Page} from '@yunzhi/ng-common';
+import {FormControl} from '@angular/forms';
+import {Student} from '../../../entity/student';
+import {StudentService} from '../../../service/student.service';
 /**
  * 学生列表index
  */
@@ -10,10 +14,37 @@ import {Component, OnInit} from '@angular/core';
 })
 export class StudentIndexComponent implements OnInit {
 
-  constructor() {
-  }
+  param = {
+    name: '',
+    page: 0,
+    size: environment.size
+  };
+  page = new Page<Student>();
+  name = new FormControl();
+  constructor(private studentService: StudentService) { }
 
   ngOnInit(): void {
+    this.load();
   }
 
+  onChangeSize(size: number): void{
+    this.param.size = size;
+    this.load();
+  }
+
+  load(): void {
+    this.studentService.page(this.param).subscribe( students => {
+      this.page = students;
+    });
+  }
+
+  onChangePage(page: number): void {
+    this.param.page = page;
+    this.load();
+  }
+
+  onQuery(): void{
+    this.param.name = this.name.value;
+    this.load();
+  }
 }
