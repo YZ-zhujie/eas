@@ -3,7 +3,9 @@ import {Observable} from 'rxjs';
 import {Page} from '@yunzhi/ng-common';
 import {HttpClient, HttpParams} from '@angular/common/http';
 import {Dictionary} from '../entity/dictionary';
-
+/**
+ * 字典service
+ */
 @Injectable({
   providedIn: 'root'
 })
