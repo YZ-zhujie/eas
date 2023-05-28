@@ -17,6 +17,7 @@ import {ClazzApi} from './clazz-api';
 import {LabCourseApi} from './lab-course-api';
 import {LabProjectApi} from './lab-project-api';
 import {StudentApi} from './student-api';
+import {SemesterApi} from './semester-api';
 
 
 
@@ -42,7 +43,8 @@ import {StudentApi} from './student-api';
         ClazzApi,
         LabCourseApi,
         LabProjectApi,
-        StudentApi
+        StudentApi,
+        SemesterApi
       ])
     }]
 })
