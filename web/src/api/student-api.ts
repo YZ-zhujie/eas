@@ -27,8 +27,10 @@ export class StudentApi implements MockApiInterface{
             page, size, index => {
               return {
                 id: index + 1,
-                sno:  Array.from({length: 6}, () => Math.floor(Math.random() * 10)).join(''),
-                phone: '139' + Array.from({length: 8}, () => Math.floor(Math.random() * 10)).join(''),
+                sno: Array.from({length: 6}, () =>
+                  Math.floor(Math.random() * 10)).join(''),
+                phone: '139' + Array.from({length: 8},
+                  () => Math.floor(Math.random() * 10)).join(''),
                 user: {
                   name: randomString(name, 3)
                 } as User,

@@ -1,6 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DictionaryIndexComponent } from './dictionary-index.component';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {HttpClientTestingModule} from '@angular/common/http/testing';
+import {ApiDemoModule} from '../../../api/api.demo.module';
+import {YzPageModule, YzSizeModule} from '@yunzhi/ng-common';
 
 describe('DictionaryIndexComponent', () => {
   let component: DictionaryIndexComponent;
@@ -8,7 +12,15 @@ describe('DictionaryIndexComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ DictionaryIndexComponent ]
+      declarations: [ DictionaryIndexComponent ],
+      imports: [
+        FormsModule,
+        ReactiveFormsModule,
+        HttpClientTestingModule,
+        ApiDemoModule,
+        YzPageModule,
+        YzSizeModule
+      ]
     })
     .compileComponents();
   });
@@ -21,5 +33,6 @@ describe('DictionaryIndexComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+    fixture.autoDetectChanges();
   });
 });
