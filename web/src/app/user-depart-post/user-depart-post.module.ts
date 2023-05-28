@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IndexComponent } from './index/index.component';
-import {FormsModule} from '@angular/forms';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {RouterModule} from '@angular/router';
 import {YzPageModule, YzSizeModule} from '@yunzhi/ng-common';
 
@@ -17,7 +17,7 @@ import {YzPageModule, YzSizeModule} from '@yunzhi/ng-common';
     RouterModule,
     YzPageModule,
     YzSizeModule,
-    FormsModule
+    ReactiveFormsModule
   ]
 })
 export class UserDepartPostModule { }

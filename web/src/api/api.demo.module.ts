@@ -18,6 +18,7 @@ import {LabCourseApi} from './lab-course-api';
 import {LabProjectApi} from './lab-project-api';
 import {StudentApi} from './student-api';
 import {DictionaryApi} from './dictionary-api';
+import {WechatUserApi} from './wechat-user-api';
 
 
 
@@ -44,7 +45,8 @@ import {DictionaryApi} from './dictionary-api';
         LabCourseApi,
         LabProjectApi,
         StudentApi,
-        DictionaryApi
+        DictionaryApi,
+        WechatUserApi
       ])
     }]
 })
