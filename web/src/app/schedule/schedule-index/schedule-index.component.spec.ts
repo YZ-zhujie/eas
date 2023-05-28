@@ -1,6 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ScheduleIndexComponent } from './schedule-index.component';
+import {CommonModule} from '@angular/common';
+import {ApiDemoModule} from '../../../api/api.demo.module';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {YzPageModule, YzSizeModule} from '@yunzhi/ng-common';
+import {HttpClientTestingModule} from '@angular/common/http/testing';
 
 describe('ScheduleIndexComponent', () => {
   let component: ScheduleIndexComponent;
@@ -8,7 +13,16 @@ describe('ScheduleIndexComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ScheduleIndexComponent ]
+      declarations: [ ScheduleIndexComponent ],
+      imports: [
+        CommonModule,
+        ApiDemoModule,
+        FormsModule,
+        YzSizeModule,
+        YzPageModule,
+        HttpClientTestingModule,
+        ReactiveFormsModule
+      ]
     })
     .compileComponents();
   });
@@ -19,7 +33,8 @@ describe('ScheduleIndexComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
+  fit('should create', () => {
     expect(component).toBeTruthy();
+    fixture.autoDetectChanges();
   });
 });

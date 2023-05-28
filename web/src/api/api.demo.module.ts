@@ -19,6 +19,7 @@ import {LabProjectApi} from './lab-project-api';
 import {StudentApi} from './student-api';
 import {SemesterApi} from './semester-api';
 import {DictionaryApi} from './dictionary-api';
+import {ScheduleLessonsApi} from './schedule-lessons-api';
 
 
 
@@ -46,7 +47,8 @@ import {DictionaryApi} from './dictionary-api';
         LabProjectApi,
         StudentApi,
         SemesterApi,
-        DictionaryApi
+        DictionaryApi,
+        ScheduleLessonsApi
       ])
     }]
 })
