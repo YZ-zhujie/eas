@@ -14,7 +14,6 @@ export class IndexComponent implements OnInit {
   ngOnInit(): void {
     this.userService.me().subscribe( user => {
       this.user = user;
-      console.log(user);
     });
   }
 
