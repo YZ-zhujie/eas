@@ -1,75 +1,40 @@
-<div class="row mt-3 mb-3">
-  <div class="col-md-8">
-    <form class="form-inline">
-      <input type="text" class="form-control mr-2" placeholder="用户姓名">
-      <button type="submit" class="btn btn-info"><i class="fas fa-search"></i> 查询</button>
-    </form>
+<form class="form-inline" (ngSubmit)="onQuery()" >
+  <input type="text" class="form-control mr-2 mt-3" [formControl]="name" placeholder="用户名">
+  <button type="submit" class="btn btn-info mt-3"><i class="fas fa-search"></i>查询</button>
+</form>
+<div class="row mb-2 mt-2">
+  <div class="col-md-6">
+    <yz-size [size]="page.size" (changeSize)="onChangeSize($event)"></yz-size>
   </div>
-  <div class="col-md-4 text-right">
-    <a routerLink="add" class="btn btn-primary"><i class="fas fa-plus"></i>新增</a>
+  <div class="col-6 text-right">
+    <a class="btn btn-primary" routerLink="add"><i class="fas fa-plus"></i>新增</a>
   </div>
-
-  <div class="col-md-8">
-    <br>
-    <form class="form-inline">
-      <label class="mr-1">每页</label>
-      <select class="form-control-sm form-control mr-1">
-        <option>20</option>
-        <option>50</option>
-        <option>100</option>
-      </select>
-      <label>条</label>
-
-    </form>
-  </div>
-
 </div>
 <table class="table table-striped mt-2">
   <thead>
   <tr class="table-primary">
     <th>序号</th>
-    <th>用户姓名</th>
-    <th>用户密码</th>
+    <th>用户名</th>
+    <th>密码</th>
     <th>操作</th>
   </tr>
   </thead>
   <tbody>
-  <tr>
-    <td>1</td>
-    <td>张三</td>
-    <td>123456</td>
+  <tr *ngFor="let user of page.content, index as index">
+    <td>{{index + 1}}</td>
+    <td>{{user.name}}</td>
+    <td>{{user.password}}</td>
     <td>
       <a routerLink="edit/1" class="btn btn-sm btn-primary mr-1"><i class="fas fa-edit"></i>编辑</a>
       <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
     </td>
   </tr>
-  <tr>
-    <td>2</td>
-    <td>李四</td>
-    <td>456789</td>
-    <td>
-      <a routerLink="edit/2" class="btn btn-sm btn-primary mr-1"><i class="fas fa-edit"></i>编辑</a>
-      <a class="btn btn-sm btn-danger"><i class="fas fa-trash"></i>删除</a>
-    </td>
-  </tr>
   </tbody>
 </table>
-<nav class="row justify-content-md-center" >
-  <ul class="pagination col-md-auto">
-    <li class="page-item"><span class="page-link">上一页</span></li>
-    <li class="page-item">
-      <span class="page-link" >1</span>
-    </li>
-    <li class="page-item">
-      <span class="page-link" >2</span>
-    </li>
-    <li class="page-item">
-      <span class="page-link" >3</span>
-    </li>
-    <li class="page-item"><span class="page-link">下一页</span></li>
-  </ul>
-</nav>
-
+<yz-page [size]="page.size"
+         [page]="page.number"
+         [totalElements]="page.totalElements"
+         (changePage)="onChangePage($event)"></yz-page>
 
 
 

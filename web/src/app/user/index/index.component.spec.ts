@@ -1,14 +1,30 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { IndexComponent } from './index.component';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {HttpClientTestingModule} from '@angular/common/http/testing';
+import {YzPageModule, YzSizeModule} from '@yunzhi/ng-common';
+import {ApiDemoModule} from '../../../api/api.demo.module';
+import {RouterTestingModule} from '@angular/router/testing';
+import {CommonModule} from '@angular/common';
 
-describe('IndexComponent', () => {
+describe('User -> IndexComponent', () => {
   let component: IndexComponent;
   let fixture: ComponentFixture<IndexComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ IndexComponent ]
+      declarations: [ IndexComponent ],
+      imports: [
+        FormsModule,
+        HttpClientTestingModule,
+        YzSizeModule,
+        YzPageModule,
+        ReactiveFormsModule,
+        ApiDemoModule,
+        RouterTestingModule,
+        CommonModule
+      ]
     })
     .compileComponents();
   });
@@ -21,5 +37,6 @@ describe('IndexComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+    fixture.autoDetectChanges();
   });
 });

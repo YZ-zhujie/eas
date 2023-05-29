@@ -1,9 +1,10 @@
 import {Injectable} from '@angular/core';
 import {User} from '../entity/user';
-import {HttpClient, HttpHeaders} from '@angular/common/http';
+import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import {Observable, ReplaySubject} from 'rxjs';
 import {map, tap} from 'rxjs/operators';
 import {Router} from '@angular/router';
+import {Page} from '@yunzhi/ng-common';
 
 @Injectable({
   providedIn: 'root'
@@ -134,4 +135,16 @@ export class UserService {
       }
     });
   }
+  page({
+         name,
+         page,
+         size = 20
+       }: { name: string, page: number, size?: number}): Observable<Page<User>> {
+    const httpParams = new HttpParams()
+      .append('name', name ? name : '')
+      .append('page', page.toString())
+      .append('size', size.toString());
+    return this.httpClient.get<Page<User>>('/user/page', {params: httpParams});
+  }
+
 }

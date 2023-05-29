@@ -1,9 +1,13 @@
 import {ApiInjector, MockApiInterface, randomNumber, randomString} from '@yunzhi/ng-mock-api';
-import {HttpErrorResponse, HttpHeaders} from '@angular/common/http';
+import {HttpErrorResponse, HttpHeaders, HttpParams} from '@angular/common/http';
 import {User} from '../entity/user';
 import {Observable} from 'rxjs';
 import {USER_ROLE} from '../entity/enum/user-role';
 import {Role} from '../entity/Role';
+import {RequestOptions} from '@yunzhi/ng-mock-api/lib/mock-api.types';
+import {Assert} from '@yunzhi/utils';
+import {generatePage} from '@yunzhi/ng-common';
+import {Teacher} from '../entity/Teacher';
 
 export class UserApi implements MockApiInterface {
 
@@ -110,6 +114,28 @@ export class UserApi implements MockApiInterface {
           }
         }
       },
+      {
+        url: '/user/page',
+        method: 'GET',
+        result: (urlMatches: string[], options: RequestOptions) => {
+          const params = options.params as HttpParams;
+          const page = +params.get('page');
+          const size = +params.get('size');
+          const name = params.get('name') ? params.get('name') : '用户';
+          Assert.isInteger(page, 'page类型不正确');
+          Assert.isInteger(size, 'size类型不正确');
+          Assert.isString(name, 'name的类型不正确');
+          return generatePage<User>(
+            page, size, index => {
+              return {
+                id: index + 1,
+                name: randomString(name, 3),
+                password: Array.from({length: 6}, () =>
+                Math.floor(Math.random() * 10)).join(''),
+              } as User;
+            });
+        }
+      }
     ];
   }
 
@@ -120,4 +146,5 @@ export class UserApi implements MockApiInterface {
   private setCurrentLoginUser(user: User): void {
     localStorage.setItem(this.sessionKey, JSON.stringify(user));
   }
+
 }
