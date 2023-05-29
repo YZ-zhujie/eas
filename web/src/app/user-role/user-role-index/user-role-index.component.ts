@@ -2,8 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import {environment} from '../../../environments/environment';
 import {FormControl} from '@angular/forms';
 import {Page} from '@yunzhi/ng-common';
-import {WechatUser} from '../../../entity/wechat-user';
-import {WechatUserService} from '../../../service/wechat-user.service';
 import {UserRole} from '../../../entity/user-role';
 import {UserRoleService} from '../../../service/user-role.service';
 
