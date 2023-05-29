@@ -1,0 +1,31 @@
+<div class="col-md-10 offset-md-1 mt-5" *ngIf="user">
+  <table class="table table-bordered table-striped">
+    <tbody>
+    <tr>
+      <th colspan="2" class="text-center">
+        <h2>个人信息</h2>
+      </th>
+    </tr>
+    <tr>
+      <th>姓名</th>
+      <td>{{user.name}}</td>
+    </tr>
+    <tr>
+      <th>用户名</th>
+      <td>{{user.username}}</td>
+    </tr>
+    <tr>
+      <th>邮箱</th>
+      <td>
+        {{user.email}}
+      </td>
+    </tr>
+    <tr>
+      <th>身份</th>
+      <td *ngFor="let role of user.roles">
+        {{role.name}}
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>

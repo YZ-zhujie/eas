@@ -135,6 +135,26 @@ export class UserApi implements MockApiInterface {
               } as User;
             });
         }
+      },
+      {
+        url: '/user/me',
+        method: 'GET',
+        result: () => {
+          {
+            const types: ('教师' | '学生' )[]
+              = ['教师' , '学生' ];
+            return {
+              name: randomString('姓名', 3),
+              email: randomString('yunzhi@', 4),
+              username: randomString('username', 3),
+              roles: [
+                {
+                  name: types[Math.floor(Math.random() * types.length)]
+                } as Role
+              ]
+            } as User;
+          }
+        }
       }
     ];
   }

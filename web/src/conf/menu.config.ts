@@ -14,7 +14,7 @@ export const menus: Array<BaseMenu> = [
   },
   {
     name: '个人中心',
-    url: 'teacher-personal',
+    url: 'personal',
     icon: 'fas fa-user',
     roles: [USER_ROLE.admin.value, USER_ROLE.teacher.value, USER_ROLE.student.value]
   },
