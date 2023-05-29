@@ -17,6 +17,7 @@ import {ClazzApi} from './clazz-api';
 import {LabCourseApi} from './lab-course-api';
 import {LabProjectApi} from './lab-project-api';
 import {StudentApi} from './student-api';
+import {SemesterApi} from './semester-api';
 import {DictionaryApi} from './dictionary-api';
 import {WechatUserApi} from './wechat-user-api';
 
@@ -46,7 +47,8 @@ import {WechatUserApi} from './wechat-user-api';
         LabProjectApi,
         StudentApi,
         DictionaryApi,
-        WechatUserApi
+        WechatUserApi,
+        SemesterApi,
       ])
     }]
 })
