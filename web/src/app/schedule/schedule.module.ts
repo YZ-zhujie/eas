@@ -9,6 +9,7 @@ import {ReactiveFormsModule} from '@angular/forms';
 import {MatButtonModule} from '@angular/material/button';
 import {DialogEntryModule} from '../../common/dialog-entry/dialog-entry.module';
 import {MatDialogModule} from '@angular/material/dialog';
+import {YzPageModule, YzSizeModule} from '@yunzhi/ng-common';
 
 
 /**
@@ -23,7 +24,9 @@ import {MatDialogModule} from '@angular/material/dialog';
     ReactiveFormsModule,
     MatButtonModule,
     DialogEntryModule,
-    MatDialogModule
+    MatDialogModule,
+    YzSizeModule,
+    YzPageModule
   ]
 })
 export class ScheduleModule { }

@@ -34,8 +34,8 @@ export class IndexComponent implements OnInit {
   }
 
   load(): void {
-    this.semesterService.page(this.param).subscribe( students => {
-      this.page = students;
+    this.semesterService.page(this.param).subscribe( semester => {
+      this.page = semester;
     });
   }
 
