@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import {User} from '../../../entity/user';
 import {UserService} from '../../../service/user.service';
-
+/**
+ * 个人中心index
+ */
 @Component({
   selector: 'app-index',
   templateUrl: './index.component.html',
