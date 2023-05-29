@@ -21,6 +21,7 @@ import {SemesterApi} from './semester-api';
 import {DictionaryApi} from './dictionary-api';
 import {WechatUserApi} from './wechat-user-api';
 import {ScheduleLessonsApi} from './schedule-lessons-api';
+import {UserRoleApi} from './user-role-api';
 
 
 
@@ -50,7 +51,8 @@ import {ScheduleLessonsApi} from './schedule-lessons-api';
         DictionaryApi,
         WechatUserApi,
         SemesterApi,
-        ScheduleLessonsApi
+        ScheduleLessonsApi,
+        UserRoleApi
       ])
     }]
 })
