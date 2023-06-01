@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {environment} from '../../../environments/environment';
 import {Page} from '@yunzhi/ng-common';
-import {FormControl} from '@angular/forms';
+import {UntypedFormControl} from '@angular/forms';
 import {Student} from '../../../entity/student';
 import {StudentService} from '../../../service/student.service';
 /**
@@ -20,7 +20,7 @@ export class StudentIndexComponent implements OnInit {
     size: environment.size
   };
   page = new Page<Student>();
-  name = new FormControl();
+  name = new UntypedFormControl();
   constructor(private studentService: StudentService) { }
 
   ngOnInit(): void {

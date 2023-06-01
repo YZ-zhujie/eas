@@ -3,7 +3,7 @@ import {environment} from '../../../environments/environment';
 import {Page} from '@yunzhi/ng-common';
 import {SoftwareHardware} from '../../../entity/software-hardware';
 import {SoftwareHardwareService} from '../../../service/software-hardware.service';
-import {FormControl} from '@angular/forms';
+import {UntypedFormControl} from '@angular/forms';
 
 @Component({
   selector: 'app-software-hardware-teacher-index',
@@ -16,7 +16,7 @@ export class SoftwareHardwareIndexComponent implements OnInit {
     size: environment.size,
     name: ''
   };
-  name = new FormControl();
+  name = new UntypedFormControl();
   page = new Page<SoftwareHardware>();
   constructor(private softwareHardwareService: SoftwareHardwareService) { }
 

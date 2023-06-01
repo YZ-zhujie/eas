@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import {environment} from '../../../environments/environment';
-import {FormControl} from '@angular/forms';
+import {UntypedFormControl} from '@angular/forms';
 import {Page} from '@yunzhi/ng-common';
 import {User} from '../../../entity/user';
 import {UserService} from '../../../service/user.service';
@@ -19,7 +19,7 @@ export class IndexComponent implements OnInit {
     size: environment.size,
     name: ''
   };
-  name = new FormControl();
+  name = new UntypedFormControl();
   page = new Page<User>();
   constructor(private userService: UserService) { }
 

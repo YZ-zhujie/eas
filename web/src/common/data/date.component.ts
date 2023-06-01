@@ -1,5 +1,5 @@
 import {Component, forwardRef, OnInit} from '@angular/core';
-import {ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR} from '@angular/forms';
+import {ControlValueAccessor, UntypedFormControl, NG_VALUE_ACCESSOR} from '@angular/forms';
 import {DatePipe} from '@angular/common';
 
 @Component({
@@ -15,7 +15,7 @@ import {DatePipe} from '@angular/common';
 })
 export class DateComponent implements OnInit, ControlValueAccessor {
 
-  date = new FormControl();
+  date = new UntypedFormControl();
 
   constructor(private datePipe: DatePipe) { }
 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import {FormControl, FormGroup} from '@angular/forms';
+import {UntypedFormControl, UntypedFormGroup} from '@angular/forms';
 
 @Component({
   selector: 'app-clazz-add',
@@ -7,10 +7,10 @@ import {FormControl, FormGroup} from '@angular/forms';
   styleUrls: ['./clazz-add.component.css']
 })
 export class ClazzAddComponent implements OnInit {
-  formGroup = new FormGroup({
-    name: new FormControl(''),
-    age: new FormControl(''),
-    number: new FormControl(''),
+  formGroup = new UntypedFormGroup({
+    name: new UntypedFormControl(''),
+    age: new UntypedFormControl(''),
+    number: new UntypedFormControl(''),
   });
 
   constructor() { }

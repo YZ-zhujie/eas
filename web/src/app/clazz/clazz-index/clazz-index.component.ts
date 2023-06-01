@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import {environment} from '../../../environments/environment';
 import {Page} from '@yunzhi/ng-common';
-import {FormControl} from '@angular/forms';
+import {UntypedFormControl} from '@angular/forms';
 import {MajorService} from '../../../service/major.service';
 import {Clazz} from '../../../entity/clazz';
 import {ClazzService} from '../../../service/clazz.service';
@@ -23,7 +23,7 @@ export class ClazzIndexComponent implements OnInit {
   };
 
   page = new Page<Clazz>();
-  name = new FormControl();
+  name = new UntypedFormControl();
 
   constructor(private clazzService: ClazzService) {
 

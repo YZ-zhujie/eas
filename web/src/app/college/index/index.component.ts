@@ -3,7 +3,7 @@ import {CollegeService} from '../../../service/college.service';
 import {College} from '../../../entity/college';
 import {environment} from '../../../environments/environment';
 import {Page} from '@yunzhi/ng-common';
-import {FormControl} from '@angular/forms';
+import {UntypedFormControl} from '@angular/forms';
 
 /**
  * 学院管理
@@ -20,7 +20,7 @@ export class IndexComponent implements OnInit {
     name: ''
   };
 
-  name = new FormControl();
+  name = new UntypedFormControl();
   page = new Page<College>();
 
   constructor(private collegeService: CollegeService) {

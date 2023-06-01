@@ -3,7 +3,7 @@ import {MajorService} from '../../../service/major.service';
 import {environment} from '../../../environments/environment';
 import {Page} from '@yunzhi/ng-common';
 import {Major} from '../../../entity/major';
-import {FormControl} from '@angular/forms';
+import {UntypedFormControl} from '@angular/forms';
 
 /**
  * 系（专业）index
@@ -21,7 +21,7 @@ export class MajorIndexComponent implements OnInit {
   };
 
   page = new Page<Major>();
-  name = new FormControl();
+  name = new UntypedFormControl();
 
   constructor(private majorService: MajorService) {
 

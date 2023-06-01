@@ -3,7 +3,7 @@ import {DepartmentalPositionService} from '../../../service/departmental-positio
 import {environment} from '../../../environments/environment';
 import {Page} from '@yunzhi/ng-common';
 import {DepartmentalPosition} from '../../../entity/departmental-position';
-import {FormControl} from '@angular/forms';
+import {UntypedFormControl} from '@angular/forms';
 /**
  * 部门岗位index
  */
@@ -18,7 +18,7 @@ export class IndexComponent implements OnInit {
     size: environment.size,
     name: ''
   };
-  name = new FormControl();
+  name = new UntypedFormControl();
   page = new Page<DepartmentalPosition>();
   constructor(private departmentalPositionService: DepartmentalPositionService) { }
 

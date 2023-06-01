@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {UntypedFormBuilder, UntypedFormGroup, Validators} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {UserService} from '../../../service/user.service';
 import {CommonService} from '../../../service/common.service';
@@ -12,7 +12,7 @@ import {CommonService} from '../../../service/common.service';
 export class LoginComponent implements OnInit {
 
   /** 登录表单对象 */
-  loginForm: FormGroup;
+  loginForm: UntypedFormGroup;
 
   /** 错误信息 */
   errorInfo: string | undefined;
@@ -24,7 +24,7 @@ export class LoginComponent implements OnInit {
 
 
   constructor(
-    private builder: FormBuilder,
+    private builder: UntypedFormBuilder,
     private activatedRoute: ActivatedRoute,
     private router: Router,
     private commonService: CommonService,

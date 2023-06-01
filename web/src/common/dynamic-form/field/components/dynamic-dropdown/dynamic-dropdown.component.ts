@@ -1,5 +1,5 @@
 import {Component, Input, OnInit} from '@angular/core';
-import {FormGroup, FormGroupDirective} from '@angular/forms';
+import {UntypedFormGroup, FormGroupDirective} from '@angular/forms';
 import {FormInfo} from '../../../../../entity/form-info';
 import {DynamicFormControlInterface} from '../../../../../interface/dynamic-form.interface';
 
@@ -11,7 +11,7 @@ import {DynamicFormControlInterface} from '../../../../../interface/dynamic-form
 export class DynamicDropdownComponent implements OnInit, DynamicFormControlInterface {
 
   form!: FormInfo<any>;
-  formGroup!: FormGroup;
+  formGroup!: UntypedFormGroup;
 
   constructor(private fgDirective: FormGroupDirective) { }
 

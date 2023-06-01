@@ -3,7 +3,7 @@ import {ScheduleLessonsService} from '../../../service/schedule-lessons.service'
 import {environment} from '../../../environments/environment';
 import {Page} from '@yunzhi/ng-common';
 import {Semester} from '../../../entity/semester';
-import {FormControl} from '@angular/forms';
+import {UntypedFormControl} from '@angular/forms';
 import {ScheduleLessons} from '../../../entity/schedule-lessons';
 
 /*
@@ -21,7 +21,7 @@ export class ScheduleIndexComponent implements OnInit {
     size: environment.size
   };
   page = new Page<ScheduleLessons>();
-  name = new FormControl();
+  name = new UntypedFormControl();
 
   constructor(private scheduleLessonsService: ScheduleLessonsService) {
 

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import {environment} from '../../../environments/environment';
-import {FormControl} from '@angular/forms';
+import {UntypedFormControl} from '@angular/forms';
 import {Page} from '@yunzhi/ng-common';
 import {WechatUserService} from '../../../service/wechat-user.service';
 import {WechatUser} from '../../../entity/wechat-user';
@@ -20,7 +20,7 @@ export class WechatUserIndexComponent implements OnInit {
     name: ''
   };
 
-  name = new FormControl();
+  name = new UntypedFormControl();
   page = new Page<WechatUser>();
 
   constructor(private wechatUserService: WechatUserService) { }

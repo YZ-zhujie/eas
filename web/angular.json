@@ -136,7 +136,6 @@
       }
     }
   },
-  "defaultProject": "eas",
   "cli": {
     "analytics": "691deb9e-296f-42c5-9166-e5b999ff6b8d"
   }

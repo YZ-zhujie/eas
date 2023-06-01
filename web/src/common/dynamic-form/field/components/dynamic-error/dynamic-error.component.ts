@@ -1,6 +1,6 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {FormInfo} from '../../../../../entity/form-info';
-import {FormGroup, FormGroupDirective} from '@angular/forms';
+import {UntypedFormGroup, FormGroupDirective} from '@angular/forms';
 
 @Component({
   selector: 'app-dynamic-error',
@@ -10,7 +10,7 @@ import {FormGroup, FormGroupDirective} from '@angular/forms';
 export class DynamicErrorComponent implements OnInit {
 
   @Input() form!: FormInfo<any>;
-  formGroup!: FormGroup;
+  formGroup!: UntypedFormGroup;
 
   constructor(private fgDirective: FormGroupDirective) { }
 

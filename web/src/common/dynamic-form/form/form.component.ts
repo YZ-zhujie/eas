@@ -1,5 +1,5 @@
 import {Component, Input, OnInit} from '@angular/core';
-import {FormControl, FormGroup, Validators} from '@angular/forms';
+import {UntypedFormControl, UntypedFormGroup, Validators} from '@angular/forms';
 import {FormInfo} from '../../../entity/form-info';
 
 @Component({
@@ -9,7 +9,7 @@ import {FormInfo} from '../../../entity/form-info';
 })
 export class FormComponent implements OnInit {
 
-  formGroup!: FormGroup;
+  formGroup!: UntypedFormGroup;
 
   @Input() forms: FormInfo<any>[] = [];
 
@@ -23,14 +23,14 @@ export class FormComponent implements OnInit {
     console.log('onSubmit', this.formGroup.value);
   }
 
-  toFormGroup(forms: FormInfo<any>[]): FormGroup {
+  toFormGroup(forms: FormInfo<any>[]): UntypedFormGroup {
     const group: any = {};
 
     forms.forEach(form => {
       group[form.key] = form.rule.required ?
-        new FormControl(form.value || '', Validators.required) :
-        new FormControl(form.value || '');
+        new UntypedFormControl(form.value || '', Validators.required) :
+        new UntypedFormControl(form.value || '');
     });
-    return new FormGroup(group);
+    return new UntypedFormGroup(group);
   }
 }

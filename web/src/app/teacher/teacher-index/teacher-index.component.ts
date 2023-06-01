@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {TeacherService} from '../../../service/teacher.service';
 import {environment} from '../../../environments/environment';
-import {FormControl} from '@angular/forms';
+import {UntypedFormControl} from '@angular/forms';
 import {Page} from '@yunzhi/ng-common';
 import {Teacher} from '../../../entity/Teacher';
 
@@ -17,7 +17,7 @@ export class TeacherIndexComponent implements OnInit {
     name: ''
   };
 
-  name = new FormControl();
+  name = new UntypedFormControl();
   page = new Page<Teacher>();
   constructor(private teacherService: TeacherService) { }
 

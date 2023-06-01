@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {FormControl, FormGroup, ValidatorFn, Validators} from '@angular/forms';
+import {UntypedFormControl, UntypedFormGroup, ValidatorFn, Validators} from '@angular/forms';
 import {MatDialog} from '@angular/material/dialog';
 import {ActivatedRoute} from '@angular/router';
 import {Subscription} from 'rxjs';
@@ -21,10 +21,10 @@ export class TermIndexComponent implements OnInit {
   // 动态表单demo
   baseFrom: any = [];
   formGroup = this.createFormGroup(this.baseFrom);
-  formSelect = new FormControl(null);
-  formGroupForAddField = new FormGroup({
-    field: new FormControl('', [Validators.required]),
-    role: new FormControl('', [Validators.required]),
+  formSelect = new UntypedFormControl(null);
+  formGroupForAddField = new UntypedFormGroup({
+    field: new UntypedFormControl('', [Validators.required]),
+    role: new UntypedFormControl('', [Validators.required]),
   });
   studentField: any = [];
   teacherField: any = [];
@@ -49,7 +49,7 @@ export class TermIndexComponent implements OnInit {
     }
     this.formGroup = this.createFormGroup(this.baseFrom);
   }
-  addField(formGroupForAddField: FormGroup): void {
+  addField(formGroupForAddField: UntypedFormGroup): void {
     if (formGroupForAddField.get('field')?.value !== '' && formGroupForAddField.get('role')?.value !== '') {
       const role = formGroupForAddField.get('role')?.value;
       const field = formGroupForAddField.get('field')?.value;
@@ -68,12 +68,12 @@ export class TermIndexComponent implements OnInit {
       this.ngOnInit();
     }
   }
-  createFormGroup(options: any[]): FormGroup {
+  createFormGroup(options: any[]): UntypedFormGroup {
     const group: any = {};
     options.forEach(item => {
-      group[item.key] = new FormControl(item.value, item.validators);
+      group[item.key] = new UntypedFormControl(item.value, item.validators);
     });
-    return new FormGroup(group);
+    return new UntypedFormGroup(group);
   }
   deleteField(item: any): void {
     // @ts-ignore
@@ -120,7 +120,7 @@ export class TermIndexComponent implements OnInit {
       }
     ];
   }
-  onSubmit(formGroup: FormGroup): void {
+  onSubmit(formGroup: UntypedFormGroup): void {
     console.log('formGroup', formGroup.value);
   }
   // 动态表单demo结束

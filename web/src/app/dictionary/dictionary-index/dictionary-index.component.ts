@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import {environment} from '../../../environments/environment';
-import {FormControl} from '@angular/forms';
+import {UntypedFormControl} from '@angular/forms';
 import {Page} from '@yunzhi/ng-common';
 import {DictionaryService} from '../../../service/dictionary.service';
 import {Dictionary} from '../../../entity/dictionary';
@@ -20,7 +20,7 @@ export class DictionaryIndexComponent implements OnInit {
     size: environment.size,
     name: ''
   };
-  name = new FormControl();
+  name = new UntypedFormControl();
   page = new Page<Dictionary>();
   constructor(private dictionaryService: DictionaryService) { }
 

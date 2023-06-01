@@ -1,6 +1,6 @@
 import {AfterViewChecked, AfterViewInit, ChangeDetectorRef, Component, Input, OnInit, ViewChild} from '@angular/core';
 import {FormInfo} from '../../../entity/form-info';
-import {FormGroup, FormGroupDirective} from '@angular/forms';
+import {UntypedFormGroup, FormGroupDirective} from '@angular/forms';
 import {CdkPortalOutlet, ComponentPortal} from '@angular/cdk/portal';
 import {DynamicFormControlInterface} from '../../../interface/dynamic-form.interface';
 import {DynamicControlsRecords} from './components/control-type-list.config';
@@ -18,7 +18,7 @@ export class FieldComponent implements OnInit, AfterViewInit {
   virtualPortalOutlet!: CdkPortalOutlet;
 
   @Input() form!: FormInfo<any>;
-  formGroup!: FormGroup;
+  formGroup!: UntypedFormGroup;
   record = DynamicControlsRecords;
 
   constructor(private fgDirective: FormGroupDirective,

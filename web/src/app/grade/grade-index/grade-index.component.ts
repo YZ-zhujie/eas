@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import {Grade} from '../../../entity/grade';
 import {GradeService} from '../../../service/grade.service';
 import {environment} from '../../../environments/environment';
-import {FormControl} from '@angular/forms';
+import {UntypedFormControl} from '@angular/forms';
 import {Page} from '@yunzhi/ng-common';
 /**
  * 年级列表index
@@ -19,7 +19,7 @@ export class GradeIndexComponent implements OnInit {
     name: ''
   };
 
-  name = new FormControl();
+  name = new UntypedFormControl();
   page = new Page<Grade>();
 
   constructor(private gradeService: GradeService) { }

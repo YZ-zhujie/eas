@@ -1,7 +1,7 @@
 import {NgModule} from '@angular/core';
-import {FormBuilder, FormGroupDirective, FormsModule, NgForm, ReactiveFormsModule} from '@angular/forms';
+import {UntypedFormBuilder, FormGroupDirective, FormsModule, NgForm, ReactiveFormsModule} from '@angular/forms';
 
-const fb = new FormBuilder();
+const fb = new UntypedFormBuilder();
 const formGroupDirective = new FormGroupDirective([], []);
 formGroupDirective.form = fb.group({
   test: fb.control(null)
@@ -16,7 +16,7 @@ formGroupDirective.form = fb.group({
   ],
   providers: [
     FormGroupDirective,
-    FormBuilder,
+    UntypedFormBuilder,
     {provide: FormGroupDirective, useValue: formGroupDirective}
   ],
   exports: [

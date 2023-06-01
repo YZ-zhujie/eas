@@ -2,13 +2,13 @@ import {TestBed} from '@angular/core/testing';
 
 import { DateComponent } from './date.component';
 import {Component} from '@angular/core';
-import {FormControl, FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {UntypedFormControl, FormsModule, ReactiveFormsModule} from '@angular/forms';
 
 @Component({
   template: '<h1>Test:</h1> <app-date [formControl]="dateFormControl"></app-date>'
 })
 class TestComponent {
-  dateFormControl = new FormControl('2021-09-01');
+  dateFormControl = new UntypedFormControl('2021-09-01');
 }
 
 describe('admin => term => DateComponent', () => {

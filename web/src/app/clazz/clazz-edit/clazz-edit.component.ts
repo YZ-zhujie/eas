@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {FormControl, FormGroup} from '@angular/forms';
+import {UntypedFormControl, UntypedFormGroup} from '@angular/forms';
 import {ActivatedRoute, Router} from '@angular/router';
 import {CommonService} from '../../../service/common.service';
 
@@ -9,10 +9,10 @@ import {CommonService} from '../../../service/common.service';
   styleUrls: ['./clazz-edit.component.css']
 })
 export class ClazzEditComponent implements OnInit {
-  formGroup = new FormGroup({
-    name: new FormControl(''),
-    age: new FormControl(''),
-    number: new FormControl(''),
+  formGroup = new UntypedFormGroup({
+    name: new UntypedFormControl(''),
+    age: new UntypedFormControl(''),
+    number: new UntypedFormControl(''),
   });
 
 

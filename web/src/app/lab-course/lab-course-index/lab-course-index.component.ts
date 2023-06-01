@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import {environment} from '../../../environments/environment';
-import {FormControl} from '@angular/forms';
+import {UntypedFormControl} from '@angular/forms';
 import {Page} from '@yunzhi/ng-common';
 import {LabCourse} from '../../../entity/lab-course';
 import {LabCourseService} from '../../../service/lab-course.service';
@@ -20,7 +20,7 @@ export class LabCourseIndexComponent implements OnInit {
     name: ''
   };
 
-  name = new FormControl();
+  name = new UntypedFormControl();
   page = new Page<LabCourse>();
 
   constructor(private labCourseService: LabCourseService) { }
