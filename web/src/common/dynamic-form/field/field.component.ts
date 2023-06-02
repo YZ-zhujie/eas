@@ -4,8 +4,8 @@ import {UntypedFormGroup, FormGroupDirective} from '@angular/forms';
 import {CdkPortalOutlet, ComponentPortal} from '@angular/cdk/portal';
 import {DynamicFormControlInterface} from '../../../interface/dynamic-form.interface';
 import {DynamicControlsRecords} from './components/control-type-list.config';
-import {ComponentType} from '@angular/cdk/portal/portal';
 import {CommonService} from '../../../service/common.service';
+import {ComponentType} from '@angular/cdk/overlay';
 
 @Component({
   selector: 'app-field',

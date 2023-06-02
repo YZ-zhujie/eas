@@ -1,13 +1,12 @@
-import {ApiInjector, MockApiInterface, randomNumber, randomString} from '@yunzhi/ng-mock-api';
+import {ApiInjector, MockApiInterface} from '@yunzhi/ng-mock-api';
 import {HttpErrorResponse, HttpHeaders, HttpParams} from '@angular/common/http';
 import {User} from '../entity/user';
 import {Observable} from 'rxjs';
 import {USER_ROLE} from '../entity/enum/user-role';
 import {Role} from '../entity/Role';
 import {RequestOptions} from '@yunzhi/ng-mock-api/lib/mock-api.types';
-import {Assert} from '@yunzhi/utils';
+import {Assert, randomNumber, randomString} from '@yunzhi/utils';
 import {generatePage} from '@yunzhi/ng-common';
-import {Teacher} from '../entity/Teacher';
 
 export class UserApi implements MockApiInterface {
 
