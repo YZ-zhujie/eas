@@ -6,8 +6,6 @@ import {HttpClientModule} from '@angular/common/http';
 import {ApiDemoModule} from '../api/api.demo.module';
 import {LayoutModule} from './part/layout/layout.module';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import { TestItemIndexComponent } from './test-item/test-item-index/test-item-index.component';
-import {ApiProModule} from '../api/api.pro.module';
 
 
 

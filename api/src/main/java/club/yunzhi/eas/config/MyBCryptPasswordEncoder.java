@@ -1,4 +1,4 @@
-package club.yunzhi.eas.security;
+package club.yunzhi.eas.config;
 
 import club.yunzhi.eas.service.UserService;
 import org.slf4j.Logger;
@@ -11,7 +11,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
  * 注意：其不能够声明为@Component组件出现，否则将触发DaoAuthenticationProvider的构造函数
  * 从而直接注册DelegatingPasswordEncoder校验器
  */
-public class myBCryptPasswordEncoder extends BCryptPasswordEncoder {
+public class MyBCryptPasswordEncoder extends BCryptPasswordEncoder {
 
     @Autowired
     @Lazy
@@ -19,7 +19,7 @@ public class myBCryptPasswordEncoder extends BCryptPasswordEncoder {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 
-    public myBCryptPasswordEncoder() {
+    public MyBCryptPasswordEncoder() {
         super();
     }
 

@@ -146,5 +146,13 @@ export class UserService {
       .append('size', size.toString());
     return this.httpClient.get<Page<User>>('/user/page', {params: httpParams});
   }
+  /*
+* 个人中心
+* */
+  me(): Observable<User> {
+    const url = '/user/me';
+    return this.httpClient.get<User>(url);
+  }
+
 
 }

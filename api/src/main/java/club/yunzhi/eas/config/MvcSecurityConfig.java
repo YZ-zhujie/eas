@@ -1,8 +1,6 @@
 package club.yunzhi.eas.config;
 
-import club.yunzhi.eas.config.HeaderAndParamHttpSessionStrategy;
 import club.yunzhi.eas.entity.User;
-import club.yunzhi.eas.security.myBCryptPasswordEncoder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -24,7 +22,7 @@ public class MvcSecurityConfig {
 
 
   public MvcSecurityConfig() {
-    this.passwordEncoder = new myBCryptPasswordEncoder();
+    this.passwordEncoder = new MyBCryptPasswordEncoder();
     User.setPasswordEncoder(this.passwordEncoder);
   }
 

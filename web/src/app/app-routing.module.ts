@@ -24,6 +24,13 @@ const routes: Routes = [
         }
       },
       {
+        path: 'personal',
+        loadChildren: () => import('./personal/personal.module').then(m => m.PersonalModule),
+        data: {
+          title: '个人中心'
+        }
+      },
+      {
         path: 'department',
         loadChildren: () => import('./department/department.module').then(m => m.DepartmentModule),
         data: {
