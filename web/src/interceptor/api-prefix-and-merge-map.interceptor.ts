@@ -11,7 +11,7 @@ import {mergeMap} from 'rxjs/operators';
  */
 @Injectable()
 export class ApiPrefixAndMergeMapInterceptor implements HttpInterceptor {
-  // tslint:disable-next-line:variable-name
+  // eslint-disable-next-line @typescript-eslint/naming-convention, no-underscore-dangle, id-blacklist, id-match
   static _api = undefined as unknown as string;
   public static DONT_INTERCEPT_HEADER_KEY = 'do_not_intercept';
 

@@ -2,9 +2,9 @@
 
 educational administration management system(教务管理系统)
 
-![https://img.shields.io/badge/node-14.16.0-brightgreen.svg](https://img.shields.io/badge/node-14.16.0-brightgreen.svg)
-![https://img.shields.io/badge/npm-6.14.10-brightgreen.svg](https://img.shields.io/badge/npm-6.14.10-brightgreen.svg)
-![https://img.shields.io/badge/angular--cli-11.0.7-brightblue.svg](https://img.shields.io/badge/angular--cli-11.0.7-brightblue.svg)
+![https://img.shields.io/badge/node-18.16.0-brightgreen.svg](https://img.shields.io/badge/node-18.16.0-brightgreen.svg)
+![https://img.shields.io/badge/npm-9.5.1-brightgreen.svg](https://img.shields.io/badge/npm-9.5.1-brightgreen.svg)
+![https://img.shields.io/badge/angular--cli-15.2.8-brightblue.svg](https://img.shields.io/badge/angular--cli-15.2.8-brightblue.svg)
 ![https://img.shields.io/badge/BootStrap-4.6.0-brightgreen.svg](https://img.shields.io/badge/BootStrap-4.6.0-brightgreen.svg)
 
 ## 一、web文件夹:
@@ -15,13 +15,12 @@ web
 
 ### 环境
 
-node: V14.16.0 <br/>
-npm: 6.14.10 <br/>
-Angular CLI: 15.2.9 <br/>
+node: V18.16.0 <br/>
+npm: 9.5.1 <br/>
+Angular CLI: 15.2.8 <br/>
 BootStrap: 4.6.0
 
 [angular15更新细节](angular15Info.md)
-
 
 
 ## 二、根目录

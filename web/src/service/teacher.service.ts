@@ -22,5 +22,4 @@ export class TeacherService {
       .append('size', size.toString());
     return this.httpClient.get<Page<Teacher>>('/teacher/page', {params: httpParams});
   }
-
 }

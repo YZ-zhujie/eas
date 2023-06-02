@@ -32,7 +32,7 @@ export class MenuComponent implements OnInit {
       if (user) {
         menus.forEach(menu => {
           menu.roles.forEach(role => {
-            // tslint:disable-next-line:no-non-null-assertion
+            // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
             if (user.roles.map(roles => roles.id)!.indexOf(role) >= 0) {
               console.log(1);
               this.menus.push(menu);
