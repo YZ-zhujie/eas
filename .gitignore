@@ -6,9 +6,10 @@ web/dist
 /out-tsc
 # Only exists if Bazel was run
 /bazel-out
+node_modules/
 
 # dependencies
-/web/node_modules
+/web/node_module
 /docker/db
 
 # profiling files
