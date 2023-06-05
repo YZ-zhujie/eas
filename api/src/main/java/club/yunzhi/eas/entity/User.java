@@ -16,7 +16,6 @@ public class User {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   protected Long id;
 
-
   @Column(nullable = false, length = 200)
   @JsonView(UsernameJsonView.class)
   private String username;
@@ -30,7 +29,6 @@ public class User {
   private String password;
 
   @Column(nullable = false)
-  @JsonView(NameJsonView.class)
   private String name;
 
   /**
@@ -92,12 +90,6 @@ public class User {
   }
 
   public interface UsernameJsonView {
-  }
-
-  public interface NameJsonView {
-  }
-
-  public interface IdentityJsonView {
   }
 
   private class PasswordJsonView {

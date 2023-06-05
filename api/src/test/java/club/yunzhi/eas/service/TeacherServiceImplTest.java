@@ -12,9 +12,13 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import java.util.ArrayList;
+import java.util.Optional;
+import java.util.Random;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
@@ -73,6 +77,79 @@ public class TeacherServiceImplTest {
     assertThat(saveUser.getRoles().size()).isEqualTo(1);
     assertThat(saveUser.getRoles().get(0).getId()).isEqualTo(Roles.ROLE_TEACHER);
     assertThat(teacherArgumentCaptor.getValue().getNumber()).isEqualTo(teacher.getNumber());
+  }
+
+  @Test
+  void delete() {
+    Long id = new Random().nextLong();
+    Teacher teacher = new Teacher();
+    teacher.setUser(new User());
+    Mockito.doReturn(Optional.of(teacher)).when(this.teacherRepository).findById(id);
+    Mockito.doNothing().when(this.teacherRepository).deleteById(id);
+
+    //调用方法，如果用户为普通用户，断言调用删除方法
+    this.teacherService.delete(id);
+    Mockito.verify(this.teacherRepository).deleteById(id);
+    Mockito.verify(this.userRepository).delete(teacher.getUser());
+  }
+
+  @Test
+  void getById() {
+    Long id = new Random().nextLong();
+    Teacher teacher = new Teacher();
+    // 断言成功获取
+    Mockito.doReturn(Optional.of(teacher)).when(this.teacherRepository).findById(id);
+
+    assertThat(this.teacherService.getById(id)).isEqualTo(teacher);
+    Mockito.verify(this.teacherRepository).findById(id);
+  }
+
+  @Test
+  void page() {
+    String name = RandomString.make();
+    Pageable pageable = PageRequest.of(0, 5);
+
+    Mockito.doReturn(null).when(this.teacherRepository).findAllByName(name, pageable);
+    this.teacherService.page(name, pageable);
+
+    // 断言参数正确且方法被调用
+    Mockito.verify(this.teacherRepository).findAllByName(name, pageable);
+  }
+
+  @Test
+  void update() {
+    // 准备数据
+    Long id = new Random().nextLong();
+    Teacher oldTeacher = new Teacher();
+    User oldUser = new User();
+    oldUser.setUsername(RandomString.make());
+    oldUser.setName(RandomString.make());
+    oldTeacher.setNumber(RandomString.make());
+    oldTeacher.setUser(oldUser);
+
+    Teacher newTeacher = new Teacher();
+    User newUser = new User();
+    newUser.setUsername(RandomString.make());
+    newUser.setName(RandomString.make());
+    newTeacher.setUser(newUser);
+    newTeacher.setNumber(RandomString.make());
+
+    assertThat(newUser.getName()).isNotEqualTo(oldUser.getName());
+    assertThat(newUser.getUsername()).isNotEqualTo(oldUser.getUsername());
+    assertThat(newTeacher.getNumber()).isNotEqualTo(oldTeacher.getNumber());
+
+    Mockito.doReturn(oldTeacher).when(this.teacherService).getById(id);
+    Mockito.doReturn(oldTeacher).when(this.teacherRepository).save(oldTeacher);
+
+    // 断言信息得到保存
+    Teacher saveTeacher = this.teacherService.update(id, newTeacher);
+    User user = saveTeacher.getUser();
+    Mockito.verify(this.teacherService).getById(id);
+    Mockito.verify(this.teacherRepository).save(oldTeacher);
+
+    assertThat(user.getName()).isEqualTo(newUser.getName());
+    assertThat(user.getUsername()).isEqualTo(newUser.getUsername());
+    assertThat(saveTeacher.getNumber()).isEqualTo(newTeacher.getNumber());
   }
 
   @Test
