@@ -1,6 +1,11 @@
 # Eas
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 11.0.7.
+![https://img.shields.io/badge/node-18.16.0-brightgreen.svg](https://img.shields.io/badge/node-18.16.0-brightgreen.svg)
+![https://img.shields.io/badge/npm-9.5.1-brightgreen.svg](https://img.shields.io/badge/npm-9.5.1-brightgreen.svg)
+![https://img.shields.io/badge/angular--cli-15.2.8-brightblue.svg](https://img.shields.io/badge/angular--cli-15.2.8-brightblue.svg)
+![https://img.shields.io/badge/BootStrap-4.6.0-brightgreen.svg](https://img.shields.io/badge/BootStrap-4.6.0-brightgreen.svg)
+
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.2.8
 
 ## Development server
 

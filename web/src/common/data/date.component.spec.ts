@@ -2,7 +2,10 @@ import {TestBed} from '@angular/core/testing';
 
 import { DateComponent } from './date.component';
 import {Component} from '@angular/core';
-import {UntypedFormControl, FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {UntypedFormControl, ReactiveFormsModule} from '@angular/forms';
+import {getTestScheduler} from 'jasmine-marbles';
+import {CommonModule} from '@angular/common';
+import {DateModule} from './date.module';
 
 @Component({
   template: '<h1>Test:</h1> <app-date [formControl]="dateFormControl"></app-date>'
@@ -18,17 +21,19 @@ describe('admin => term => DateComponent', () => {
       declarations: [ DateComponent, TestComponent ],
       imports: [
         ReactiveFormsModule,
+        CommonModule,
+        DateModule
       ],
     })
     .compileComponents();
   });
 
-  // it('响应式表单', () => {
-  //   const fixture = TestBed.createComponent(TestComponent);
-  //   const component = fixture.componentInstance;
-  //   fixture.detectChanges();
-  //
-  //   getTestScheduler().flush();
-  //   fixture.detectChanges();
-  // });
+  it('响应式表单', () => {
+    const fixture = TestBed.createComponent(TestComponent);
+    const component = fixture.componentInstance;
+    fixture.detectChanges();
+
+    getTestScheduler().flush();
+    fixture.detectChanges();
+  });
 });

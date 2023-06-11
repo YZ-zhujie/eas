@@ -1,13 +1,12 @@
-import {ApiInjector, MockApiInterface, randomNumber, randomString} from '@yunzhi/ng-mock-api';
+import {ApiInjector, MockApiInterface} from '@yunzhi/ng-mock-api';
 import {HttpErrorResponse, HttpHeaders, HttpParams} from '@angular/common/http';
 import {User} from '../entity/user';
 import {Observable} from 'rxjs';
 import {USER_ROLE} from '../entity/enum/user-role';
 import {Role} from '../entity/Role';
 import {RequestOptions} from '@yunzhi/ng-mock-api/lib/mock-api.types';
-import {Assert} from '@yunzhi/utils';
+import {Assert, randomNumber, randomString} from '@yunzhi/utils';
 import {generatePage} from '@yunzhi/ng-common';
-import {Teacher} from '../entity/Teacher';
 
 export class UserApi implements MockApiInterface {
 
@@ -134,6 +133,26 @@ export class UserApi implements MockApiInterface {
                 Math.floor(Math.random() * 10)).join(''),
               } as User;
             });
+        }
+      },
+      {
+        url: '/user/me',
+        method: 'GET',
+        result: () => {
+          {
+            const types: ('教师' | '学生' )[]
+              = ['教师' , '学生' ];
+            return {
+              name: randomString('姓名', 3),
+              email: randomString('yunzhi@', 4),
+              username: randomString('username', 3),
+              roles: [
+                {
+                  name: types[Math.floor(Math.random() * types.length)]
+                } as Role
+              ]
+            } as User;
+          }
         }
       }
     ];

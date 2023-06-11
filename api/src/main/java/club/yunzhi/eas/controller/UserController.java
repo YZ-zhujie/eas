@@ -56,6 +56,6 @@ public class UserController {
   private interface GetCurrentLoginUserJsonView extends User.RolesJsonView {
   }
 
-  public interface LoginJsonView extends User.UsernameJsonView, User.NameJsonView {
+  public interface LoginJsonView extends User.UsernameJsonView {
   }
 }
