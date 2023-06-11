@@ -6,6 +6,7 @@ import {CommonModule} from '@angular/common';
 import {ApiDemoModule} from '../../../api/api.demo.module';
 import {HttpClient, HttpClientModule} from '@angular/common/http';
 import {YzPageComponent, YzPageModule, YzSizeComponent, YzSizeModule} from '@yunzhi/ng-common';
+import { CollegeStore } from '../store/college.store';
 
 describe('CollegeIndexComponent', () => {
   let component: IndexComponent;
@@ -22,7 +23,7 @@ describe('CollegeIndexComponent', () => {
         YzSizeModule,
         YzPageModule,
         ReactiveFormsModule,
-      ]
+      ], providers: [CollegeStore]
     })
     .compileComponents();
   });

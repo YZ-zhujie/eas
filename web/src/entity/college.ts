@@ -5,6 +5,7 @@ import {Department} from './department';
  * @param department 部门
  */
 export interface College {
+  id: number;
   name: string;
   department: Department;
 }
