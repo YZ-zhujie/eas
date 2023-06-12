@@ -4,7 +4,7 @@
 </form>
 <div class="row mb-2 mt-2">
   <div class="col-md-6">
-    <yz-size [size]="collegeStore.snapshot?.pageData?.size" (changeSize)="onChangSize($event)"></yz-size>
+    <yz-size [size]="pageData?.size" (changeSize)="onChangSize($event)"></yz-size>
   </div>
   <div class="col-6 text-right">
     <a class="btn btn-primary" routerLink="add"><i class="fas fa-plus"></i>新增</a>
@@ -20,7 +20,7 @@
     </tr>
   </thead>
   <tbody>
-    <tr *ngFor="let college of collegeStore.snapshot?.pageData?.content; index as index">
+    <tr *ngFor="let college of pageData?.content; index as index">
       <td>{{index + 1}}</td>
       <td>{{college.name}}</td>
       <td>{{college.department.name}}</td>
@@ -31,9 +31,9 @@
     </tr>
   </tbody>
 </table>
-<yz-page [size]="collegeStore.snapshot?.pageData?.size"
-         [page]="collegeStore.snapshot?.pageData?.number"
-         [totalElements]="collegeStore.snapshot?.pageData?.totalElements"
+<yz-page [size]="pageData?.size"
+         [page]="pageData?.number"
+         [totalElements]="pageData?.totalElements"
          (changePage)="onChangPage($event)"
 ></yz-page>
 

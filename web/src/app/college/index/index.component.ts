@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { CollegeService } from '../../../service/college.service';
 import { College } from '../../../entity/college';
 import { environment } from '../../../environments/environment';
 import { Page } from '@yunzhi/ng-common';
 import { UntypedFormControl } from '@angular/forms';
 import { CollegeStore } from '../store/college.store';
-import { finalize } from 'rxjs/operators';
+import { finalize, takeUntil } from 'rxjs/operators';
 import { Department } from '../../../entity/department';
 import { CommonService } from '../../../service/common.service';
+import { BaseComponentComponent } from "../../share/component/base-component/base-component.component";
 
 /**
  * 学院管理
@@ -17,7 +17,10 @@ import { CommonService } from '../../../service/common.service';
   templateUrl: './index.component.html',
   styleUrls: ['./index.component.css']
 })
-export class IndexComponent implements OnInit {
+export class IndexComponent extends BaseComponentComponent implements OnInit {
+
+  pageData: Page<College>
+
   loadingDone = false;
 
   param = {
@@ -30,33 +33,45 @@ export class IndexComponent implements OnInit {
 
   constructor(public collegeStore: CollegeStore,
               public commonService: CommonService) {
-
+    super();
   }
 
   ngOnInit(): void {
-    this.load();
+    this.fetchCollegeList();
+    this.collegeStore
+      .select(CollegeStore.pageData)
+      .pipe(takeUntil(this.ngOnDestroy$))
+      .subscribe({
+        next: data => {
+          this.pageData = data;
+        }
+      })
   }
 
   onChangPage(page: number): void {
     this.param.page = page;
-    this.load();
+    this.fetchCollegeList();
   }
 
   onChangSize(size: number): void {
     this.param.size = size;
-    this.load();
+    this.fetchCollegeList();
   }
 
-  load(): void {
+  fetchCollegeList(): void {
     this.collegeStore.fetchCollegeList(this.param)
       .pipe(
         finalize(() => {
           this.loadingDone = true;
         }))
-      .subscribe((data) => {
-      }, (error) => {
-        this.commonService.error(() => {});
-      });
+      .subscribe({
+          next: (data) => {
+          }, error: (error) => {
+            this.commonService.error(() => {
+            });
+          }
+        }
+      )
   }
 
   /**
@@ -64,7 +79,7 @@ export class IndexComponent implements OnInit {
    */
   onQuery(): void {
     this.param.name = this.name.value;
-    this.load();
+    this.fetchCollegeList();
   }
 
   /**
@@ -77,12 +92,15 @@ export class IndexComponent implements OnInit {
         name: 'xx Department'
       } as Department
     } as College;
-    this.collegeStore.addCollege(college).subscribe((data) => {
-      this.commonService.success(() => {
-      }, '新增成功');
-    }, (error) => {
-      this.commonService.error(() => {});
-    });
+    this.collegeStore.addCollege(college).subscribe({
+      next: (data) => {
+        this.commonService.success(() => {
+        }, '新增成功');
+      }, error: (error) => {
+        this.commonService.error(() => {
+        });
+      }
+    })
   }
 
   /**
@@ -96,21 +114,27 @@ export class IndexComponent implements OnInit {
         name: '修改后的名字'
       } as Department
     } as College;
-    this.collegeStore.updateCollege(id, college).subscribe((data) => {
-      this.commonService.success(() => {
-      }, '更新成功');
-    }, (error) => {
-      this.commonService.error(() => {});
-    });
+    this.collegeStore.updateCollege(id, college).subscribe({
+      next: (data) => {
+        this.commonService.success(() => {
+        }, '更新成功');
+      }, error: (error) => {
+        this.commonService.error(() => {
+        });
+      }
+    })
   }
 
   onDelete(): void {
     const id = 1;
-    this.collegeStore.deleteCollege(id).subscribe((data) => {
-      this.commonService.success(() => {
-      }, '删除成功');
-    }, (error) => {
-      this.commonService.error(() => {});
-    });
+    this.collegeStore.deleteCollege(id).subscribe({
+      next: (data) => {
+        this.commonService.success(() => {
+        }, '删除成功');
+      }, error: (error) => {
+        this.commonService.error(() => {
+        });
+      }
+    })
   }
 }
