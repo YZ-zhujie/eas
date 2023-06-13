@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import { College } from '../../../entity/college';
 import { environment } from '../../../environments/environment';
 import { Page } from '@yunzhi/ng-common';
@@ -17,7 +17,7 @@ import { BaseComponentComponent } from "../../share/component/base-component/bas
   templateUrl: './index.component.html',
   styleUrls: ['./index.component.css']
 })
-export class IndexComponent extends BaseComponentComponent implements OnInit {
+export class IndexComponent extends BaseComponentComponent implements OnInit, OnDestroy {
 
   pageData: Page<College>
 
@@ -59,19 +59,12 @@ export class IndexComponent extends BaseComponentComponent implements OnInit {
   }
 
   fetchCollegeList(): void {
+    this.loadingDone = false;
     this.collegeStore.fetchCollegeList(this.param)
       .pipe(
         finalize(() => {
           this.loadingDone = true;
-        }))
-      .subscribe({
-          next: (data) => {
-          }, error: (error) => {
-            this.commonService.error(() => {
-            });
-          }
-        }
-      )
+        }));
   }
 
   /**
