@@ -8,6 +8,7 @@ import { finalize, takeUntil } from 'rxjs/operators';
 import { Department } from '../../../entity/department';
 import { CommonService } from '../../../service/common.service';
 import { BaseComponentComponent } from "../../share/component/base-component/base-component.component";
+import {CollegeService} from '../../../service/college.service';
 
 /**
  * 学院管理
@@ -32,20 +33,30 @@ export class IndexComponent extends BaseComponentComponent implements OnInit, On
   name = new UntypedFormControl();
 
   constructor(public collegeStore: CollegeStore,
+              public collegeService: CollegeService,
               public commonService: CommonService) {
     super();
   }
 
   ngOnInit(): void {
-    this.fetchCollegeList();
     this.collegeStore
+      // get cache, and get new data when data has change
       .select(CollegeStore.pageData)
       .pipe(takeUntil(this.ngOnDestroy$))
       .subscribe({
         next: data => {
           this.pageData = data;
         }
-      })
+      });
+
+    this.collegeStore
+      .select(CollegeStore.data)
+      .subscribe({
+        next: (data) => {
+          console.log(data);
+        },
+      });
+    this.fetchCollegeList();
   }
 
   onChangPage(page: number): void {
@@ -118,9 +129,8 @@ export class IndexComponent extends BaseComponentComponent implements OnInit, On
     })
   }
 
-  onDelete(): void {
-    const id = 1;
-    this.collegeStore.deleteCollege(id).subscribe({
+  onDelete(college: College): void {
+    this.collegeStore.deleteCollege(college.id).subscribe({
       next: (data) => {
         this.commonService.success(() => {
         }, '删除成功');

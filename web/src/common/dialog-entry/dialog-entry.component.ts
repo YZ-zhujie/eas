@@ -13,6 +13,7 @@ export class DialogEntryComponent implements OnDestroy, OnInit {
   }
 
   ngOnInit(): void {
+    console.log("hello");
     this.dialogRef = this.dialog.open(this.route.snapshot.data.component, {
       width: this.route.snapshot.data?.width ? this.route.snapshot.data?.width : '800px',
       closeOnNavigation: true,

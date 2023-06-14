@@ -1,9 +1,9 @@
 import { Action, EntityState, EntityStore, Store } from '@tethys/store';
 import { College } from '../../../entity/college';
 import { Page } from '@yunzhi/ng-common';
-import { HttpClient } from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import { tap } from 'rxjs/operators';
-import { Observable } from 'rxjs';
+import {delay, Observable} from 'rxjs';
 import { Assert } from '../../../common/utils';
 import { Injectable } from '@angular/core';
 import * as _ from 'lodash';
@@ -14,6 +14,8 @@ import * as _ from 'lodash';
  */
 interface CollageState extends Store<College> {
   pageData: Page<College>;
+  httpParams: { page: number, size: number, name?: string },
+  data: number
 }
 
 /**
@@ -25,11 +27,19 @@ export class CollegeStore extends Store<CollageState> {
 
   constructor(private httpClient: HttpClient) {
     // 父构造函数，可以初始化State
-    super({});
+    super({
+      pageData: new Page<College>(),
+      httpParams: { page: 0, size: 10, name: ''},
+      data: 1234
+    });
   }
 
   static pageData(state: CollageState): Page<College> {
     return state.pageData;
+  }
+
+  static data(state: CollageState): number {
+    return state.data;
   }
 
   /**
@@ -41,13 +51,15 @@ export class CollegeStore extends Store<CollageState> {
   fetchCollegeList(payload: { page: number, size: number, name?: string }): Observable<Page<College>> {
     Assert.isNotNullOrUndefined(payload, 'payload不能为空');
     Assert.isNumber(payload.page, payload.size, 'page、size不能为空');
+    const state = this.snapshot;
+    state.httpParams = payload;
     return this.httpClient.get<Page<College>>(`${this.baseUrl}/page`, {params: payload})
-      .pipe(tap(data => {
+      .pipe(delay(2000), tap(data => {
         const pageData = new Page<College>(data);
         // 获取state快照
-        const state = this.snapshot;
         state.pageData = pageData;
-        // 更新state
+        state.data = 5678;
+          // 更新state
         this.next(state);
       }));
   }
@@ -56,7 +68,7 @@ export class CollegeStore extends Store<CollageState> {
   @Action()
   addCollege(payload: College): Observable<College> {
     Assert.isString(payload.name, 'name不能为空');
-    Assert.isNotNullOrUndefined(payload.department, '部门不能为空');
+    // Assert.isNotNullOrUndefined(payload.department, '部门不能为空');
     return this.httpClient.post<College>(`${this.baseUrl}`, payload)
       .pipe(tap(college => {
         // 把数据添加进State中
